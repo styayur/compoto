@@ -1,4 +1,5 @@
 # Run only on a disposable GitHub-hosted Windows runner, with synthetic data.
+param([switch]$RequireSignedProduct)
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or $env:RUNNER_OS -ne 'Windows') {
     throw 'This test needs a clean hosted Windows user profile.'
@@ -71,6 +72,10 @@ Invoke-InstallerCheck $installers[0].FullName @('/S', "/D=$product")
 if (-not (Test-Path -LiteralPath $oldExe)) { throw 'Legacy app was displaced.' }
 $installedCli = Join-Path $product 'compoto-cli.exe'
 if (-not (Test-Path -LiteralPath $installedCli)) { throw 'Packaged CLI missing.' }
+if ($RequireSignedProduct) {
+    ./scripts/verify-windows-signature.ps1 -Path (Join-Path $product 'compoto.exe') -CertificatePath $cert
+    ./scripts/verify-windows-signature.ps1 -Path $installedCli -CertificatePath $cert
+}
 Get-FileHash -Algorithm SHA256 -LiteralPath @($installers[0].FullName, $installedCli, $cli) | Format-List
 & $installedCli migrate-dsw $oldDb $new --allow-write
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath "$new/dsw-backup.db")) { throw 'Backup missing.' }

@@ -2,7 +2,7 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
-**Genesis v0.1.0 正在开发。** Compoto 继承 Developer Security Workspace（DSW）并重启版本编号。下方 Windows 下载和截图属于旧版。Compoto 安装器尚未正式发行。[迁移与命令行](docs/genesis.md) · [性能基线](BASELINE.md) · [算法研究](ALGORITHM_RESEARCH.md) · [发行进展](https://github.com/styayur/compoto/issues/74)
+**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** 接续 Developer Security Workspace（DSW）并重启版本编号。两款程序独立安装。首次启动 Compoto 前，请先备份并显式迁移 DSW 数据。下方截图来自旧版。[迁移与命令行](docs/genesis.md) · [性能基线](BASELINE.md) · [算法研究](ALGORITHM_RESEARCH.md) · [发行进展](https://github.com/styayur/compoto/issues/74)
 
 在 Windows 本地调查 SARIF 报告。跨文件追踪数据流，对比两次扫描，并在重新扫描后沿用分诊备注。
 
@@ -16,7 +16,9 @@
 
 ## 安装
 
-从 [Releases](https://github.com/styayur/compoto/releases) 下载 Windows x64 NSIS 安装器、校验和及公开证书。需要 Windows 10/11 和 WebView2。v1.x 使用自签名 Authenticode，不提供公有 CA 信任、时间戳或消除 SmartScreen 的保证；不要自动导入根证书。按[签名与校验说明](docs/release.md)核验下载。
+从 [Releases](https://github.com/styayur/compoto/releases) 下载 Windows x64 NSIS 安装器、校验和及公开证书。需要 Windows 10/11 和 WebView2。Genesis 使用自签名 Authenticode，不提供公有 CA 信任、时间戳或消除 SmartScreen 的保证；不要自动导入根证书。按[签名与校验说明](docs/release.md)核验下载。
+
+[下载 Windows x64 安装器与独立 CLI](https://github.com/styayur/compoto/releases/tag/v0.1.0) · [Genesis 性能实测](docs/research/genesis-performance.md)
 
 ## 第一次调查
 

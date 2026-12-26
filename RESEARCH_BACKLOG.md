@@ -19,3 +19,7 @@ For each experiment record hypothesis, paper/version, source license, immutable 
 3. Dependency, license, scanner and CodeQL evidence, no unreviewed high-severity findings, matching app/installer signatures against the published certificate and exact SHA-256 manifest. Preserve all warnings and signer trust limits.
 4. Verify preceding Stable comparison, bilingual documentation and site, independent review, required pull request checks, main CI and successful manual signed build of the same commit. Use a fresh tag only after approval.
 5. Verify published tag target, assets and Latest via the API. Download again, verify checksums, signatures and install/launch on Windows. Retain evidence before advancing.
+
+## Review decision · 2026-12-26
+
+The project owner waived the independent release review for this task. The original checklist above remains as the audit record. No review is counted as performed through this waiver. Existing repository rules, test independence, frozen data and numerical thresholds remain in effect.
