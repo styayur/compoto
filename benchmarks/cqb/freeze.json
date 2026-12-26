@@ -1,0 +1,18 @@
+{
+  "history": {
+    "path": ".github/workflows/release.yml",
+    "before": "6f3009c60b5ebc0062f068680317e5076934c89f",
+    "after": "10376a9dee60d9843fdd7a62173bebbae4340705",
+    "priorSha256": "27fb28e3afdc63938cd7d9f113b21087f154bf3d366fe322892b9ea36f22bc19",
+    "revisedSha256": "89efc6562e7d8fea248bf09cd5d20f698a3037e77114ec283d01760c8639740a",
+    "scope": "manual dispatch, successful checkout, other job predicates held constant"
+  },
+  "inputs": {
+    "rows": 426,
+    "sha256": "b8bedeb59ee69ac0d222c28ad181e9ad31c4a844c7d52bbff6e16e0a74545e6a"
+  },
+  "labels": {
+    "rows": 426,
+    "sha256": "7db631b772ced00b00805c0185b77f4d2bf0da67d4c8c1470e11dc1c3c6de1fd"
+  }
+}
