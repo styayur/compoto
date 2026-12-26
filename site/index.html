@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compoto. Local-first security computation and evidence reasoning. Review SARIF, trace findings and compare scans.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'">
+  <title>Compoto · Local-first security computation</title>
+  <link rel="icon" href="compoto.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header>
+  <a href="./" class="wordmark"><img alt="" src="compoto.svg" width="36" height="36">Compoto</a>
+  <nav><a href="#bench"><span>Benchmarks</span><span lang="zh">基准</span></a><a href="https://github.com/styayur/compoto"><span>Repository</span><span lang="zh">代码仓库</span> ↗</a><button id="language" type="button"><span>简体中文</span><span lang="zh">English</span></button></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="kicker"><i></i> <span>Genesis · In development</span><span lang="zh">Genesis · 开发中</span></p>
+      <h1><span>Follow the<br>evidence.</span><span lang="zh">沿着证据，<br>追溯发现。</span></h1>
+      <p class="tag"><span>Local-first security computation and evidence reasoning.</span><span lang="zh">本地优先的安全计算与证据推理。</span></p>
+      <p><span>Review a SARIF report, step through a code path and compare scans on your own machine. No Compoto account, telemetry or hosted database.</span><span lang="zh">在自己的电脑上查看 SARIF 报告，逐步追踪代码路径，对比历史扫描。无需 Compoto 账号，无遥测，无云端数据库。</span></p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v1.0.1"><span>Download DSW v1.0.1</span><span lang="zh">下载 DSW v1.0.1</span> ↓</a>
+        <a href="https://github.com/styayur/compoto/blob/main/docs/demo-workspace.md"><span>Demo guide</span><span lang="zh">演示指南</span> →</a>
+      </div>
+      <small><span>Legacy Windows x64 release · Self-signed certificate</span><span lang="zh">历史版本 · Windows x64 · 自签名证书</span></small>
+    </div>
+    <article class="example">
+      <div class="caption"><span>Interactive example</span><span lang="zh">交互示例</span><code>SARIF / 01</code></div>
+      <h2><span>Trace a finding</span><span lang="zh">追踪一条发现</span></h2>
+      <p><span>Select a step in this synthetic data flow.</span><span lang="zh">选择合成数据流中的一步。</span></p>
+      <div class="steps">
+        <button type="button" aria-pressed="true"><b>01</b><span>Input</span><span lang="zh">输入</span><code>api.ts · 7</code></button>
+        <button type="button" aria-pressed="false"><b>02</b><span>Propagation</span><span lang="zh">传播</span><code>api.ts · 8</code></button>
+        <button type="button" aria-pressed="false"><b>03</b><span>Database call</span><span lang="zh">数据库调用</span><code>db.ts · 3</code></button>
+      </div>
+      <div class="detail" aria-live="polite">
+        <p><span>The report marks request data as the source. Inspect where it enters the program.</span><span lang="zh">报告将请求数据标为来源。检查它从哪里进入程序。</span></p>
+        <p hidden><span>The trace links the input to a query. Check the transformations between these steps.</span><span lang="zh">路径将输入与查询关联起来。检查这两步之间的数据转换。</span></p>
+        <p hidden><span>Inspect the database call and its parameters. The trace alone cannot establish runtime exposure.</span><span lang="zh">检查数据库调用及其参数。仅凭路径无法确认实际运行环境中的风险。</span></p>
+      </div>
+    </article>
+  </section>
+  <section class="split" id="bench">
+    <div><p class="kicker">01 / <span>Benchmark</span><span lang="zh">基准</span></p><h2><span>What was measured</span><span lang="zh">已有测量结果</span></h2></div>
+    <div>
+      <p><span>Historical DSW v1.0.1 · Two imports of 100,000 synthetic results and one comparison under a 512 MiB process limit. One Windows GNU debug run with concurrent builds. WebView2 was outside the measurement.</span><span lang="zh">历史版 DSW v1.0.1 · 在 512 MiB 进程内存上限下，两次导入 10 万条合成结果并比较。数据取自一次有其他构建并行运行的 Windows GNU 调试测试，不含 WebView2。</span></p>
+      <dl><div><dt>63.7 MiB</dt><dd><span>Peak working set</span><span lang="zh">峰值工作集</span></dd></div><div><dt>947.45 s</dt><dd><span>Elapsed time</span><span lang="zh">总耗时</span></dd></div></dl>
+      <a href="https://github.com/styayur/compoto/blob/161c513/BASELINE.md"><span>Review methods and raw results</span><span lang="zh">查看方法和原始结果</span> ↗</a>
+      <p><span>Identity, continuity, evidence and equivalence benchmarks are research targets. No Stable results have been published for these suites.</span><span lang="zh">身份、连续性、证据与等价性基准属于研究计划，尚无正式版验收结果。</span></p>
+    </div>
+  </section>
+  <section class="split">
+    <div><p class="kicker">02 / <span>Releases</span><span lang="zh">发行</span></p><h2><span>From DSW to Compoto</span><span lang="zh">从 DSW 到 Compoto</span></h2></div>
+    <div>
+      <p><span>Compoto restarts numbering at v0.1.0. The published installer still belongs to Developer Security Workspace. Preserve your database and verify signatures before installation. A self-signed certificate has no public CA trust.</span><span lang="zh">Compoto 从 v0.1.0 重新编号。现有安装器仍属于 Developer Security Workspace。请备份数据库并核验签名。自签名证书不具备公共 CA 信任。</span></p>
+      <p><span>External scanners run with their own permissions and may use the network. Review scan coverage before interpreting a missing finding.</span><span lang="zh">外部扫描器使用自身权限，可能联网。解释未检出结果前，请检查扫描覆盖范围。</span></p>
+      <a href="https://github.com/styayur/compoto/issues/74"><span>Track Genesis review</span><span lang="zh">查看 Genesis 审查进度</span> ↗</a>
+    </div>
+  </section>
+</main>
+<footer><span>Compoto · AGPL-3.0-only</span><a href="https://github.com/styayur/compoto/security/policy"><span>Security policy</span><span lang="zh">安全政策</span> ↗</a></footer>
+</body>
+</html>
