@@ -1,0 +1,15 @@
+# Compoto Evidence Benchmark · CEB 1
+
+This study supplements the [frozen acceptance conditions](../../RESEARCH_BACKLOG.md). It expands the [15-case pilot](https://github.com/styayur/compoto/blob/8e0b2fe8ed37759751d19aa31ac4e59d513614d7/research/evidence.py) with **new** synthetic subjects and withdrawal sequences. Hypothesis: explicit support and refutation kept separately can preserve all expected uncertainty after evidence is withdrawn. Compare a deletion-aware in-memory graph with an uncached Python oracle. No historical scan, user record, network request, imported rules or downloaded code is required.
+
+## Model
+
+A claim is about one subject, source digest, revision, scope and observation time. Ten required metadata fields are the fact ID, subject, revision, source digest, scope, producer, kind, observed time, expiry and completeness flag. A false completeness flag is a present field that explicitly blocks use. Report filled fields / required fields over submitted facts before deduplication. Retain a separate count for usable evidence. Evidence IDs are unique within a case. An exact duplicate contributes no extra support. Reject conflicting reuse of an ID, cyclic references and excess resource use. A missing prerequisite invalidates its dependent fact. Each record is usable only if it matches the claim, is complete, is current at the observation time and has all prerequisites available. Dropping a record removes all of its dependent conclusions. Duplicate reports, scanner silence, historical dispositions, a claimed fix, package presence, advisory mentions, build claims and reachability reports alone cannot establish a negative.
+
+A reproduction supports an observation. A complete negative regression and target coverage from a distinct declared producer support a verified local negative for that exact scope. They must refer to the same claim. Simultaneous support and refutation yield contradiction. Neither yields unknown. Producer identifiers are declared labels, without authentication. The study grants no authority to close a finding, assert global safety or write a disposition.
+
+## Decision and replay
+
+Freeze independent inputs and expected results before implementing the Rust evaluator. Reverse the order of each input list on alternate cases. Run the initial graph and re-evaluate after **each** deletion. Compare every state, support ID, negative pair, transitive provenance, eligible count and completeness numerator against a fresh full traversal. Require nonempty verified, observed, uncertain and contradictory strata, no unexpected negative, no missing uncertainty, every derived conclusion traceable, and exact agreement. Persist all errors. A failed run remains part of the record.
+
+Use Python 3.15.2 from repository root with a fresh directory. Run the generator twice and compare every digest with the committed freeze. The evaluator receives only inputs, the scorer receives labels after predictions have been recorded. Timing and memory figures are local observations. This benchmark uses the same source-license terms as the repository.
