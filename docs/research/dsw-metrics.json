@@ -1,0 +1,12 @@
+{
+  "limit_bytes": 536870912,
+  "limit_enforced_before_start": true,
+  "peak_working_set_bytes": 66809856,
+  "peak_commit_bytes": 54689792,
+  "job_peak_process_bytes": 54689792,
+  "exit_code": 0,
+  "elapsed_seconds": 947.452,
+  "executable": "developer_security_workspace_lib-5782b07f42469484.exe",
+  "report": "work/100k.sarif",
+  "sha": "d440d861ba6a4500667776f8971378c9760cdb15"
+}
