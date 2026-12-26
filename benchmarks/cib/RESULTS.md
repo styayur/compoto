@@ -30,6 +30,10 @@ Get-FileHash -Algorithm SHA256 work/cib-replay-record.json
 python benchmarks/cib/score.py work/cib-input work/cib-run work/cib-replay-record.json
 ```
 
+## Integration replay
+
+The [integration build](https://github.com/styayur/compoto/commit/334993c88fa4f3160b35cc3ad2d3a2da40b7b6d9) moves the frozen algorithm into the library unchanged. [Replay records](results/integrated.json) correspond to a second, independently generated copy of the frozen inputs. Every ID, exact baseline, full legacy decision, proposal state, reason and disposition flag was identical across all three workloads after excluding timing fields. This is a reproduction on a previously scored split. A fresh holdout is required for any prediction tuning. Permission and migration behavior have separate integration tests.
+
 ## 中文摘要
 
 在冻结的 388 次比较中，新算法给出 151 条候选，其中 151 条符合真值。召回率由现有完整匹配器的 76.61% 提高到 88.30%。提升全部来自合成样例。历史依赖清单的 28 次比较中，三种算法均命中相同的 11 条关联。文件与符号同时改名且缺少稳定标识时，20 条有效关联均被拒绝。评测没有产生跨记录的已验证合并，也没有授予风险状态写入权限。结果不可直接推广到其他真实代码库。

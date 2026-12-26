@@ -1,3 +1,17 @@
+# Compoto v0.2.0 · Identity
+
+Open **Identity history** in a finding overview or call the new read-only CLI and MCP tool `identity` with a recorded finding and scan run in the selected workspace. A candidate can explain a move, a rename or simple formatting changes. Comparing observations cannot transfer notes, accepted risk or closure. Only an identical stored occurrence is verified.
+
+[Operator guide](https://github.com/styayur/compoto/blob/v0.2.0/docs/identity.md) · [CIB protocol and results](https://github.com/styayur/compoto/blob/v0.2.0/benchmarks/cib/RESULTS.md)
+
+The frozen study recovered 151 of 171 justified links with zero false proposals in 388 comparisons. The 20 missed links lost both the path and symbol. All measured improvement came from synthetic cases. No improvement was observed on the 28 project-history comparisons. The study cannot establish accuracy on arbitrary repositories.
+
+Back up the existing database before upgrading Genesis. Identity retains the Compoto installation ID and schema 2. Earlier observations may lack source evidence. DSW remains separate and requires the explicit [migration path](https://github.com/styayur/compoto/blob/v0.2.0/docs/genesis.md). Verify the checksum list and pinned self-signed publisher. The certificate carries no public CA trust.
+
+## 中文说明
+
+可从发现详情中的“身份历史”或只读 CLI 和 MCP 工具比较记录。跨扫描只提出候选，不自动转移风险接受状态或备注。冻结样例中命中 151 条有效关联，漏报 20 条。全部提升来自合成样例，历史依赖样例未显示提升。请先备份现有数据。旧版 DSW 仍须显式迁移。发行文件使用自签名证书，不具备公开 CA 信任。
+
 # Compoto v0.1.0 · Genesis
 
 Compoto begins a new product series. DSW v1.0.1 and all earlier tags remain available. Windows installs Compoto separately under dev.styayur.compoto. Follow the [explicit backup and migration instructions](https://github.com/styayur/compoto/blob/main/docs/genesis.md) before the first launch. Never point DSW at a migrated database.
