@@ -65,8 +65,12 @@ fn normalize(
             let index = read_index(row, 0)?;
             let raw: String = row.get(1)?;
             log.runs[0].results = vec![serde_json::from_str(&raw)?];
-            let mut findings =
-                crate::sarif::normalize_log(&log, Path::new(&project.path), &project.id, &run.id)?;
+            let mut findings = crate::sarif::normalize::normalize_staged(
+                &log,
+                Path::new(&project.path),
+                &project.id,
+                &run.id,
+            )?;
             let f = &mut findings[0];
             f.native_fingerprint = row.get(2)?;
             f.fingerprints.native = f.native_fingerprint.clone();
@@ -74,7 +78,6 @@ fn normalize(
                 reference.run_index = ri;
                 reference.result_index = index;
             }
-            f.raw_sarif = serde_json::Value::Null;
             let candidate = Candidate::from_finding(f);
             tx.prepare_cached("INSERT INTO normalized(id,finding,candidate) VALUES(?1,?2,?3)")?
                 .execute(params![
@@ -132,7 +135,14 @@ fn commit(
             if table == "import_current" && previous_count == 0 {
                 continue;
             }
-            let sql=format!("CREATE TEMP TABLE {table} AS SELECT id,candidate,
+            // Current rows are read from the stage at commit. Copy only the
+            // grouping keys into the temporary table, not the full JSON.
+            let payload = if table == "import_previous" {
+                "candidate,"
+            } else {
+                ""
+            };
+            let sql=format!("CREATE TEMP TABLE {table} AS SELECT id,{payload}
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.native'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.native')) END AS native,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.exact'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.exact')) END AS exact,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.context'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.context')) END AS context,
@@ -143,7 +153,9 @@ fn commit(
             } else {
                 tx.execute(&sql, [])?;
             }
-            tx.execute_batch(&format!("CREATE UNIQUE INDEX {table}_id ON {table}(id);"))?;
+            if table == "import_previous" {
+                tx.execute_batch("CREATE UNIQUE INDEX import_previous_id ON import_previous(id);")?;
+            }
         }
         // Each accepted pair consumes one unique key on both sides. Once
         // either side is exhausted, later passes cannot create another pair.
@@ -158,12 +170,14 @@ fn commit(
             if unmatched == 0 {
                 break;
             }
+            // HAVING restricts each group to one row. Carry its symbols with
+            // its ID instead of doing two random lookups per unique match.
             // Count the entire unmatched scan at every stage, never a page/batch in isolation.
             let added = tx.execute(&format!("INSERT INTO import_matches
-                WITH c AS (SELECT MIN(id) id,{key} k FROM import_current WHERE {key} IS NOT NULL AND id NOT IN(SELECT current_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1),
-                p AS (SELECT MIN(id) id,{key} k FROM import_previous WHERE {key} IS NOT NULL AND id NOT IN(SELECT previous_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1)
-                SELECT c.id,p.id,?1 FROM c JOIN p USING(k) JOIN import_current cc ON cc.id=c.id JOIN import_previous pp ON pp.id=p.id
-                WHERE cc.symbols='[]' OR pp.symbols='[]' OR cc.symbols=pp.symbols"),[method])?;
+                WITH c AS (SELECT MIN(id) id,MIN(symbols) symbols,{key} k FROM import_current WHERE {key} IS NOT NULL AND id NOT IN(SELECT current_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1),
+                p AS (SELECT MIN(id) id,MIN(symbols) symbols,{key} k FROM import_previous WHERE {key} IS NOT NULL AND id NOT IN(SELECT previous_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1)
+                SELECT c.id,p.id,?1 FROM c JOIN p USING(k)
+                WHERE c.symbols='[]' OR p.symbols='[]' OR c.symbols=p.symbols"),[method])?;
             unmatched = unmatched
                 .checked_sub(added)
                 .ok_or_else(|| AppError::InvalidInput("Invalid one-to-one match count".into()))?;
@@ -218,7 +232,7 @@ fn commit(
                 .as_mut()
                 .ok_or_else(|| AppError::Sarif("Missing result reference".into()))?;
             reference.artifact_id = artifact.clone();
-            let assigned = lifecycle::assign_one(
+            let (assigned, encoded) = lifecycle::assign_one(
                 &tx,
                 &finding,
                 &candidate,
@@ -226,7 +240,7 @@ fn commit(
                 matched.as_ref(),
                 &run.started_at,
             )?;
-            persist::finding(&tx, &finding, &assigned)?;
+            persist::finding_with_candidate(&tx, &finding, &assigned, &encoded)?;
             count += 1;
             if count.is_multiple_of(256) {
                 progress(count);

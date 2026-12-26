@@ -21,6 +21,40 @@ fn write_report(path: &Path, count: usize) {
     std::fs::write(path,format!("{{\"runs\":[{{\"results\":{},\"tool\":{{\"driver\":{{\"name\":\"demo\"}}}}}}],\"version\":\"2.1.0\"}}",serde_json::to_string(&results).unwrap())).unwrap();
 }
 #[test]
+fn staged_candidate_matches_hydrated_observation_and_redacted_artifact() {
+    let dir = tempfile::tempdir().unwrap();
+    let (db, p) = setup(dir.path());
+    let path = dir.path().join("secret.sarif");
+    write_report(&path, 2);
+    let log: crate::sarif::SarifLog =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    let inline = crate::sarif::normalize_log(&log, dir.path(), &p.id, "inline").unwrap();
+    assert!(inline[0].raw_sarif.is_object());
+    assert!(!inline[0].raw_sarif.to_string().contains("SYNTHETIC_VALUE"));
+    let run = db.create_scan_run(&p.id, "sarif_import").unwrap();
+    streaming::import(&db, &path, &p, &run, &CancellationToken::new(), &|_| {}).unwrap();
+    let (id, payload, candidate, identity): (String, String, String, String) = db
+        .lock()
+        .unwrap()
+        .query_row(
+            "SELECT f.id,f.raw_sarif_json,f.candidate_json,i.candidate_json FROM findings f
+         JOIN finding_identities i ON i.id=f.identity_id WHERE f.scan_run_id=?1 LIMIT 1",
+            [&run.id],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
+        )
+        .unwrap();
+    assert_eq!(payload, "null");
+    let finding = db.get_finding(&id).unwrap();
+    assert!(finding.raw_sarif.is_object());
+    assert!(!finding.raw_sarif.to_string().contains("SYNTHETIC_VALUE"));
+    assert_eq!(candidate, identity);
+    assert_eq!(
+        candidate,
+        serde_json::to_string(&crate::matching::Candidate::from_finding(&finding)).unwrap()
+    );
+}
+
+#[test]
 fn streaming_global_collisions_raw_and_cancel_rollback() {
     let dir = tempfile::tempdir().unwrap();
     let (db, p) = setup(dir.path());

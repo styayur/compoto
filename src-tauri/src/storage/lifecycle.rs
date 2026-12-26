@@ -65,7 +65,7 @@ pub fn assign(tx: &Connection, findings: &[Finding]) -> AppResult<Vec<AssignedFi
     for (original, candidate) in findings.iter().zip(candidates) {
         let matched = matches.get(&original.id);
         let previous = matched.and_then(|m| by_id.get(m.previous_finding_id.as_str()).copied());
-        let f = assign_one(tx, original, &candidate, previous, matched, &now)?;
+        let (f, _) = assign_one(tx, original, &candidate, previous, matched, &now)?;
         assigned.push(f);
     }
     Ok(assigned)
@@ -80,7 +80,7 @@ pub fn assign_one(
     previous: Option<&Previous>,
     matched: Option<&FindingMatch>,
     now: &str,
-) -> AppResult<AssignedFinding> {
+) -> AppResult<(AssignedFinding, String)> {
     let mut f = AssignedFinding {
         lifecycle: FindingLifecycle::default(),
         fingerprints: candidate.fingerprints.clone(),
@@ -134,6 +134,9 @@ pub fn assign_one(
         };
     }
     f.lifecycle.last_seen = now.to_string();
+    // Use the typed candidate for both rows. Never persist an unchecked
+    // staging string. Batch imports can drop the string after this write.
+    let encoded = serde_json::to_string(candidate)?;
     tx.prepare_cached(r#"INSERT INTO finding_identities(id,project_id,scanner_id,latest_finding_id,first_seen,last_seen,occurrence_count,fixed_at,reopened_at,state,status,note,candidate_json)
             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)
             ON CONFLICT(id) DO UPDATE SET latest_finding_id=excluded.latest_finding_id,last_seen=excluded.last_seen,
@@ -141,8 +144,8 @@ pub fn assign_one(
               state=excluded.state,status=excluded.status,note=excluded.note,candidate_json=excluded.candidate_json"#)?.execute(
             params![f.lifecycle.identity_id,original.project_id,original.scanner_id,original.id,f.lifecycle.first_seen,now,
                 encode_index(f.lifecycle.occurrence_count)?,f.lifecycle.fixed_at,f.lifecycle.reopened_at,enum_string(&f.lifecycle.state)?,
-                enum_string(&f.status)?,f.triage_note,serde_json::to_string(&candidate)?])?;
-    Ok(f)
+                enum_string(&f.status)?,f.triage_note,encoded])?;
+    Ok((f, encoded))
 }
 
 pub fn is_triage(status: &FindingStatus) -> bool {

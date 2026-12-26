@@ -21,7 +21,38 @@ pub fn normalize_log(
     project_id: &str,
     scan_run_id: &str,
 ) -> AppResult<Vec<Finding>> {
-    normalize_inner(log, workspace_root, project_id, scan_run_id, None)
+    normalize_inner(
+        log,
+        workspace_root,
+        project_id,
+        scan_run_id,
+        None,
+        RawStorage::Inline,
+    )
+}
+
+/// Only the streaming importer may use this path. The staging parser has
+/// redacted the raw value and the commit copies it by artifact reference.
+pub(crate) fn normalize_staged(
+    log: &SarifLog,
+    workspace_root: &Path,
+    project_id: &str,
+    scan_run_id: &str,
+) -> AppResult<Vec<Finding>> {
+    normalize_inner(
+        log,
+        workspace_root,
+        project_id,
+        scan_run_id,
+        None,
+        RawStorage::Artifact,
+    )
+}
+
+#[derive(Clone, Copy)]
+enum RawStorage {
+    Inline,
+    Artifact,
 }
 
 pub fn normalize_log_with_scanner(
@@ -37,6 +68,7 @@ pub fn normalize_log_with_scanner(
         project_id,
         scan_run_id,
         Some(scanner_id),
+        RawStorage::Inline,
     )
 }
 
@@ -46,6 +78,7 @@ fn normalize_inner(
     project_id: &str,
     scan_run_id: &str,
     scanner_override: Option<&str>,
+    storage: RawStorage,
 ) -> AppResult<Vec<Finding>> {
     let mut findings = Vec::new();
     let mut sources = std::collections::HashMap::new();
@@ -107,8 +140,12 @@ fn normalize_inner(
             cwe.dedup();
             let taxa = parse_taxa(result);
             let native_fingerprint = native_fingerprint(result);
-            let raw_sarif =
-                SecretRedactor::redact_json(&serde_json::to_value(result).unwrap_or(Value::Null));
+            let raw_sarif = match storage {
+                RawStorage::Inline => SecretRedactor::redact_json(
+                    &serde_json::to_value(result).unwrap_or(Value::Null),
+                ),
+                RawStorage::Artifact => Value::Null,
+            };
             let category = classify(&scanner_id, &rule_id, &message, descriptor);
             let mut finding = Finding {
                 id: Uuid::new_v4().to_string(),

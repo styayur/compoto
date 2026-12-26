@@ -5,6 +5,16 @@ pub(super) fn finding(
     finding: &Finding,
     assigned: &lifecycle::AssignedFinding,
 ) -> AppResult<()> {
+    let encoded = serde_json::to_string(&crate::matching::Candidate::from_finding(finding))?;
+    finding_with_candidate(connection, finding, assigned, &encoded)
+}
+
+pub(super) fn finding_with_candidate(
+    connection: &Connection,
+    finding: &Finding,
+    assigned: &lifecycle::AssignedFinding,
+    encoded: &str,
+) -> AppResult<()> {
     connection.prepare_cached(
                 r#"INSERT INTO findings(
                     id,scan_run_id,project_id,scanner_id,scanner_name,rule_id,title,message,severity,category,
@@ -26,7 +36,7 @@ pub(super) fn finding(
                     if finding.raw_reference.as_ref().is_some_and(|r| !r.artifact_id.is_empty()) { "null".into() } else { serde_json::to_string(&crate::secret_redaction::SecretRedactor::redact_json(&finding.raw_sarif))? },
                     serde_json::to_string(&finding.provenance)?, serde_json::to_string(&assigned.fingerprints)?,
                     serde_json::to_string(&assigned.lifecycle)?, finding.raw_reference.as_ref().map(serde_json::to_string).transpose()?,
-                    assigned.lifecycle.identity_id, enum_string(&assigned.lifecycle.state)?, serde_json::to_string(&crate::matching::Candidate::from_finding(finding))?
+                    assigned.lifecycle.identity_id, enum_string(&assigned.lifecycle.state)?, encoded
                 ],
             )?;
     for location in std::iter::once(&finding.location).chain(finding.related_locations.iter()) {
