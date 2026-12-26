@@ -1,5 +1,7 @@
 # Architecture
 
+Genesis builds the Rust library and CLI without the desktop feature. The [scoped observation projection](research/ir-v2.md) extends the [operator interface](genesis.md) while the stored IR remains v1.
+
 > Scanners are replaceable producers. Security IR and the investigation workflow are the product.
 
 React/Monaco runs inside Tauri. Privileged filesystem, process and SQLite operations stay in Rust; there is no HTTP backend, account service or telemetry client.
@@ -33,6 +35,8 @@ Trace kinds are Source, Propagation, Sanitizer, Sink, Call, Return and Unknown. 
 - Semantic v1: scanner/rule, sorted CWE set and supplied logical locations. No symbol means no semantic hash. CWE alone never establishes identity; there is no AI or embedding matching.
 
 `FindingMatcher` applies Native -> Exact -> Context -> Relocated. Every stage requires a unique candidate on both sides and consumes both occurrences once. Conflicting supplied symbols are rejected. Duplicate ambiguous candidates remain unmatched rather than inheriting someone else's triage. Context may disambiguate a repeated exact hash. Explanations retain previous occurrence/run, method and Exact/Strong/Weak confidence, without invented numeric probabilities.
+
+Genesis separates matching from persisted triage. Only unique Native or Exact links with the same nonempty exact fingerprint, identical symbols and consistent native and context fields share an identity. A context-only or relocation suggestion, missing corroboration or conflicting context creates a new identity with independent notes and risk decisions. This conservative choice may split real moves. The exact fingerprint still normalizes messages and ignores line numbers. It cannot prove semantic identity. Existing imported history is preserved. A scan diff marked fixed is an absence under scanner coverage, never independent verification of a repair.
 
 ## Lifecycle and comparisons
 

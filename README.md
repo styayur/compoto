@@ -1,11 +1,15 @@
-# Developer Security Workspace
+# Compoto
+
+**Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
+
+**Genesis v0.1.0 is in development.** Compoto restarts version numbering after Developer Security Workspace (DSW) v1.0.1. The Windows download and screenshots below are historical. No Compoto installer is approved yet. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Release status](https://github.com/styayur/compoto/issues/74)
 
 Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.
 
-[简体中文](README.zh-CN.md) · [Download](https://github.com/styayur/developer-security-workspace/releases/latest) · [Documentation](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/developer-security-workspace/discussions)
+[简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Documentation](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
 
-[![release](https://img.shields.io/github/v/release/styayur/developer-security-workspace)](https://github.com/styayur/developer-security-workspace/releases/latest)
-[![build](https://github.com/styayur/developer-security-workspace/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/developer-security-workspace/actions/workflows/ci.yml)
+[![Historical releases](https://img.shields.io/github/v/release/styayur/compoto)](https://github.com/styayur/compoto/releases/tag/v1.0.1)
+[![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)
 [![license: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
 ![Finding Debugger: native Monaco source and SARIF trace](docs/assets/desktop-trace-v1.png)
@@ -14,7 +18,7 @@ Investigate SARIF findings on Windows. Follow a trace across source files, compa
 
 ## Install
 
-Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/developer-security-workspace/releases). Windows 10/11 and WebView2 are required. Current v1.x releases use a self-signed Authenticode certificate; it does not provide public-CA trust or remove SmartScreen. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
+Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Current v1.x releases use a self-signed Authenticode certificate; it does not provide public-CA trust or remove SmartScreen. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
 
 ## First investigation
 
@@ -28,9 +32,9 @@ Choose **Try Demo Workspace** to open two synthetic scans without installing sca
 
 ## Scanner matrix
 
-Scanner binaries are installed separately and never silently downloaded by DSW.
+Scanner binaries are installed separately and never silently downloaded by Compoto.
 
-| Producer | Input to DSW | Notes |
+| Producer | Input to Compoto | Notes |
 | --- | --- | --- |
 | Semgrep | Native SARIF | Metrics disabled; user-selected rules/config |
 | Trivy | Native SARIF | SCA, secrets, configuration, containers and licenses |
@@ -47,7 +51,7 @@ Scanner binaries are installed separately and never silently downloaded by DSW.
 
 Source reads stay within the canonical workspace. Scanner processes use executable + argv, with bounded logs, deadlines and cancellation. SARIF/log redaction runs before persistence and UI log events. Context fingerprint metadata contains only hashes.
 
-DSW has no account, telemetry, analytics or cloud storage. External scanners may have their own network/database/credential-verification behavior. Extension permission declarations are not an OS sandbox for a malicious native binary. [Security model](docs/security-model.md) · [Private vulnerability reporting](SECURITY.md).
+Compoto has no account, telemetry, analytics or cloud storage. External scanners may have their own network/database/credential-verification behavior. Extension permission declarations are not an OS sandbox for a malicious native binary. [Security model](docs/security-model.md) · [Private vulnerability reporting](SECURITY.md).
 
 ## Known limits
 
@@ -59,11 +63,11 @@ DSW has no account, telemetry, analytics or cloud storage. External scanners may
 
 ## Development
 
-Use Node.js 22 (the CI version), pnpm 12.4.2 and stable Rust; native Windows development also needs C++ Build Tools and WebView2. From a full checkout:
+Use Node.js 22 (the CI version), pnpm 12.10.0 and stable Rust; native Windows development also needs C++ Build Tools and WebView2. From a full checkout:
 
 ```powershell
-git clone https://github.com/styayur/developer-security-workspace.git
-cd developer-security-workspace
+git clone https://github.com/styayur/compoto.git
+cd compoto
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm test
@@ -82,7 +86,7 @@ Generate performance inputs with `node scripts/generate-large-sarif.mjs 50000 wo
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), run the applicable checks above, and include a redacted reproduction plus version/platform and untested boundaries. Never commit real findings, source snapshots or credentials.
 
-Use [Issues](https://github.com/styayur/developer-security-workspace/issues) for bugs and Discussions for usage questions. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+Use [Issues](https://github.com/styayur/compoto/issues) for bugs and Discussions for usage questions. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
 ## Licensing
 

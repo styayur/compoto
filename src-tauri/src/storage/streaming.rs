@@ -113,6 +113,11 @@ fn commit(
         connection.progress_handler(10_000, Some(move || interrupt.is_cancelled()))?;
         let tx = connection.transaction()?;
         tx.execute_batch("CREATE TEMP TABLE import_matches(current_id TEXT PRIMARY KEY,previous_id TEXT UNIQUE,method TEXT);")?;
+        let previous_count: usize = tx.query_row(
+            "SELECT count(*) FROM finding_identities WHERE project_id=?1",
+            [&project.id],
+            |row| read_index(row, 0),
+        )?;
         for (table, source) in [
             (
                 "import_current",
@@ -123,6 +128,10 @@ fn commit(
                 "SELECT id,candidate_json AS candidate FROM finding_identities WHERE project_id=?1",
             ),
         ] {
+            // Avoid staging a second copy of every candidate on the first import.
+            if table == "import_current" && previous_count == 0 {
+                continue;
+            }
             let sql=format!("CREATE TEMP TABLE {table} AS SELECT id,candidate,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.native'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.native')) END AS native,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.exact'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.exact')) END AS exact,
@@ -136,6 +145,9 @@ fn commit(
             }
             tx.execute_batch(&format!("CREATE UNIQUE INDEX {table}_id ON {table}(id);"))?;
         }
+        // Each accepted pair consumes one unique key on both sides. Once
+        // either side is exhausted, later passes cannot create another pair.
+        let mut unmatched = previous_count.min(staged.count);
         for (key, method) in [
             ("native", "native"),
             ("exact", "exact"),
@@ -143,16 +155,31 @@ fn commit(
             ("semantic", "relocated"),
         ] {
             check_cancel(cancel)?;
+            if unmatched == 0 {
+                break;
+            }
             // Count the entire unmatched scan at every stage, never a page/batch in isolation.
-            tx.execute(&format!("INSERT INTO import_matches
+            let added = tx.execute(&format!("INSERT INTO import_matches
                 WITH c AS (SELECT MIN(id) id,{key} k FROM import_current WHERE {key} IS NOT NULL AND id NOT IN(SELECT current_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1),
                 p AS (SELECT MIN(id) id,{key} k FROM import_previous WHERE {key} IS NOT NULL AND id NOT IN(SELECT previous_id FROM import_matches) GROUP BY {key} HAVING COUNT(*)=1)
                 SELECT c.id,p.id,?1 FROM c JOIN p USING(k) JOIN import_current cc ON cc.id=c.id JOIN import_previous pp ON pp.id=p.id
                 WHERE cc.symbols='[]' OR pp.symbols='[]' OR cc.symbols=pp.symbols"),[method])?;
+            unmatched = unmatched
+                .checked_sub(added)
+                .ok_or_else(|| AppError::InvalidInput("Invalid one-to-one match count".into()))?;
         }
         check_cancel(cancel)?;
         let artifact = Uuid::new_v4().to_string();
         tx.execute("INSERT INTO scan_artifacts(id,scan_run_id,scanner_id,format,raw_sarif,created_at) VALUES(?1,?2,'import','sarif',?3,?4)",params![artifact,run.id,staged.header.to_string(),timestamps::now_rfc3339()])?;
+        // Copy raw records in stage order within the same cancellable transaction.
+        let copied = tx.execute(
+            "INSERT INTO scan_artifact_results(artifact_id,run_index,result_index,raw_json)
+             SELECT ?1,run,idx,raw FROM import_stage.results",
+            [&artifact],
+        )?;
+        if copied != staged.count {
+            return Err(AppError::Sarif("Incomplete staged results".into()));
+        }
         let mut count = 0usize;
         let mut statement=tx.prepare("SELECT n.finding,n.candidate,m.previous_id,m.method,p.candidate FROM import_stage.normalized n LEFT JOIN import_matches m ON m.current_id=n.id LEFT JOIN import_previous p ON p.id=m.previous_id ORDER BY n.seq")?;
         let mut rows = statement.query([])?;
@@ -163,7 +190,7 @@ fn commit(
             let identity: Option<String> = row.get(2)?;
             let previous = if let Some(id) = identity {
                 let old: Candidate = serde_json::from_str(&row.get::<_, String>(4)?)?;
-                Some(tx.query_row("SELECT id,first_seen,last_seen,occurrence_count,fixed_at,reopened_at,state,status,note FROM finding_identities WHERE id=?1",[id],|r|Ok((old,
+                Some(tx.prepare_cached("SELECT id,first_seen,last_seen,occurrence_count,fixed_at,reopened_at,state,status,note FROM finding_identities WHERE id=?1")?.query_row([id],|r|Ok((old,
                     FindingLifecycle {identity_id:r.get(0)?,first_seen:r.get(1)?,last_seen:r.get(2)?,occurrence_count:read_index(r, 3)?,fixed_at:r.get(4)?,reopened_at:r.get(5)?,state:parse_enum(&r.get::<_,String>(6)?),matched_by:None},
                     parse_enum(&r.get::<_,String>(7)?),r.get(8)?)))?)
             } else {
@@ -191,7 +218,6 @@ fn commit(
                 .as_mut()
                 .ok_or_else(|| AppError::Sarif("Missing result reference".into()))?;
             reference.artifact_id = artifact.clone();
-            tx.execute("INSERT INTO scan_artifact_results(artifact_id,run_index,result_index,raw_json) SELECT ?1,run,idx,raw FROM import_stage.results WHERE run=?2 AND idx=?3",params![artifact,encode_index(reference.run_index)?,encode_index(reference.result_index)?])?;
             let assigned = lifecycle::assign_one(
                 &tx,
                 &finding,

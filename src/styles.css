@@ -419,3 +419,7 @@ kbd { font-size: 9px; padding: 2px 5px; border: 1px solid hsl(var(--line)); bord
 .trace-path select { width: 100%; background: hsl(var(--panel)); color: hsl(var(--ink)); border: 1px solid hsl(var(--line)); padding: 7px; border-radius: 4px; }
 .trace-step:focus-visible, section[aria-label="Trace debugger"]:focus-visible { outline: 2px solid hsl(var(--accent)); outline-offset: 2px; }
 .extension-card > label { display: block; margin: 12px 0; }
+
+.language-switch { padding: 6px 10px; border-radius: 6px; color: hsl(var(--muted)); font-size: 12px; }
+.language-switch:hover, .language-switch:focus-visible { color: hsl(var(--accent)); background: hsl(var(--accent) / .1); }
+:lang(zh-CN) .welcome-copy h1 { letter-spacing: -.02em; line-height: 1.25; }

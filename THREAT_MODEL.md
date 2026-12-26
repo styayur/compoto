@@ -1,0 +1,17 @@
+# Trust boundaries for Genesis
+
+The operator chooses a workspace and local database. Findings, SARIF, filenames, source text, scanner output, manifests, tool arguments and model text are untrusted. Treat every claim as data. Protect source, triage, credentials, application integrity and historical evidence. A hostile administrator or another process with equivalent write access can still replace files.
+
+| Boundary | Required control | Failure test or residual exposure |
+|---|---|---|
+| Import → SQLite | Disk staging, byte and count limits, typed metadata, cancellation, single transaction | Malformed JSON, trailing values, adversarial nesting, duplicates, cancel at commit. Staging still consumes temporary disk. |
+| Source → viewer | Canonical root, regular UTF-8 file, bounded read. Reject traversal, external links and Windows reparse escapes. | Include junctions and growth during read. Canonicalization alone cannot defeat hostile concurrent path swaps. |
+| Secret → logs | Redact keyed JSON and known patterns before persistence or events. Return only necessary fields to agents. | Synthetic canaries, private keys and huge lines. Arbitrary unlabelled secrets and local source remain sensitive. |
+| Host → agent | Local stdio, operator-bound project, no arbitrary paths, default read-only, per-request limits, explicit out-of-band write grant. | Reject cross-project queries, oversized input, unknown tools, unsolicited notifications and caller-supplied authorization. No scanner or shell capabilities. |
+| Migration → publication | Explicit command on closed apps, snapshot including WAL, independent backup and fresh target, integrity and schema checks. | Interruption, occupied target, config approvals, future schema and corrupt input. Restore from a verified copy. Do not trust databases received from third parties. |
+| Scanner → OS | Fixed executable and argv, deadlines, cancellation, bounded output, reviewed profile and binary digest. | Crashes and child processes. A native scanner inherits user privileges. Default network claims cannot cover user-launched binaries. |
+| Plugin experiments | Deny ambient WASI imports, cap memory and fuel, interrupt and isolate crashes, validate manifest and ABI. Check policies at every host call. | [Wasmtime](https://docs.wasmtime.dev/security.html) and [Cedar](https://docs.cedarpolicy.com/) require independent tests before admission. No implicit plugin execution. |
+| Identity → decision | Preserve method, origin, version and scope. A proposal cannot carry risk acceptance. Separate severity, conflict, missing coverage and verified closure. | Inject collisions, duplicated statements, stale evidence and revocation. A legacy Fixed observation describes a scan comparison only. |
+| Source → release | Exact main CI, protected PR, pinned actions, isolated signing and checksum validation, immutable history. | Self-signing authenticates a pinned signer only. Review changed workflows independently. |
+
+[Windows Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects) constrain processes and resources. File and network enforcement requires separately tested restrictions such as [AppContainer](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation). Evaluate [Landlock](https://docs.kernel.org/userspace-api/landlock.html) only on a compatible Linux ABI. Report unsupported isolation explicitly. Preserve the [private reporting route](SECURITY.md).

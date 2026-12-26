@@ -1,3 +1,4 @@
+import { useText } from "../lib/locale";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { LoaderCircle, ShieldAlert } from "lucide-react";
 import type { ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
@@ -47,8 +48,9 @@ export function EmptyState({ icon, title, description, action }: { icon?: ReactN
 }
 
 export function ErrorState({ error }: { error: unknown }) {
+  const t = useText();
   const message = typeof error === "string" ? error : error instanceof Error ? error.message : "Unexpected error";
-  return <div className="error-state"><strong>Unable to load this view.</strong><span>{message}</span></div>;
+  return <div className="error-state"><strong>{t("Unable to load this view.", "无法加载视图。")}</strong><span>{message}</span></div>;
 }
 
 export function Spinner({ label = "Loading" }: { label?: string }) {

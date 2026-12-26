@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/styayur/developer-security-workspace/security/advisories/new
+    url: https://github.com/styayur/compoto/security/advisories/new
     about: Report exploitable security issues privately. Do not open a public issue.
   - name: Design discussions
-    url: https://github.com/styayur/developer-security-workspace/discussions
+    url: https://github.com/styayur/compoto/discussions
     about: Use Discussions for implementation ideas, provider design, architecture, and usage questions.
   - name: Community and early feedback
     url: https://discord.gg/wA2xy6VPK

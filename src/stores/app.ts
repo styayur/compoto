@@ -9,7 +9,7 @@ interface AppStore {
 }
 export const useAppStore = create<AppStore>()(persist(
   (set) => ({
-    theme: "dark", sidebarCollapsed: false, inspectorCollapsed: false, commandOpen: false,
+    theme: "light", sidebarCollapsed: false, inspectorCollapsed: false, commandOpen: false,
     setActiveProject: (activeProjectId) => set({ activeProjectId, filters: undefined }), setTheme: (theme) => set({ theme }),
     toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
     toggleInspector: () => set((state) => ({ inspectorCollapsed: !state.inspectorCollapsed })),

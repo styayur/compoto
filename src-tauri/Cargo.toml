@@ -1,28 +1,38 @@
 [package]
-name = "developer-security-workspace"
-version = "1.0.1"
-description = "Local-first SARIF vulnerability explorer and scanner runtime"
+name = "compoto"
+version = "0.1.0"
+default-run = "compoto"
+description = "Local-first security computation and evidence reasoning"
 authors = ["Developer Security Workspace contributors"]
 edition = "2021"
 license = "AGPL-3.0-only"
-repository = "https://github.com/styayur/developer-security-workspace"
+repository = "https://github.com/styayur/compoto"
 
 [lib]
-name = "developer_security_workspace_lib"
+name = "compoto_core"
 crate-type = ["lib"]
 
+[[bin]]
+name = "compoto"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "compoto-cli"
+path = "src/cli.rs"
+
 [build-dependencies]
-tauri-build = { version = "2", features = [] }
+tauri-build = { version = "2", features = [], optional = true }
 
 [features]
 default = []
-desktop = ["dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-plugin-opener"]
+desktop = ["dep:tauri-build", "dep:tracing-subscriber", "dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-plugin-opener"]
 
 [dependencies]
 async-trait = "0.1"
 blake3 = "1"
 time = { version = "0.3.55", features = ["parsing"] }
-rusqlite = { version = "0.41", features = ["bundled", "serde_json", "hooks"] }
+rusqlite = { version = "0.41", features = ["bundled", "serde_json", "hooks", "backup"] }
 regex = "1"
 toml = "1.1"
 serde = { version = "1", features = ["derive"] }
@@ -34,7 +44,7 @@ thiserror = "2"
 tokio = { version = "1", features = ["fs", "io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
 tokio-util = "0.7"
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3", optional = true, features = ["env-filter"] }
 url = "2"
 uuid = { version = "1", features = ["v4", "serde"] }
 walkdir = "2"

@@ -379,4 +379,21 @@ mod tests {
         .to_string()
         .contains("cancelled"));
     }
+
+    #[tokio::test]
+    async fn unsuccessful_exit_is_never_reported_as_success() {
+        let (exe, args) = if cfg!(windows) {
+            (
+                which::which("where.exe").unwrap(),
+                vec!["compoto-nonexistent-synthetic-82e3.exe".into()],
+            )
+        } else {
+            (std::path::PathBuf::from("/bin/false"), Vec::new())
+        };
+        let result = run_command(&exe, &args, Path::new("."), CancellationToken::new(), None)
+            .await
+            .unwrap();
+        assert!(!result.success);
+        assert_ne!(result.status_code, Some(0));
+    }
 }

@@ -100,8 +100,18 @@ def main():
             expect(page.get_by_text('Open source', exact=True)).to_be_visible()
             assert page.locator('svg path').count() > 5
             page.screenshot(path=str(output / 'welcome.png'), full_page=True)
+            page.get_by_role('button', name='简体中文', exact=True).click()
+            expect(page.get_by_text('开放源代码', exact=True)).to_be_visible()
+            expect(page.locator('html')).to_have_attribute('lang', 'zh-CN')
+            page.reload(wait_until='networkidle')
+            expect(page.get_by_text('开放源代码', exact=True)).to_be_visible()
+            page.screenshot(path=str(output / 'welcome-zh.png'), full_page=True)
+            page.get_by_role('button', name='English', exact=True).click()
+            expect(page.get_by_text('Open source', exact=True)).to_be_visible()
+            expect(page.locator('html')).to_have_attribute('lang', 'en')
             assert not errors, errors
             evidence = dict(ok=True, checks=['real built React/Monaco render', 'legacy percentage layout recovery', 'actual pointer resizing', 'actual keyboard resizing', 'reload persistence', 'retained original legacy storage', 'synthetic triage mutation', 'trace tab', 'welcome SVG icons', 'zero page errors'], source_width=initial, resized_width=resized, errors=errors, limits=['Synthetic IPC only; no actual source scanning, native file access, production credentials or user data.'])
+            evidence['checks'].append('English and Simplified Chinese toggle and persisted preference')
             (output / 'report.json').write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
             browser.close()
     finally:

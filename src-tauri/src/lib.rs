@@ -33,7 +33,7 @@ pub fn run() {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "developer_security_workspace_lib=info".into()),
+                .unwrap_or_else(|_| "compoto_core=info".into()),
         )
         .with_target(false)
         .init();
@@ -80,11 +80,11 @@ pub fn run() {
             commands::system::verify_codeql
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Developer Security Workspace");
+        .expect("error while running Compoto");
 }
 
-#[cfg(not(feature = "desktop"))]
-pub fn run() {}
+pub mod agent;
+pub mod migration;
 
 #[cfg(test)]
 mod integration_tests {

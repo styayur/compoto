@@ -477,3 +477,103 @@ fn large_sarif_benchmark() {
         previous = Some(run.id);
     }
 }
+
+#[test]
+fn indexed_pages_preserve_order_and_offsets_on_reopen() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("page.db");
+    let db = Database::new(&path)?;
+    let p = db.open_project(&project(dir.path()))?;
+    let r = db.create_scan_run(&p.id, "scan")?;
+    let mut rows = Vec::new();
+    for i in 0..23 {
+        let mut f = finding(&p, &r.id, 23 - i);
+        if i % 3 == 0 {
+            f.severity = Severity::Critical;
+        }
+        rows.push(f);
+    }
+    db.insert_findings(&rows)?;
+    let filters = FindingFilters {
+        scan_run_id: Some(r.id),
+        ..Default::default()
+    };
+    db.lock()?
+        .execute_batch("DROP INDEX idx_findings_scan_page")?;
+    let old = db.list_findings(&filters)?;
+    drop(db);
+    let db = Database::new(&path)?;
+    assert_eq!(old.len(), 23);
+    for offset in (0..=25).step_by(5) {
+        let page = db.finding_page(&filters, offset, 5)?;
+        assert_eq!(page.total, old.len());
+        let expected: Vec<_> = old.iter().skip(offset).take(5).collect();
+        assert_eq!(
+            serde_json::to_value(page.items)?,
+            serde_json::to_value(expected)?
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn candidate_matches_cannot_join_triage_scopes() -> AppResult<()> {
+    for method in [
+        "context",
+        "relocated",
+        "reused native",
+        "conflicting context",
+        "lost symbol",
+    ] {
+        let dir = tempfile::tempdir()?;
+        let db = Database::new(&dir.path().join("triage.db"))?;
+        let p = db.open_project(&project(dir.path()))?;
+        let a = db.create_scan_run(&p.id, "scan")?;
+        let b = db.create_scan_run(&p.id, "scan")?;
+        let mut old = finding(&p, &a.id, 3);
+        let mut new = finding(&p, &b.id, 7);
+        old.location.logical_locations = vec!["guard".into()];
+        new.location.logical_locations = old.location.logical_locations.clone();
+        match method {
+            "lost symbol" => new.location.logical_locations.clear(),
+            "conflicting context" => (),
+            _ => new.location.file_path = "other.rs".into(),
+        }
+        if method == "reused native" {
+            old.native_fingerprint = Some("same".into());
+            new.native_fingerprint = old.native_fingerprint.clone();
+        }
+        old.fingerprints = crate::fingerprint::structured(&old);
+        new.fingerprints = crate::fingerprint::structured(&new);
+        if method == "context" || method == "conflicting context" {
+            old.fingerprints.context = Some("old".into());
+            new.fingerprints.context = Some(if method == "context" { "old" } else { "new" }.into());
+        }
+        let link = crate::matching::FindingMatcher::match_findings(
+            &[crate::matching::Candidate::from_finding(&old)],
+            &[crate::matching::Candidate::from_finding(&new)],
+        );
+        assert_eq!(link.len(), 1, "{method}");
+        db.insert_findings(std::slice::from_ref(&old))?;
+        db.update_triage(
+            &old.id,
+            FindingStatus::AcceptedRisk,
+            Some("prior review".into()),
+        )?;
+        db.insert_findings(std::slice::from_ref(&new))?;
+        let observed = db.get_finding(&new.id)?;
+        assert_eq!(observed.status, FindingStatus::New, "{method}");
+        assert!(observed.triage_note.is_none());
+        assert_ne!(
+            observed.lifecycle.identity_id,
+            db.get_finding(&old.id)?.lifecycle.identity_id
+        );
+        db.update_triage(&new.id, FindingStatus::Confirmed, None)?;
+        assert_eq!(db.get_finding(&old.id)?.status, FindingStatus::AcceptedRisk);
+        assert_eq!(
+            db.get_finding(&old.id)?.triage_note.as_deref(),
+            Some("prior review")
+        );
+    }
+    Ok(())
+}

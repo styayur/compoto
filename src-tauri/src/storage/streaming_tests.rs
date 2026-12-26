@@ -192,10 +192,84 @@ fn streaming_large_benchmark() {
             query.elapsed().as_millis(),
             serde_json::to_vec(&page).unwrap().len()
         );
+        if std::env::var_os("COMPOTO_QUERY_SAMPLES").is_some() {
+            let expected = serde_json::to_vec(&page).unwrap();
+            assert_eq!(count, 100_000);
+            assert_eq!(page.items.len(), 100);
+            assert!(expected.len() < 128 * 1024);
+            for sample in 0..10 {
+                let query = std::time::Instant::now();
+                let sampled = db
+                    .finding_page(
+                        &FindingFilters {
+                            scan_run_id: Some(run.id.clone()),
+                            ..Default::default()
+                        },
+                        0,
+                        100,
+                    )
+                    .unwrap();
+                println!(
+                    "query_sample pass={pass} sample={sample} us={}",
+                    query.elapsed().as_micros()
+                );
+                assert_eq!(expected, serde_json::to_vec(&sampled).unwrap());
+            }
+        }
         if let Some(old) = previous {
             let diff = db.scan_diff(&p.id, &run.id, Some(&old)).unwrap().unwrap();
             assert_eq!(diff.existing_count, count);
+            println!("existing={}", diff.existing_count);
         }
         previous = Some(run.id);
     }
+}
+
+#[test]
+fn deterministic_byte_mutations_never_publish_partial_imports() {
+    // Exercise the actual disk-backed parser. Keep the seed and all iterations stable.
+    let dir = tempfile::tempdir().unwrap();
+    let (db, project) = setup(dir.path());
+    let path = dir.path().join("mutation.sarif");
+    write_report(&path, 2);
+    let seed = std::fs::read(&path).unwrap();
+    let mut state = 0x434f4d50_u32;
+    let mut failures = 0;
+    for round in 0..80 {
+        state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+        let mut input = seed.clone();
+        let index = state as usize % input.len();
+        match round % 4 {
+            0 => input.truncate(index),
+            1 => input[index] ^= 0xff,
+            2 => input.extend_from_slice(b"[]"),
+            _ => {
+                input[index] = (state >> 16) as u8;
+            }
+        }
+        std::fs::write(&path, input).unwrap();
+        let run = db.create_scan_run(&project.id, "sarif_import").unwrap();
+        let result = streaming::import(
+            &db,
+            &path,
+            &project,
+            &run,
+            &CancellationToken::new(),
+            &|_| {},
+        );
+        let rows = db
+            .list_findings(&FindingFilters {
+                scan_run_id: Some(run.id.clone()),
+                ..Default::default()
+            })
+            .unwrap();
+        if let Ok(count) = result {
+            assert_eq!(rows.len(), count);
+        } else {
+            failures += 1;
+            assert!(rows.is_empty(), "partial commit in round {round}");
+            assert!(db.scan_artifacts(&run.id).unwrap().is_empty());
+        }
+    }
+    assert!(failures >= 40);
 }

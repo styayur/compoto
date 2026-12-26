@@ -754,8 +754,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "developer-security-workspace"
-version = "1.0.1"
+name = "compoto"
+version = "0.1.0"
 dependencies = [
  "async-trait",
  "blake3",

@@ -1,0 +1,768 @@
+{
+  "date": "2026-12-26",
+  "repos": [
+    {
+      "project": "rust-fuzz/cargo-fuzz",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "rust-fuzz/cargo-fuzz",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-16T16:44:19Z"
+      },
+      "sha": "987039d068af5c1ec2631fb1946e9ac834a2bf91",
+      "latest": {
+        "published_at": "2026-06-09T18:39:29Z",
+        "tag_name": "0.13.2"
+      },
+      "first_tag": "v0.11.0",
+      "advisories": [],
+      "sbom_entries": 108,
+      "manifests": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "licenses": {
+        "MIT OR Apache-2.0": 67,
+        "MIT": 7,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 14,
+        "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 1,
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+        "Apache-2.0 OR MIT": 5,
+        "Apache-2.0": 2,
+        "Unlicense OR MIT": 2,
+        "Zlib": 1,
+        "MIT OR Apache-2.0 OR Zlib": 1,
+        "unknown": 7
+      },
+      "version": "0.13.2",
+      "license": "MIT OR Apache-2.0",
+      "flags": [
+        "r-efi\t6.0.0\tMIT OR Apache-2.0 OR LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "project": "cedar-policy/cedar",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "cedar-policy/cedar",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-23T00:44:55Z"
+      },
+      "sha": "48982583c04173b2e03230e752e2a65464dd6661",
+      "latest": {
+        "published_at": "2026-12-16T19:01:38Z",
+        "tag_name": "v4.16.0"
+      },
+      "first_tag": "v4.16.0",
+      "advisories": [
+        "GHSA-86ph-h37m-65gc\tmedium\t2026-12-21T19:59:30Z",
+        "GHSA-m84h-6f26-p3p7\thigh\t2026-10-22T13:44:49Z",
+        "GHSA-c33x-vcv4-vg3g\tlow\t2026-06-25T13:54:06Z"
+      ],
+      "sbom_entries": 479,
+      "manifests": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "NOTICE",
+        "THIRD_PARTY_LICENSES.txt",
+        "clippy.toml",
+        "deny.toml"
+      ],
+      "licenses": {
+        "unknown": 94,
+        "Apache-2.0": 26,
+        "MIT OR Apache-2.0": 207,
+        "Apache-2.0 OR MIT": 31,
+        "Unicode-3.0": 18,
+        "MIT": 67,
+        "Unlicense OR MIT": 17,
+        "Zlib OR Apache-2.0 OR MIT": 1,
+        "MIT OR Zlib OR Apache-2.0": 1,
+        "Zlib": 2,
+        "0BSD OR MIT OR Apache-2.0": 1,
+        "ISC": 1,
+        "MPL-2.0": 2,
+        "BSD-2-Clause OR Apache-2.0 OR MIT": 2,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 3,
+        "MIT-0": 1,
+        "Apache-2.0 WITH LLVM-exception": 1,
+        "LicenseRef-bad-non-standard": 1,
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 2,
+        "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 1
+      },
+      "version": "v4.16.0",
+      "license": "Apache-2.0",
+      "flags": [
+        "r-efi\t7.2.0\tMIT OR Apache-2.0 OR LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "project": "TimelyDataflow/differential-dataflow",
+      "info": {
+        "archived": false,
+        "default_branch": "master",
+        "full_name": "TimelyDataflow/differential-dataflow",
+        "license": "MIT",
+        "pushed_at": "2026-12-25T16:22:59Z"
+      },
+      "sha": "f9ccd506f45f0802bebee17c806bcbba19c221d5",
+      "latest": {
+        "published_at": "2026-11-22T22:13:02Z",
+        "tag_name": "differential-dogs3-v0.26.1"
+      },
+      "first_tag": "v0.12.0",
+      "advisories": [],
+      "sbom_entries": 215,
+      "manifests": [
+        "COPYRIGHT",
+        "Cargo.toml",
+        "LICENSE",
+        "release-plz.toml"
+      ],
+      "licenses": {
+        "BSD-2-Clause": 5,
+        "MIT": 144,
+        "MPL-2.0": 12,
+        "ISC": 10,
+        "Apache-2.0": 15,
+        "BSD-3-Clause": 2,
+        "EPL-2.0": 1,
+        "BlueOak-1.0.0": 1,
+        "BSD-2-Clause AND BSD-2-Clause-Views": 1,
+        "CC0-1.0": 1,
+        "CC-BY-4.0": 1,
+        "0BSD": 1,
+        "unknown": 21
+      },
+      "version": "0.26.1",
+      "license": "MIT",
+      "flags": []
+    },
+    {
+      "project": "egraphs-good/egg",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "egraphs-good/egg",
+        "license": "MIT",
+        "pushed_at": "2026-09-28T21:57:08Z"
+      },
+      "sha": "73975c9819efb4af2f3c6c1b44fa53f8c5742574",
+      "latest": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/releases/releases#get-the-latest-release",
+        "status": "404"
+      },
+      "first_tag": "v0.11.0",
+      "advisories": [],
+      "sbom_entries": 21,
+      "manifests": [
+        "Cargo.toml",
+        "LICENSE"
+      ],
+      "licenses": {
+        "unknown": 20,
+        "MIT": 1
+      },
+      "version": "0.11.0",
+      "license": "MIT",
+      "flags": []
+    },
+    {
+      "project": "egraphs-good/egglog",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "egraphs-good/egglog",
+        "license": "MIT",
+        "pushed_at": "2026-12-20T08:51:59Z"
+      },
+      "sha": "04249aea16fe81575301e8e8efa48d879d757d1d",
+      "latest": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/releases/releases#get-the-latest-release",
+        "status": "404"
+      },
+      "first_tag": "v3.0.0",
+      "advisories": [],
+      "sbom_entries": 228,
+      "manifests": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "clippy.toml",
+        "rust-toolchain.toml"
+      ],
+      "licenses": {
+        "unknown": 11,
+        "MIT OR Apache-2.0": 151,
+        "MIT": 22,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 6,
+        "Unlicense OR MIT": 6,
+        "Apache-2.0": 5,
+        "Apache-2.0 OR MIT": 14,
+        "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 1,
+        "MPL-2.0+": 3,
+        "MPL-2.0": 1,
+        "Zlib": 1,
+        "BSD-2-Clause OR Apache-2.0 OR MIT": 2,
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 2,
+        "LicenseRef-bad-non-standard": 1,
+        "Apache-2.0 OR BSL-1.0": 1,
+        "BSD-3-Clause": 1
+      },
+      "version": "3.0.0",
+      "license": "MIT",
+      "flags": [
+        "r-efi\t5.3.0\tMIT OR Apache-2.0 OR LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "project": "guacsec/guac",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "guacsec/guac",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-25T17:47:17Z"
+      },
+      "sha": "7f9ce7e3857f2b9365f7656b7edea406e5c54ae1",
+      "latest": {
+        "published_at": "2026-03-13T18:37:52Z",
+        "tag_name": "v1.1.0"
+      },
+      "first_tag": "v1.1.0",
+      "advisories": [],
+      "sbom_entries": 519,
+      "manifests": [
+        "LICENSE",
+        "go.mod"
+      ],
+      "licenses": {
+        "Apache-2.0 AND BSD-3-Clause": 20,
+        "MIT": 159,
+        "BSD-3-Clause": 54,
+        "MPL-2.0": 10,
+        "Apache-2.0": 192,
+        "BSD-3-Clause AND Apache-2.0 AND MIT": 1,
+        "BSD-3-Clause AND MPL-2.0": 1,
+        "ISC": 3,
+        "BSD-2-Clause": 16,
+        "Apache-2.0 AND MIT": 6,
+        "unknown": 26,
+        "BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang": 7,
+        "Apache-2.0 AND BSD-3-Clause AND MIT": 2,
+        "Apache-2.0 AND LicenseRef-scancode-dco-1.1 AND MIT": 1,
+        "BSD-3-Clause AND MIT": 2,
+        "BSD-2-Clause-Views": 1,
+        "BSD-2-Clause AND ISC": 1,
+        "BSD-3-Clause AND CC-BY-4.0 AND LicenseRef-scancode-google-patent-license-golang": 1,
+        "CC0-1.0": 1,
+        "Apache-2.0 AND CC-BY-4.0 AND MIT": 1,
+        "MIT AND BSD-3-Clause": 2,
+        "Apache-2.0 AND CC-BY-4.0 AND GPL-2.0": 1,
+        "MIT AND BSD-3-Clause AND ISC": 1,
+        "Unlicense": 2,
+        "MIT AND BSD-3-Clause AND Apache-2.0": 1,
+        "MIT AND Apache-2.0": 1,
+        "Apache-2.0 AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-only WITH Bison-exception-2.2 AND GPL-2.0-or-later AND MIT": 1,
+        "Apache-2.0 AND JSON": 1,
+        "BSD-2-Clause-Views AND BSD-3-Clause": 1,
+        "0BSD AND LicenseRef-scancode-public-domain": 1,
+        "Apache-2.0 AND CC-BY-SA-4.0": 1,
+        "Apache-2.0 AND MIT AND BSD-3-Clause": 1
+      },
+      "version": "v1.1.0",
+      "license": "Apache-2.0",
+      "flags": [
+        "github.com/spdx/tools-golang\tv0.5.7\tApache-2.0 AND CC-BY-4.0 AND GPL-2.0",
+        "github.com/github/go-spdx/v2\tv2.4.0\tApache-2.0 AND BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-only WITH Bison-exception-2.2 AND GPL-2.0-or-later AND MIT"
+      ]
+    },
+    {
+      "project": "GumTreeDiff/gumtree",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "GumTreeDiff/gumtree",
+        "license": "LGPL-3.0",
+        "pushed_at": "2026-12-26T10:46:44Z"
+      },
+      "sha": "98cec0e34f01ff3adbcc5516d7ee83cb8cf6eb2c",
+      "latest": {
+        "published_at": "2026-10-09T07:47:57Z",
+        "tag_name": "v4.1.0"
+      },
+      "first_tag": "v4.1.0",
+      "advisories": [],
+      "sbom_entries": 8,
+      "manifests": [
+        "COPYING",
+        "COPYING.LESSER",
+        "THIRD-PARTY-NOTICES",
+        "build.gradle",
+        "gradle",
+        "gradlew",
+        "gradlew.bat",
+        "settings.gradle"
+      ],
+      "licenses": {
+        "unknown": 7,
+        "LGPL-3.0": 1
+      },
+      "version": "v4.1.0",
+      "license": "LGPL v3 text",
+      "flags": [
+        "com.github.GumTreeDiff/gumtree\tmain\t\tLGPL-3.0"
+      ]
+    },
+    {
+      "project": "joernio/joern",
+      "info": {
+        "archived": false,
+        "default_branch": "master",
+        "full_name": "joernio/joern",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-26T09:09:01Z"
+      },
+      "sha": "5c3581102b127de67d1e10ee64a74fe466cdc17c",
+      "latest": {
+        "published_at": "2026-12-26T08:05:53Z",
+        "tag_name": "v4.0.720"
+      },
+      "first_tag": "v4.0.720",
+      "advisories": [],
+      "sbom_entries": 19,
+      "manifests": [
+        "LICENSE",
+        "MODULE.bazel.lock",
+        "build.sbt"
+      ],
+      "licenses": {
+        "Apache-2.0": 3,
+        "unknown": 16
+      },
+      "version": "v4.0.720",
+      "license": "Apache-2.0",
+      "flags": []
+    },
+    {
+      "project": "google/osv-scanner",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "google/osv-scanner",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-23T20:58:07Z"
+      },
+      "sha": "39c075afd740cfff8a573a85e51547500e22147d",
+      "latest": {
+        "published_at": "2026-12-22T06:14:03Z",
+        "tag_name": "v2.8.1"
+      },
+      "first_tag": "v2.8.1",
+      "advisories": [],
+      "sbom_entries": 303,
+      "manifests": [
+        "LICENSE",
+        "go.mod",
+        "osv-scanner.toml"
+      ],
+      "licenses": {
+        "MIT": 119,
+        "BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang": 8,
+        "Apache-2.0": 57,
+        "Apache-2.0 AND CC-BY-SA-4.0": 1,
+        "Apache-2.0 AND BSD-3-Clause": 5,
+        "BSD-3-Clause": 39,
+        "MPL-2.0": 1,
+        "Unlicense": 1,
+        "ISC": 2,
+        "BSD-2-Clause": 7,
+        "unknown": 32,
+        "BSD-3-Clause AND CC-BY-4.0 AND LicenseRef-scancode-google-patent-license-golang": 1,
+        "BSD-3-Clause AND MIT": 3,
+        "Apache-2.0 AND BSD-3-Clause AND MIT": 1,
+        "Apache-2.0 AND MIT AND CC-BY-4.0": 1,
+        "Apache-2.0 AND MIT": 3,
+        "MIT AND BSD-3-Clause AND Apache-2.0": 1,
+        "BSD-3-Clause AND Apache-2.0 AND MIT": 1,
+        "BSD-3-Clause AND MPL-2.0": 1,
+        "BSD-2-Clause-Views AND BSD-3-Clause": 1,
+        "Apache-2.0 AND LicenseRef-scancode-dco-1.1 AND MIT": 1,
+        "MIT-0": 1,
+        "CC-BY-3.0 AND MIT": 1,
+        "BSD-2-Clause AND ISC": 1,
+        "Apache-2.0 AND CC-BY-4.0 AND GPL-2.0": 1,
+        "Ruby AND BSD-2-Clause": 4,
+        "BSD-2-Clause OR Ruby OR (BSD-2-Clause AND Ruby)": 1,
+        "Ruby OR (GPL-2.0 AND GPL-2.0-only) OR (GPL-2.0 AND Ruby) OR (GPL-2.0-only AND Ruby)": 1,
+        "MIT AND Ruby": 1,
+        "Ruby": 1,
+        "Ruby OR BSD-2-Clause": 1,
+        "BSD-2-Clause OR Ruby": 1,
+        "MIT OR BSD-2-Clause": 1,
+        "(BSD-2-Clause AND BSD-3-Clause AND Ruby) OR (BSD-2-Clause AND BSD-3-Clause)": 1,
+        "(BSD-2-Clause AND MIT AND Ruby) OR (BSD-2-Clause AND MIT)": 1
+      },
+      "version": "v2.8.1",
+      "license": "Apache-2.0",
+      "flags": [
+        "github.com/spdx/tools-golang\tv0.5.7\tApache-2.0 AND CC-BY-4.0 AND GPL-2.0",
+        "eventmachine\t1.2.7\tRuby OR (GPL-2.0 AND GPL-2.0-only) OR (GPL-2.0 AND Ruby) OR (GPL-2.0-only AND Ruby)"
+      ]
+    },
+    {
+      "project": "landlock-lsm/rust-landlock",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "landlock-lsm/rust-landlock",
+        "license": "NOASSERTION",
+        "pushed_at": "2026-11-20T16:59:27Z"
+      },
+      "sha": "a05c417578557827ddedabe130615bef1e9de376",
+      "latest": {
+        "published_at": "2026-11-20T17:02:24Z",
+        "tag_name": "v0.4.8"
+      },
+      "first_tag": "v0.4.8",
+      "advisories": [],
+      "sbom_entries": 14,
+      "manifests": [
+        "COPYRIGHT",
+        "Cargo.toml",
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "licenses": {
+        "unknown": 14
+      },
+      "version": "v0.4.8",
+      "license": "MIT OR Apache-2.0",
+      "flags": []
+    },
+    {
+      "project": "TimelyDataflow/timely-dataflow",
+      "info": {
+        "archived": false,
+        "default_branch": "master",
+        "full_name": "TimelyDataflow/timely-dataflow",
+        "license": "MIT",
+        "pushed_at": "2026-12-15T22:59:26Z"
+      },
+      "sha": "7e81cdeeb1588f15707e9b210b3c32c4c4fabcc1",
+      "latest": {
+        "published_at": "2026-11-05T18:19:30Z",
+        "tag_name": "timely-v0.32.0"
+      },
+      "first_tag": "v0.12.0",
+      "advisories": [],
+      "sbom_entries": 21,
+      "manifests": [
+        "COPYRIGHT",
+        "Cargo.toml",
+        "LICENSE",
+        "clippy.toml",
+        "release-plz.toml"
+      ],
+      "licenses": {
+        "unknown": 20,
+        "MIT": 1
+      },
+      "version": "0.32.0",
+      "license": "MIT",
+      "flags": []
+    },
+    {
+      "project": "tree-sitter/tree-sitter",
+      "info": {
+        "archived": false,
+        "default_branch": "master",
+        "full_name": "tree-sitter/tree-sitter",
+        "license": "MIT",
+        "pushed_at": "2026-12-26T09:09:12Z"
+      },
+      "sha": "cf7dc73453f27ddff708429e1a39a7788124b040",
+      "latest": {
+        "published_at": "2026-12-14T00:41:38Z",
+        "tag_name": "v0.27.3"
+      },
+      "first_tag": "v0.27.3",
+      "advisories": [],
+      "sbom_entries": 637,
+      "manifests": [
+        ".taplo.toml",
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "clippy.toml",
+        "flake.lock",
+        "rustfmt.toml"
+      ],
+      "licenses": {
+        "unknown": 41,
+        "MIT": 297,
+        "BSD-2-Clause": 10,
+        "ISC": 23,
+        "Apache-2.0": 30,
+        "BSD-3-Clause": 10,
+        "BSD-2-Clause AND BSD-2-Clause-Views": 2,
+        "BlueOak-1.0.0": 6,
+        "ISC AND MIT": 1,
+        "0BSD AND ISC AND MIT": 1,
+        "Apache-2.0 AND MIT": 1,
+        "BSD-3-Clause AND ISC AND MIT": 1,
+        "CC0-1.0": 2,
+        "JSON AND MIT": 1,
+        "CC-BY-3.0": 1,
+        "EPL-2.0": 1,
+        "MIT OR Apache-2.0": 139,
+        "Apache-2.0 WITH LLVM-exception": 29,
+        "(Apache-2.0 OR MIT) AND BSD-3-Clause": 1,
+        "Apache-2.0 OR MIT": 20,
+        "Zlib": 1,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 7,
+        "Unlicense OR MIT": 6,
+        "BSD-2-Clause OR MIT OR Apache-2.0": 1,
+        "CC0-1.0 OR MIT-0 OR Apache-2.0": 1,
+        "Zlib OR Apache-2.0 OR MIT": 2,
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+        "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 1
+      },
+      "version": "v0.27.3",
+      "license": "MIT",
+      "flags": [
+        "r-efi\t7.2.0\tMIT OR Apache-2.0 OR LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "project": "bytecodealliance/wasmtime",
+      "info": {
+        "archived": false,
+        "default_branch": "main",
+        "full_name": "bytecodealliance/wasmtime",
+        "license": "Apache-2.0",
+        "pushed_at": "2026-12-24T01:58:45Z"
+      },
+      "sha": "2984ebe33cde25d67ea118063785fd101690c13b",
+      "latest": {
+        "published_at": "2026-12-22T22:11:34Z",
+        "tag_name": "v52.0.1"
+      },
+      "first_tag": "v52.0.1",
+      "advisories": [
+        "GHSA-gcf4-4grr-pjg8\tmedium\t2026-12-17T20:59:44Z",
+        "GHSA-pjcp-54pf-p75p\thigh\t2026-12-17T20:59:51Z",
+        "GHSA-gwgc-gc57-mv5f\tlow\t2026-12-04T21:25:43Z",
+        "GHSA-w2v8-7333-jx5p\tmedium\t2026-12-04T21:24:44Z",
+        "GHSA-5465-gf7f-ghgp\tlow\t2026-12-04T21:22:32Z",
+        "GHSA-fc7q-w4mv-833p\tlow\t2026-12-04T21:26:03Z",
+        "GHSA-68w3-gjjh-vrrc\tlow\t2026-12-04T21:25:11Z",
+        "GHSA-2fwf-9c8x-wc25\tlow\t2026-12-17T20:59:58Z",
+        "GHSA-3w86-2w25-m799\tlow\t2026-12-04T21:27:12Z",
+        "GHSA-jhrw-5vg6-wjrr\tmedium\t2026-12-04T21:26:52Z",
+        "GHSA-hp5q-cm98-8mcj\tlow\t2026-12-04T21:27:32Z",
+        "GHSA-m52w-cccm-qw7c\tmedium\t2026-12-04T21:23:32Z",
+        "GHSA-ww46-ggg6-p7m4\tmedium\t2026-12-04T21:22:57Z",
+        "GHSA-pv4f-cfmc-gph7\thigh\t2026-12-04T21:23:52Z",
+        "GHSA-wpp4-fx5c-2pjv\tcritical\t2026-12-04T21:28:21Z",
+        "GHSA-52vg-7v39-w5jm\tlow\t2026-12-04T21:24:12Z",
+        "GHSA-6f38-8qp3-g7gf\tlow\t2026-12-04T21:27:56Z",
+        "GHSA-6gh3-x826-qmwh\tmedium\t2026-12-04T21:21:00Z",
+        "GHSA-2w65-gj86-pqc2\thigh\t2026-12-04T21:26:30Z",
+        "GHSA-grwg-pjfq-cww7\tcritical\t2026-12-04T21:21:46Z",
+        "GHSA-5gh2-8r5m-vwxm\tmedium\t2026-12-04T21:20:35Z",
+        "GHSA-f3r3-8j58-f227\tmedium\t2026-12-04T21:21:21Z",
+        "GHSA-2r66-xccj-ch65\tmedium\t2026-12-04T21:22:10Z",
+        "GHSA-f2pq-268w-886c\thigh\t2026-11-19T19:53:19Z",
+        "GHSA-2674-w29h-wqvj\tlow\t2026-11-16T21:19:23Z",
+        "GHSA-f8mm-ggr3-89wh\tmedium\t2026-11-16T21:19:06Z",
+        "GHSA-rc4p-x33f-vpr2\tlow\t2026-11-16T21:18:46Z",
+        "GHSA-hj27-mpw9-ff4c\tlow\t2026-11-16T21:18:21Z",
+        "GHSA-wvgq-g5hf-6gm6\tlow\t2026-11-16T21:18:01Z",
+        "GHSA-43j2-gcp4-m22g\tmedium\t2026-11-16T21:17:24Z",
+        "GHSA-5m8g-xhq4-4h93\tmedium\t2026-11-16T21:16:57Z",
+        "GHSA-xrvr-8678-5wp8\tlow\t2026-11-16T21:16:42Z",
+        "GHSA-h4wp-g4x3-7398\tlow\t2026-10-29T19:06:42Z",
+        "GHSA-6fr9-xmw9-5352\tmedium\t2026-10-29T19:06:21Z",
+        "GHSA-3982-jqvv-277m\tlow\t2026-10-29T19:06:09Z",
+        "GHSA-qw58-7h65-crq2\tlow\t2026-10-29T19:06:00Z",
+        "GHSA-hmmr-87qq-258j\tmedium\t2026-10-29T19:05:50Z",
+        "GHSA-9pvw-hwfg-92h5\tmedium\t2026-10-19T19:21:51Z",
+        "GHSA-897f-g5gm-fmxm\tcritical\t2026-10-19T19:21:24Z",
+        "GHSA-mghf-wjfp-p5xm\tcritical\t2026-10-19T19:21:02Z",
+        "GHSA-9prg-84vf-g5fc\tmedium\t2026-10-19T19:20:41Z",
+        "GHSA-jxcf-8qw5-5c33\tlow\t2026-10-19T19:20:21Z",
+        "GHSA-5qpp-g3j2-8frx\tlow\t2026-10-14T17:24:30Z",
+        "GHSA-r8xh-cgf7-392j\tlow\t2026-10-19T19:20:02Z",
+        "GHSA-w36r-2hch-9xp9\tmedium\t2026-10-14T17:24:42Z",
+        "GHSA-m9f7-9w4p-gv38\thigh\t2026-10-14T17:23:56Z",
+        "GHSA-54p9-vhhq-8f7q\tmedium\t2026-10-14T17:25:01Z",
+        "GHSA-p79w-pv2r-29qp\tlow\t2026-10-14T17:25:12Z",
+        "GHSA-q554-3cjc-rx7p\tmedium\t2026-10-14T17:25:27Z",
+        "GHSA-63h4-6cx9-pjfj\tmedium\t2026-10-14T17:25:39Z",
+        "GHSA-vcg5-q8m5-8379\tmedium\t2026-10-14T17:25:52Z",
+        "GHSA-wjc8-633q-pwxr\tmedium\t2026-10-14T17:27:18Z",
+        "GHSA-hmwq-g22x-qjw5\tmedium\t2026-10-14T17:27:04Z",
+        "GHSA-m6w2-jwq2-cv2c\tmedium\t2026-10-14T17:26:51Z",
+        "GHSA-5hhx-4wrr-3j9g\tmedium\t2026-10-14T17:26:40Z",
+        "GHSA-7v24-42x9-pxf7\tmedium\t2026-10-14T17:26:28Z",
+        "GHSA-3r89-v5mq-j5xf\tmedium\t2026-10-14T17:26:17Z",
+        "GHSA-93g3-36p8-x2gc\tmedium\t2026-10-14T17:26:02Z",
+        "GHSA-hw8m-q44c-ggrf\tmedium\t2026-10-02T19:38:57Z",
+        "GHSA-j366-h8gg-77pm\tmedium\t2026-10-02T19:39:05Z",
+        "GHSA-gqmc-89g8-p25r\tmedium\t2026-10-02T19:39:11Z",
+        "GHSA-w4qr-p94g-mjhv\tmedium\t2026-10-02T19:39:15Z",
+        "GHSA-cfhf-m2cr-62wj\tmedium\t2026-10-02T19:39:19Z",
+        "GHSA-32h6-97mm-8q3c\tcritical\t2026-10-02T19:39:24Z",
+        "GHSA-mr2v-56j5-cmfc\tmedium\t2026-10-02T19:39:28Z",
+        "GHSA-96f6-r43r-8c24\tlow\t2026-10-02T19:38:47Z",
+        "GHSA-j2g9-4prp-pf6h\tmedium\t2026-09-24T19:24:34Z",
+        "GHSA-c9gc-w9vx-w86p\tmedium\t2026-09-24T19:24:54Z",
+        "GHSA-jqpg-j7w6-42pr\tlow\t2026-09-24T19:25:09Z",
+        "GHSA-m63x-6p34-q65x\tmedium\t2026-09-24T19:25:31Z",
+        "GHSA-x84v-gj2h-g759\tmedium\t2026-08-20T17:59:21Z",
+        "GHSA-vqjp-4c8c-hfgg\thigh\t2026-08-20T17:59:17Z",
+        "GHSA-hgjw-h833-99q9\tlow\t2026-07-31T16:23:22Z",
+        "GHSA-2hw9-mc66-jc2q\tlow\t2026-07-31T16:23:26Z",
+        "GHSA-4ch3-9j33-3pmj\tmedium\t2026-06-24T19:40:02Z",
+        "GHSA-3p27-qvp9-27qf\tlow\t2026-06-15T17:14:11Z",
+        "GHSA-2r75-cxrj-cmph\thigh\t2026-05-21T19:37:02Z",
+        "GHSA-p8xm-42r7-89xg\tmedium\t2026-04-30T16:13:48Z",
+        "GHSA-394w-hwhg-8vgm\tmedium\t2026-04-09T16:50:28Z",
+        "GHSA-hfr4-7c6c-48w2\tlow\t2026-04-09T16:50:50Z",
+        "GHSA-6wgr-89rj-399p\tlow\t2026-04-09T16:50:56Z",
+        "GHSA-m9w2-8782-2946\tlow\t2026-04-09T16:51:02Z",
+        "GHSA-q49f-xg75-m9xw\tmedium\t2026-04-09T16:51:06Z",
+        "GHSA-qqfj-4vcm-26hv\tmedium\t2026-04-09T16:51:11Z",
+        "GHSA-f984-pcp8-v2p7\tmedium\t2026-04-09T16:51:19Z",
+        "GHSA-jxhv-7h78-9775\tmedium\t2026-04-09T16:51:26Z",
+        "GHSA-m758-wjhj-p3jq\tmedium\t2026-04-09T16:51:31Z",
+        "GHSA-jhxm-h53p-jm7w\tcritical\t2026-04-09T16:51:35Z",
+        "GHSA-xx5w-cvp6-jv83\tcritical\t2026-04-09T16:51:40Z",
+        "GHSA-hx6p-xpx3-jvvv\tmedium\t2026-04-09T16:51:46Z",
+        "GHSA-243v-98vx-264h\tmedium\t2026-02-24T18:58:30Z",
+        "GHSA-xjhv-v822-pf94\tmedium\t2026-02-24T18:58:34Z",
+        "GHSA-852m-cvvp-9p4w\tmedium\t2026-02-24T18:58:38Z",
+        "GHSA-vc8c-j3xm-xj73\tmedium\t2026-01-27T00:33:21Z",
+        "GHSA-hc7m-r6v8-hg9q\tlow\t2025-11-11T18:22:50Z",
+        "GHSA-4h67-722j-5pmc\tlow\t2025-10-24T21:40:36Z",
+        "GHSA-vvp9-h8p2-xwfc\tlow\t2025-10-07T17:23:56Z",
+        "GHSA-fm79-3f68-h2fc\tlow\t2025-07-18T16:47:52Z",
+        "GHSA-c2f5-jxjv-2hh8\tlow\t2024-11-05T19:47:21Z",
+        "GHSA-7qmx-3fpx-r45m\tlow\t2024-10-09T17:00:53Z",
+        "GHSA-q8hx-mm92-4wvg\tmedium\t2024-10-09T17:01:12Z",
+        "GHSA-75hq-h6g9-h4q5\tlow\t2024-04-02T19:13:27Z",
+        "GHSA-gw5p-q8mj-p7gh\tlow\t2023-09-14T18:29:36Z",
+        "GHSA-ch89-5g45-qwc7\tlow\t2023-04-27T16:50:43Z",
+        "GHSA-xm67-587q-r2vw\tlow\t2023-03-08T19:38:37Z",
+        "GHSA-ff4p-7xrq-q5r8\tcritical\t2023-03-08T19:38:40Z",
+        "GHSA-h84q-m8rr-3v9q\tlow\t2022-11-10T19:00:40Z",
+        "GHSA-wh6w-3828-g9qf\thigh\t2022-11-10T19:00:48Z",
+        "GHSA-44mr-8vmm-wjhg\tmedium\t2022-11-10T19:00:55Z",
+        "GHSA-5fhj-g3p3-pq9g\tmedium\t2022-07-20T16:54:09Z",
+        "GHSA-7f6x-jwh5-m9r4\tmedium\t2022-07-20T16:54:19Z",
+        "GHSA-jqwc-c49r-4w2x\tmedium\t2022-06-27T22:30:09Z",
+        "GHSA-gwc9-348x-qwv2\thigh\t2022-03-31T21:26:24Z",
+        "GHSA-88xq-w8cq-xfg7\thigh\t2022-02-16T18:00:48Z",
+        "GHSA-4873-36h9-wv49\tmedium\t2021-09-17T18:49:16Z",
+        "GHSA-q879-9g95-56mx\tmedium\t2021-09-17T18:49:01Z",
+        "GHSA-v4cp-h94r-m7xf\tmedium\t2021-09-17T18:49:26Z",
+        "GHSA-hpqh-2wqx-7qp5\tcritical\t2021-05-21T19:02:20Z"
+      ],
+      "sbom_entries": 571,
+      "manifests": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "LICENSE",
+        "deny.toml",
+        "rustfmt.toml"
+      ],
+      "licenses": {
+        "Apache-2.0": 20,
+        "MIT": 124,
+        "BSD-2-Clause": 5,
+        "ISC": 9,
+        "BSD-2-Clause AND BSD-2-Clause-Views": 1,
+        "BSD-3-Clause": 8,
+        "Python-2.0": 1,
+        "unknown": 51,
+        "Apache-2.0 WITH LLVM-exception": 7,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 38,
+        "MIT OR Apache-2.0": 220,
+        "Unlicense OR MIT": 10,
+        "Zlib": 2,
+        "BSD-2-Clause OR MIT OR Apache-2.0": 1,
+        "GPL-2.0-only OR BSD-3-Clause": 2,
+        "Apache-2.0 OR ISC OR MIT": 1,
+        "(MIT OR Apache-2.0) AND NCSA": 1,
+        "ISC AND (Apache-2.0 OR ISC)": 1,
+        "Apache-2.0 OR MIT": 37,
+        "Unicode-3.0": 19,
+        "MIT OR Zlib OR Apache-2.0": 2,
+        "Apache-2.0 AND ISC": 1,
+        "0BSD": 1,
+        "0BSD OR MIT OR Apache-2.0": 1,
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 1,
+        "MIT OR Apache-2.0 OR LGPL-2.1-or-later": 1,
+        "CC0-1.0 OR MIT-0 OR Apache-2.0": 1,
+        "ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)": 1,
+        "MPL-2.0": 2,
+        "(Apache-2.0 OR MIT) AND BSD-3-Clause": 1,
+        "CDLA-Permissive-2.0": 1
+      },
+      "version": "v52.0.1",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "flags": [
+        "ittapi\t0.4.0\tGPL-2.0-only OR BSD-3-Clause",
+        "ittapi-sys\t0.4.0\tGPL-2.0-only OR BSD-3-Clause",
+        "r-efi\t6.0.0\tMIT OR Apache-2.0 OR LGPL-2.1-or-later"
+      ]
+    },
+    {
+      "project": "Z3Prover/z3",
+      "info": {
+        "archived": false,
+        "default_branch": "master",
+        "full_name": "Z3Prover/z3",
+        "license": "NOASSERTION",
+        "pushed_at": "2026-12-26T04:56:34Z"
+      },
+      "sha": "61745f05166282c570c81a6b8a7adaa586d412c1",
+      "latest": {
+        "published_at": "2026-12-05T00:32:38Z",
+        "tag_name": "z3-5.5.0"
+      },
+      "first_tag": "z3-5.5.0",
+      "advisories": [],
+      "sbom_entries": 431,
+      "manifests": "LICENSE.txt",
+      "licenses": {
+        "unknown": 36,
+        "MIT": 325,
+        "BSD-3-Clause": 14,
+        "Apache-2.0": 9,
+        "ISC": 35,
+        "BSD-2-Clause AND BSD-3-Clause": 1,
+        "ISC AND MIT": 2,
+        "CC0-1.0 AND MIT": 1,
+        "CC0-1.0": 1,
+        "CC-BY-4.0": 1,
+        "BSD-2-Clause": 2,
+        "CC-BY-3.0": 1,
+        "Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND MIT": 1,
+        "0BSD": 1,
+        "Python-2.0": 1
+      },
+      "version": "z3-5.5.0",
+      "license": "MIT (root)",
+      "flags": []
+    }
+  ]
+}

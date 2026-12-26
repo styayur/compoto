@@ -211,29 +211,6 @@ fn validate(raw: &RawManifest) -> AppResult<()> {
     Ok(())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn validates_builtin_manifest() {
-        let manifests = builtin_manifests().expect("builtin");
-        assert_eq!(manifests[0].id, "io.example.gitleaks");
-        assert!(!manifests[0].trusted);
-    }
-
-    #[test]
-    fn rejects_shell_expression_executable() {
-        let source = include_str!("../../../fixtures/extensions/example-gitleaks.toml");
-        let invalid = source.replace(
-            "executable = \"gitleaks\"",
-            "executable = \"cmd /c gitleaks\"",
-        );
-        let error = parse_manifest(&invalid, None).unwrap_err();
-        assert!(error.to_string().contains("not a path or shell expression"));
-    }
-}
-
 #[derive(Debug, Clone, Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 struct RawScan {
@@ -308,4 +285,27 @@ fn validate_args(args: &[String]) -> AppResult<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn validates_builtin_manifest() {
+        let manifests = builtin_manifests().expect("builtin");
+        assert_eq!(manifests[0].id, "io.example.gitleaks");
+        assert!(!manifests[0].trusted);
+    }
+
+    #[test]
+    fn rejects_shell_expression_executable() {
+        let source = include_str!("../../../fixtures/extensions/example-gitleaks.toml");
+        let invalid = source.replace(
+            "executable = \"gitleaks\"",
+            "executable = \"cmd /c gitleaks\"",
+        );
+        let error = parse_manifest(&invalid, None).unwrap_err();
+        assert!(error.to_string().contains("not a path or shell expression"));
+    }
 }

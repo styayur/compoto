@@ -1,3 +1,4 @@
+import { useText } from "../lib/locale";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQuery } from "@tanstack/react-query";
 import { Boxes, FileSearch, FolderKanban, LayoutDashboard, ListChecks, Radar, ScrollText, Search, Settings, ShieldCheck, X } from "lucide-react";
@@ -9,6 +10,7 @@ import type { FindingFilters, Project } from "../types/domain";
 import { Input } from "./ui";
 
 export function CommandPalette({ project }: { project: Project }) {
+  const t = useText();
   const open = useAppStore((state) => state.commandOpen);
   const setOpen = useAppStore((state) => state.setCommandOpen);
   const navigate = useNavigate();
@@ -35,5 +37,5 @@ export function CommandPalette({ project }: { project: Project }) {
   }, [setOpen]);
   const select = (path: string) => { setOpen(false); setQuery(""); navigate(path); };
   const filteredCommands = commands.filter((command) => command.label.toLowerCase().includes(query.toLowerCase()));
-  return <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><Dialog.Content className="command-dialog"><Dialog.Title className="sr-only">Command palette</Dialog.Title><div className="command-input"><Search size={17} /><Input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search commands and findings…" /><Dialog.Close className="icon-button" aria-label="Close command palette"><X size={16} /></Dialog.Close></div><div className="command-results">{filteredCommands.map((command) => <button key={command.path} className="command-item" onClick={() => select(command.path)}><command.icon size={16} /><span><strong>{command.label}</strong><small>{command.hint}</small></span></button>)}{query.trim().length > 1 ? <div className="command-section"><span className="command-section-label">Findings</span>{findings.data?.items.map((finding) => <button key={finding.id} className="command-item" onClick={() => select("/workspace/" + project.id + "/findings/" + finding.id)}><span className={"command-severity severity-" + finding.severity}>●</span><span><strong>{finding.title}</strong><small>{finding.filePath}:{finding.startLine}</small></span></button>)}{findings.data?.total === 0 ? <p className="command-empty">No matching findings.</p> : null}</div> : null}</div></Dialog.Content></Dialog.Portal></Dialog.Root>;
+  return <Dialog.Root open={open} onOpenChange={setOpen}><Dialog.Portal><Dialog.Overlay className="dialog-overlay" /><Dialog.Content className="command-dialog"><Dialog.Title className="sr-only">{t("Command palette", "命令面板")}</Dialog.Title><div className="command-input"><Search size={17} /><Input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search commands and findings…", "搜索命令和发现…")} /><Dialog.Close className="icon-button" aria-label={t("Close command palette", "关闭命令面板")}><X size={16} /></Dialog.Close></div><div className="command-results">{filteredCommands.map((command) => <button key={command.path} className="command-item" onClick={() => select(command.path)}><command.icon size={16} /><span><strong>{command.label}</strong><small>{command.hint}</small></span></button>)}{query.trim().length > 1 ? <div className="command-section"><span className="command-section-label">{t("Findings", "发现列表")}</span>{findings.data?.items.map((finding) => <button key={finding.id} className="command-item" onClick={() => select("/workspace/" + project.id + "/findings/" + finding.id)}><span className={"command-severity severity-" + finding.severity}>●</span><span><strong>{finding.title}</strong><small>{finding.filePath}:{finding.startLine}</small></span></button>)}{findings.data?.total === 0 ? <p className="command-empty">{t("No matching findings.", "没有匹配的发现。")}</p> : null}</div> : null}</div></Dialog.Content></Dialog.Portal></Dialog.Root>;
 }
