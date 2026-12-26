@@ -6,3 +6,7 @@ security/glib-regression/LICENSE-APACHE-2.0 -text
 
 # Dependabot Cargo entry matching requires LF in the repository blob.
 /src-tauri/Cargo.lock text eol=lf
+
+# Frozen CEB benchmark records and outputs.
+/benchmarks/ceb/*.json* text eol=lf
+/benchmarks/ceb/results/** text eol=lf
