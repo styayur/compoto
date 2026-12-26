@@ -257,3 +257,6 @@ mod integration_tests {
 
 #[cfg(test)]
 mod regression_tests;
+
+#[cfg(test)]
+mod identity_pilot;

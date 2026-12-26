@@ -1,0 +1,324 @@
+[
+  {
+    "name": "line shift",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 27,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "file move",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "new/access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "symbol rename",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "permitted",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "version drift",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "2",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "spacing",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member  &&  owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "two simultaneous moves",
+    "same": true,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "other.ts",
+      "symbol": "other",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "opposite operator",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member || owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "unrelated symbol",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canView",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && admin"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "new rule",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "inequality",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "ambiguous copies",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": true
+  },
+  {
+    "name": "missing source",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": ""
+    },
+    "duplicate": false
+  },
+  {
+    "name": "bad syntax",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((("
+    },
+    "duplicate": false
+  },
+  {
+    "name": "native collision",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": "shared",
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": "shared",
+      "code": "admin && owner"
+    },
+    "duplicate": false
+  },
+  {
+    "name": "same local code in unrelated scope",
+    "same": false,
+    "old": {
+      "path": "access.ts",
+      "symbol": "canEdit",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "new": {
+      "path": "access.ts",
+      "symbol": "differentContext",
+      "rule": "check",
+      "line": 1,
+      "version": "1",
+      "native": null,
+      "code": "member && owner"
+    },
+    "duplicate": false
+  }
+]
