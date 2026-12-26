@@ -1,0 +1,19 @@
+{
+  "cases": 360,
+  "decisions": 1404,
+  "states": {
+    "unknown": 1284,
+    "verified_local_negative": 20,
+    "observed": 84,
+    "contradicted": 16
+  },
+  "derived": 120,
+  "traceable": 120,
+  "requiredFields": 12080,
+  "filledFields": 12044,
+  "completeness": 0.9970198675496689,
+  "unexpectedLocalNegative": 0,
+  "lostUnknown": 0,
+  "mismatches": [],
+  "seal": "a367205b198b997367a8ec218cb50b86043e90bd8d1652b3d54cd1df818dadcb"
+}
