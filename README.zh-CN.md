@@ -1,8 +1,12 @@
-# Developer Security Workspace
+# Compoto
+
+**Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
+
+**Genesis v0.1.0 正在开发。** Compoto 继承 Developer Security Workspace（DSW）并重启版本编号。下方 Windows 下载和截图属于旧版。Compoto 安装器尚未正式发行。[迁移与命令行](docs/genesis.md) · [性能基线](BASELINE.md) · [算法研究](ALGORITHM_RESEARCH.md) · [发行进展](https://github.com/styayur/compoto/issues/74)
 
 在 Windows 本地调查 SARIF 报告。跨文件追踪数据流，对比两次扫描，并在重新扫描后沿用分诊备注。
 
-[English](README.md) · [下载](https://github.com/styayur/developer-security-workspace/releases/latest) · [架构](docs/architecture.md) · [演示教程](docs/demo-workspace.md)
+[English](README.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [架构](docs/architecture.md) · [演示教程](docs/demo-workspace.md)
 
 **Alpha。** 已有发布及工作流证据，但长期用户验证、升级和恢复审查仍不完整，见[成熟度依据](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json)。
 
@@ -12,7 +16,7 @@
 
 ## 安装
 
-从 [Releases](https://github.com/styayur/developer-security-workspace/releases) 下载 Windows x64 NSIS 安装器、校验和及公开证书。需要 Windows 10/11 和 WebView2。v1.x 使用自签名 Authenticode，不提供公有 CA 信任、时间戳或消除 SmartScreen 的保证；不要自动导入根证书。按[签名与校验说明](docs/release.md)核验下载。
+从 [Releases](https://github.com/styayur/compoto/releases) 下载 Windows x64 NSIS 安装器、校验和及公开证书。需要 Windows 10/11 和 WebView2。v1.x 使用自签名 Authenticode，不提供公有 CA 信任、时间戳或消除 SmartScreen 的保证；不要自动导入根证书。按[签名与校验说明](docs/release.md)核验下载。
 
 ## 第一次调查
 
@@ -27,7 +31,7 @@ Security IR v1 统一来源与规范化；歧义身份不会强行合并。SQLit
 
 ## 扫描器范围
 
-扫描器二进制须另行安装，DSW 不会静默下载或打包它们。
+扫描器二进制须另行安装，Compoto 不会静默下载或打包它们。
 
 | 输入 | 支持方式与边界 |
 | --- | --- |
@@ -58,11 +62,11 @@ React/TypeScript、Monaco、Tauri 2、Rust 与本地 SQLite，无 localhost 后�
 
 ## 源码开发与测试
 
-使用 CI 对应的 Node.js 22、pnpm 12.4.2、stable Rust。Windows 原生开发还需 C++ Build Tools 和 WebView2。
+使用 CI 对应的 Node.js 22、pnpm 12.10.0、stable Rust。Windows 原生开发还需 C++ Build Tools 和 WebView2。
 
 ```powershell
-git clone https://github.com/styayur/developer-security-workspace.git
-cd developer-security-workspace
+git clone https://github.com/styayur/compoto.git
+cd compoto
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm test
@@ -79,7 +83,7 @@ Windows 桌面测试还使用 `--features desktop`。`pnpm tauri build` 生成�
 
 ## 贡献与支持
 
-见[贡献指南](CONTRIBUTING.md)。PR 运行适用检查并说明未验证范围；[Issues](https://github.com/styayur/developer-security-workspace/issues)用于脱敏复现，[Discussions](https://github.com/styayur/developer-security-workspace/discussions)用于设计讨论。不要提交真实发现、源码快照或凭据。漏洞必须按 [SECURITY.md](SECURITY.md) 私下报告。维护者按精确版本 Tag 发布，不由贡献者自行发版。
+见[贡献指南](CONTRIBUTING.md)。PR 运行适用检查并说明未验证范围；[Issues](https://github.com/styayur/compoto/issues)用于脱敏复现，[Discussions](https://github.com/styayur/compoto/discussions)用于设计讨论。不要提交真实发现、源码快照或凭据。漏洞必须按 [SECURITY.md](SECURITY.md) 私下报告。维护者按精确版本 Tag 发布，不由贡献者自行发版。
 
 ## 许可证
 

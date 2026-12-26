@@ -28,7 +28,7 @@ Permissions are declarations and restrictions on the supported invocation, **not
 
 ## Privacy and external scanners
 
-DSW has no telemetry, login, analytics, cloud storage or remote backend. Scanner installations remain user-managed. Existing native scanners may download rules/databases or verify credentials according to explicit scanner settings; their own network behavior is not an OS-enforced DSW permission. The manual smoke workflow explicitly downloads pinned tools and Trivy's database, and disables TruffleHog verification of synthetic candidates.
+Compoto has no telemetry, login, analytics, cloud storage or remote backend. Scanner installations remain user-managed. Existing native scanners may download rules/databases or verify credentials according to explicit scanner settings; their own network behavior is not an OS-enforced Compoto permission. The manual smoke workflow explicitly downloads pinned tools and Trivy's database, and disables TruffleHog verification of synthetic candidates.
 
 ## Dependency policy
 

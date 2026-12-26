@@ -12,7 +12,7 @@ pub fn migrate(connection: &mut Connection) -> AppResult<()> {
     })?;
     if version > schema::SCHEMA_VERSION {
         return Err(AppError::InvalidInput(
-            "Database was written by a newer DSW version; refusing to modify it.".into(),
+            "Database was written by a newer application version; refusing to modify it.".into(),
         ));
     }
     if version < 2 {

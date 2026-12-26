@@ -1,3 +1,13 @@
+# Compoto v0.1.0 · Genesis
+
+Compoto begins a new product series. DSW v1.0.1 and all earlier tags remain available. Windows installs Compoto separately under dev.styayur.compoto. Follow the [explicit backup and migration instructions](https://github.com/styayur/compoto/blob/main/docs/genesis.md) before the first launch. Never point DSW at a migrated database.
+
+The desktop retains Security IR v1 and SARIF investigation. The standalone CLI provides a scoped IR v2 observation page over local JSON and MCP stdio. Access defaults to read-only. A recorded observation does not prove reachability or a successful repair.
+
+Verify Windows files against the checksum manifest and pinned DSW publisher certificate. The certificate is self-signed and carries no public CA trust. No additional scanner or hosted service is required.
+
+## Historical DSW notes
+
 # Developer Security Workspace v1.0.1
 
 This release hardens scan lifecycle correctness. A project can now have only one active scanner run, progress and completion events are scoped to the active project and run, Changed Files mode passes explicit changed paths to each scanner, and SARIF export emits only current non-fixed findings. ScannerRun history records the real detected scanner version for each run.

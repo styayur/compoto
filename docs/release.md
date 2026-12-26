@@ -1,5 +1,7 @@
 # CI and release operations
 
+Compoto v0.x restarts numbering. Follow the [frozen gates](../RESEARCH_BACKLOG.md). Build from a reviewed main SHA only. Run manual Windows CI to check the DSW transfer before tagging. The tag job compares package, Cargo and Tauri versions, checks both desktop signatures and the standalone CLI, and requests Latest explicitly. Confirm the resulting API tag, download hashes and signer again after publication.
+
 `ci.yml` runs frozen pnpm install, typecheck, tests, build, Rust fmt, clippy and tests on Ubuntu and Windows. Windows additionally compiles/tests/clippies the `desktop` feature, which includes the Tauri commands omitted from core-only builds. Main pushes and manual CI runs produce an NSIS installer artifact; PRs do not run the heavyweight installer packaging step.
 
 `scanner-integration.yml` is manual and does not block ordinary PRs. It explicitly installs pinned Semgrep, Trivy, TruffleHog, Bandit and Gitleaks versions, verifies the TruffleHog archive checksum, downloads the Trivy database and executes the ignored provider smoke test against the synthetic fixture. TruffleHog credential verification is disabled in this test. Scanner CLIs are never bundled into the app.

@@ -1,14 +1,15 @@
 {
-  "name": "developer-security-workspace",
-  "version": "1.0.1",
+  "name": "compoto",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.4.2",
+  "packageManager": "pnpm@12.10.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/verify_monaco_runtime.cjs",
     "preview": "vite preview",
     "typecheck": "tsc -b --pretty false",
+    "lint": "tsc --noEmit --noFallthroughCasesInSwitch --noImplicitReturns --allowUnreachableCode false --allowUnusedLabels false",
     "test": "vitest run",
     "test:watch": "vitest",
     "tauri": "tauri"

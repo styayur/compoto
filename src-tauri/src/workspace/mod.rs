@@ -70,7 +70,9 @@ pub fn read_source_file(
             "The requested file is outside the active workspace.".into(),
         ));
     }
-    let metadata = std::fs::metadata(&canonical)?;
+    use std::io::Read;
+    let file = std::fs::File::open(&canonical)?;
+    let metadata = file.metadata()?;
     if !metadata.is_file() {
         return Err(AppError::Workspace(
             "The selected path is not a file.".into(),
@@ -82,7 +84,14 @@ pub fn read_source_file(
             max_bytes
         )));
     }
-    let bytes = std::fs::read(&canonical)?;
+    let mut bytes = Vec::new();
+    file.take(max_bytes.saturating_add(1))
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > max_bytes {
+        return Err(AppError::Workspace(
+            "File grew beyond the source budget.".into(),
+        ));
+    }
     if bytes.iter().take(8192).any(|byte| *byte == 0) {
         return Err(AppError::Workspace(
             "Binary files cannot be rendered in the source viewer.".into(),
@@ -94,8 +103,8 @@ pub fn read_source_file(
         path: relative_path.replace('\\', "/"),
         absolute_path: canonical.to_string_lossy().to_string(),
         language: language_for(&canonical),
+        size: content.len() as u64,
         content,
-        size: metadata.len(),
         truncated: false,
     })
 }
@@ -243,5 +252,43 @@ mod tests {
         assert!(
             error.to_string().contains("Unable to read") || error.to_string().contains("outside")
         );
+    }
+
+    #[test]
+    fn real_traversal_link_and_source_boundaries() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("root");
+        let external = dir.path().join("sibling");
+        std::fs::create_dir(&root).unwrap();
+        std::fs::create_dir(&external).unwrap();
+        std::fs::write(external.join("secret.txt"), "synthetic").unwrap();
+        let project = Project {
+            path: root.to_str().unwrap().into(),
+            ..Default::default()
+        };
+        assert!(read_source_file(&project, "../sibling/secret.txt", 1024).is_err());
+        let file = root.join("ok.txt");
+        std::fs::write(&file, "abcd").unwrap();
+        assert_eq!(read_source_file(&project, "ok.txt", 4).unwrap().size, 4);
+        assert!(read_source_file(&project, "ok.txt", 3).is_err());
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(&external, root.join("link")).unwrap();
+        #[cfg(windows)]
+        {
+            // Node ships with the desktop build toolchain. Junction creation needs no
+            // elevated symlink privilege and exercises Windows reparse handling.
+            assert!(std::process::Command::new("node")
+                .args([
+                    "-e",
+                    "require('node:fs').symlinkSync(process.argv[1],process.argv[2],'junction')"
+                ])
+                .arg(&external)
+                .arg(root.join("link"))
+                .status()
+                .unwrap()
+                .success());
+        }
+        assert!(root.join("link/secret.txt").is_file());
+        assert!(read_source_file(&project, "link/secret.txt", 1024).is_err());
     }
 }

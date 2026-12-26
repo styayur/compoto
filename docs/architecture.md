@@ -1,5 +1,7 @@
 # Architecture
 
+Genesis builds the Rust library and CLI without the desktop feature. The [scoped observation projection](research/ir-v2.md) extends the [operator interface](genesis.md) while the stored IR remains v1.
+
 > Scanners are replaceable producers. Security IR and the investigation workflow are the product.
 
 React/Monaco runs inside Tauri. Privileged filesystem, process and SQLite operations stay in Rust; there is no HTTP backend, account service or telemetry client.

@@ -1,5 +1,7 @@
 # Security Policy
 
+Compoto v0.1.0 is under development. See [trust boundaries](THREAT_MODEL.md) and the [local CLI and MCP contract](docs/genesis.md). Tool output and user-selected databases must be handled as sensitive data.
+
 ## Supported versions
 
 Security fixes target the latest v1 release and current `main`. Older preview builds may receive compatibility guidance only. Do not treat scanner output, fingerprints, triage state, or exported SARIF as a complete security assessment.

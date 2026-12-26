@@ -199,3 +199,52 @@ fn streaming_large_benchmark() {
         previous = Some(run.id);
     }
 }
+
+#[test]
+fn deterministic_byte_mutations_never_publish_partial_imports() {
+    // Exercise the actual disk-backed parser. Keep the seed and all iterations stable.
+    let dir = tempfile::tempdir().unwrap();
+    let (db, project) = setup(dir.path());
+    let path = dir.path().join("mutation.sarif");
+    write_report(&path, 2);
+    let seed = std::fs::read(&path).unwrap();
+    let mut state = 0x434f4d50_u32;
+    let mut failures = 0;
+    for round in 0..80 {
+        state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+        let mut input = seed.clone();
+        let index = state as usize % input.len();
+        match round % 4 {
+            0 => input.truncate(index),
+            1 => input[index] ^= 0xff,
+            2 => input.extend_from_slice(b"[]"),
+            _ => {
+                input[index] = (state >> 16) as u8;
+            }
+        }
+        std::fs::write(&path, input).unwrap();
+        let run = db.create_scan_run(&project.id, "sarif_import").unwrap();
+        let result = streaming::import(
+            &db,
+            &path,
+            &project,
+            &run,
+            &CancellationToken::new(),
+            &|_| {},
+        );
+        let rows = db
+            .list_findings(&FindingFilters {
+                scan_run_id: Some(run.id.clone()),
+                ..Default::default()
+            })
+            .unwrap();
+        if let Ok(count) = result {
+            assert_eq!(rows.len(), count);
+        } else {
+            failures += 1;
+            assert!(rows.is_empty(), "partial commit in round {round}");
+            assert!(db.scan_artifacts(&run.id).unwrap().is_empty());
+        }
+    }
+    assert!(failures >= 40);
+}

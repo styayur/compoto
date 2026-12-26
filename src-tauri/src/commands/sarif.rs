@@ -253,7 +253,7 @@ fn build_export_document(findings: &[crate::security_ir::FindingListItem]) -> se
         "runs": [{
             "tool": {
                 "driver": {
-                    "name": "Developer Security Workspace",
+                    "name": "Compoto",
                     "version": env!("CARGO_PKG_VERSION"),
                     "rules": rules
                 }

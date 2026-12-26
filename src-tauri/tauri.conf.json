@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Developer Security Workspace",
-  "version": "1.0.1",
-  "identifier": "dev.styayur.developer-security-workspace",
+  "productName": "Compoto",
+  "version": "0.1.0",
+  "identifier": "dev.styayur.compoto",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -15,7 +15,7 @@
   "app": {
     "windows": [
       {
-        "title": "Developer Security Workspace",
+        "title": "Compoto",
         "width": 1440,
         "height": 900,
         "minWidth": 1040,
@@ -37,9 +37,9 @@
       "nsis"
     ],
     "category": "DeveloperTool",
-    "shortDescription": "Local-first SARIF vulnerability explorer and scanner runtime",
-    "longDescription": "Developer Security Workspace is a local-first desktop client for scanning, exploring, tracing, and triaging security findings.",
-    "copyright": "Copyright (C) 2026 Developer Security Workspace contributors",
+    "shortDescription": "Local-first security computation and evidence reasoning",
+    "longDescription": "Compoto is a local-first desktop client for scanning, exploring, tracing, and triaging security findings.",
+    "copyright": "Copyright (C) 2026 Developer Security Workspace and Compoto contributors",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
