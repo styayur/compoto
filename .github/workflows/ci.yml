@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      published_sha:
+        description: 'Optional full commit SHA for a separate Windows test of the published Latest assets'
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -94,3 +99,21 @@ jobs:
           name: windows-unsigned-preview
           path: src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
+
+  published-windows:
+    if: github.event_name == 'workflow_dispatch' && inputs.published_sha != ''
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Latest and exercise the actual Windows downloads
+        shell: pwsh
+        env:
+          EXPECTED_COMMIT: ${{ inputs.published_sha }}
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/windows-release-download.ps1 -Commit $env:EXPECTED_COMMIT

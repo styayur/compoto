@@ -1,6 +1,6 @@
 # Compoto Genesis · operator guide
 
-Compoto is a product restart. DSW v1.0.1 and Compoto v0.1.0 have different install identities. They must not perform an in-place numeric downgrade. While [review is open](https://github.com/styayur/compoto/issues/74), the [historical DSW installer](https://github.com/styayur/compoto/releases/tag/v1.0.1) remains the public download. The site is [Compoto](https://styayur.github.io/compoto/).
+Compoto is a product restart. DSW v1.0.1 and Compoto v0.1.0 have different install identities. They must not perform an in-place numeric downgrade. Get the [Genesis installer, CLI, publisher certificate and manifest](https://github.com/styayur/compoto/releases/tag/v0.1.0). Keep the [DSW installer](https://github.com/styayur/compoto/releases/tag/v1.0.1) for rollback. The site is [Compoto](https://styayur.github.io/compoto/).
 
 ## Build without a desktop
 
@@ -22,7 +22,8 @@ The default build runs without React, Tauri or tauri-build. The same library ena
 ```powershell
 $old = Join-Path $env:APPDATA 'dev.styayur.developer-security-workspace/workspace.db'
 $new = Join-Path $env:APPDATA 'dev.styayur.compoto'
-$cli = Resolve-Path src-tauri/target/release/compoto-cli.exe
+# From the folder containing the verified standalone download
+$cli = Resolve-Path ./compoto-cli.exe
 & $cli migrate-dsw $old $new --allow-write
 ```
 

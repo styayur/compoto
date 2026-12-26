@@ -1,6 +1,6 @@
 # CI and release operations
 
-Compoto v0.x restarts numbering. Follow the [frozen gates](../RESEARCH_BACKLOG.md). Build from a reviewed main SHA only. Run manual Windows CI to check the DSW transfer before tagging. The tag job compares package, Cargo and Tauri versions, checks both desktop signatures and the standalone CLI, and requests Latest explicitly. Confirm the resulting API tag, download hashes and signer again after publication.
+Compoto v0.x restarts numbering. Follow the [frozen gates](../RESEARCH_BACKLOG.md). Build from the approved, CI-verified main SHA only. Run manual Windows CI to check the DSW transfer before tagging. The tag job compares package, Cargo and Tauri versions, checks both desktop signatures and the standalone CLI, and requests Latest explicitly. Confirm the resulting API tag, download hashes and signer again after publication.
 
 `ci.yml` runs frozen pnpm install, typecheck, tests, build, Rust fmt, clippy and tests on Ubuntu and Windows. Windows additionally compiles/tests/clippies the `desktop` feature, which includes the Tauri commands omitted from core-only builds. Main pushes and manual CI runs produce an NSIS installer artifact; PRs do not run the heavyweight installer packaging step.
 
@@ -9,6 +9,12 @@ Compoto v0.x restarts numbering. Follow the [frozen gates](../RESEARCH_BACKLOG.m
 `dependencies.yml` runs pinned cargo-audit 0.22.2, cargo-deny 0.20.2 and `pnpm audit --prod --audit-level high` on PR/push/manual and weekly. `deny.toml` lists permitted licenses/sources, denies wildcard dependencies and unknown sources, and warns on duplicate versions/yanked crates. Unmaintained *direct* dependencies fail; transitive maintenance advisories remain a review signal. Actual vulnerabilities are not globally ignored.
 
 If an advisory needs an exception, record the exact ID/package, applicability rationale, owner, tracking issue and expiry/review date in the tool's config and this document. Registry/advisory-service outages should be rerun; do not permanently disable the job or silently ignore all warnings. Official policy reference: [cargo-deny advisories configuration](https://embarkstudios.github.io/cargo-deny/checks/advisories/cfg.html).
+
+## Verification after publication
+
+Run CI manually with the optional `published_sha` field set to the full commit of the approved tag. The separate Windows job downloads the actual Latest release on a fresh hosted runner, checks the live tag and version, API digests, checksum manifest, certificate and signatures, then installs and exercises those downloads including recovery after uninstall. The normal build jobs continue to test the checked-out source. Their artifacts cannot establish the integrity of published downloads.
+
+Independent release review was waived by the project owner on 2026-12-26 for the Genesis through Equivalence work. Record this as a waiver. Branch protection, native CI, algorithmic validation, release approval, signature and download checks still apply.
 
 ## Publishing
 

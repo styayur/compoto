@@ -2,23 +2,23 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
-**Genesis v0.1.0 is in development.** Compoto restarts version numbering after Developer Security Workspace (DSW) v1.0.1. The Windows download and screenshots below are historical. No Compoto installer is approved yet. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Release status](https://github.com/styayur/compoto/issues/74)
+**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Release status](https://github.com/styayur/compoto/issues/74)
 
 Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.
 
 [简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Documentation](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
 
-[![Historical releases](https://img.shields.io/github/v/release/styayur/compoto)](https://github.com/styayur/compoto/releases/tag/v1.0.1)
+[Windows x64 and CLI](https://github.com/styayur/compoto/releases/tag/v0.1.0) · [Genesis measurements](docs/research/genesis-performance.md)
 [![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)
 [![license: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
 ![Finding Debugger: native Monaco source and SARIF trace](docs/assets/desktop-trace-v1.png)
 
-[Windows demo capture and provenance](docs/assets/README.md) · [Alpha assessment](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json). Long-term use, upgrade and recovery still need independent review.
+[Windows demo capture and provenance](docs/assets/README.md) · [Alpha assessment](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json). Long-term operation and upgrades between Compoto versions still need field validation.
 
 ## Install
 
-Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Current v1.x releases use a self-signed Authenticode certificate; it does not provide public-CA trust or remove SmartScreen. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
+Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Genesis uses a self-signed Authenticode certificate. It provides no public CA trust or SmartScreen exemption. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
 
 ## First investigation
 

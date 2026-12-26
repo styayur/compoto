@@ -1,0 +1,232 @@
+{
+  "dsw": {
+    "rows": [
+      {
+        "path": "dsw-1",
+        "wallSeconds": 947.452,
+        "peakWorkingSet": 66809856,
+        "peakCommit": 54689792,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          453,
+          1044
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [],
+        "existingSource": "test assertion"
+      },
+      {
+        "path": "dsw-2",
+        "wallSeconds": 541.436,
+        "peakWorkingSet": 67018752,
+        "peakCommit": 54571008,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          487,
+          378
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [],
+        "existingSource": "test assertion"
+      },
+      {
+        "path": "dsw-3",
+        "wallSeconds": 590.974,
+        "peakWorkingSet": 66981888,
+        "peakCommit": 54575104,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          669,
+          752
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [],
+        "existingSource": "test assertion"
+      }
+    ],
+    "seconds": 590.974,
+    "workingSet": 66981888,
+    "observations": 20,
+    "p95us": 546883,
+    "maxPayload": 55764,
+    "allCounts100k": true,
+    "samplesUs": [
+      378966,
+      351614,
+      366881,
+      513412,
+      546883,
+      518290,
+      551808,
+      482646,
+      510384,
+      506400,
+      414707,
+      400904,
+      401414,
+      441343,
+      433942,
+      502741,
+      437332,
+      535450,
+      422377,
+      520467
+    ]
+  },
+  "genesis": {
+    "rows": [
+      {
+        "path": "tuned-1",
+        "wallSeconds": 514.037,
+        "peakWorkingSet": 72208384,
+        "peakCommit": 51355648,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          38,
+          41
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [
+          27471,
+          24952,
+          22145,
+          23008,
+          26996,
+          27212,
+          24187,
+          26354,
+          25255,
+          25596,
+          27824,
+          23328,
+          28936,
+          32231,
+          35898,
+          68089,
+          31680,
+          25542,
+          31387,
+          25394
+        ],
+        "existingSource": "printed and asserted"
+      },
+      {
+        "path": "tuned-2",
+        "wallSeconds": 315.929,
+        "peakWorkingSet": 63520768,
+        "peakCommit": 50999296,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          17,
+          36
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [
+          13128,
+          12178,
+          14916,
+          13217,
+          17421,
+          16054,
+          12723,
+          14046,
+          17063,
+          15270,
+          24853,
+          22690,
+          19294,
+          17681,
+          19390,
+          19597,
+          18361,
+          21599,
+          22265,
+          17428
+        ],
+        "existingSource": "printed and asserted"
+      },
+      {
+        "path": "tuned-3",
+        "wallSeconds": 583.753,
+        "peakWorkingSet": 63705088,
+        "peakCommit": 51130368,
+        "counts": [
+          100000,
+          100000
+        ],
+        "firstPageMs": [
+          24,
+          36
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ],
+        "samplesUs": [
+          16676,
+          24590,
+          25742,
+          23285,
+          24616,
+          23999,
+          21375,
+          28591,
+          23996,
+          26462,
+          26178,
+          25335,
+          24638,
+          26901,
+          25670,
+          29359,
+          27975,
+          25781,
+          24190,
+          30283
+        ],
+        "existingSource": "printed and asserted"
+      }
+    ],
+    "seconds": 514.037,
+    "workingSet": 63705088,
+    "observations": 60,
+    "p95us": 31680,
+    "maxPayload": 55764,
+    "allCounts100k": true
+  },
+  "ratios": {
+    "seconds": 0.8698132235935929,
+    "workingSet": 0.951079312664343,
+    "p95us": 0.057928295448935144
+  }
+}
