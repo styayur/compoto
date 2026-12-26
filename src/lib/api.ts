@@ -14,6 +14,19 @@ export const api = {
   findingPage: (filters: FindingFilters, offset = 0, limit = 100) => invoke<FindingPage>("finding_page", { filters, offset, limit }),
   findingScanners: (projectId: string) => invoke<string[]>("finding_scanners", { projectId }),
   findingNavigation: (findingId: string) => invoke<{ previous?: string; next?: string; total: number; position: number }>("finding_navigation", { findingId }),
+  inspectIdentity: (projectId: string, findingId: string, scanRunId: string) =>
+    invoke<{
+      state: "verified" | "candidate" | "ambiguous" | "conflict" | "unknown";
+      linkedFindingId: string | null;
+      inheritDisposition: false;
+      sourceScanRunId: string;
+      scanRunId: string;
+      findingId: string;
+      examined: number;
+      reasons: string[];
+      algorithm: string;
+      version: string;
+    }>("inspect_identity", { projectId, findingId, scanRunId }),
   getFinding: (findingId: string) => invoke<Finding>("get_finding", { findingId }),
   updateTriage: (findingId: string, status: string, note?: string) => invoke<Finding>("update_triage", { update: { findingId, status, note } }),
   dashboard: (projectId: string) => invoke<DashboardSummary>("dashboard", { projectId }),

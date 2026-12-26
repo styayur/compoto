@@ -2,6 +2,8 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
+**开发中的 [Identity](docs/identity.md)** 在发现详情、CLI 和 MCP 中提供只读身份比较。[查看全部 388 次 CIB 对比与局限](benchmarks/cib/RESULTS.md)。下方当前下载为 Genesis。
+
 **[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** 接续 Developer Security Workspace（DSW）并重启版本编号。两款程序独立安装。首次启动 Compoto 前，请先备份并显式迁移 DSW 数据。下方截图来自旧版。[迁移与命令行](docs/genesis.md) · [性能基线](BASELINE.md) · [算法研究](ALGORITHM_RESEARCH.md) · [发行进展](https://github.com/styayur/compoto/issues/74)
 
 在 Windows 本地调查 SARIF 报告。跨文件追踪数据流，对比两次扫描，并在重新扫描后沿用分诊备注。

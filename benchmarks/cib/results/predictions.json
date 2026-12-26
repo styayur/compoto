@@ -1,0 +1,53 @@
+{
+  "commit": "00ac650e84ea0fd453c46bc66788e977abf1d5fa",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "evaluator": "92bd40bc6c096c05efb33ed5ec1edc6d5215da1b4aea4ce323ca572a2a8cbdb9",
+  "buildProfile": "test",
+  "inputs": "674f541b83fabd411831b2ea7cc1238f36836af88f4457959d33f8f7d1a3ed0c",
+  "procedure": "python benchmarks/cib/measure.py INPUTS_JSONL NEW_DIRECTORY",
+  "runs": [
+    {
+      "factor": 1,
+      "rows": 388,
+      "arguments": [
+        "--ignored",
+        "--exact",
+        "cib_eval::predict_frozen_cases",
+        "--nocapture"
+      ],
+      "elapsedNs": 120776200,
+      "peakWorkingSetBytes": 8265728,
+      "sha256": "6373ba19bc1327b358fb642310b64b9d15c13179f79a1b63834e2f01a4335af7"
+    },
+    {
+      "factor": 10,
+      "rows": 3880,
+      "arguments": [
+        "--ignored",
+        "--exact",
+        "cib_eval::predict_frozen_cases",
+        "--nocapture"
+      ],
+      "elapsedNs": 669107300,
+      "peakWorkingSetBytes": 8421376,
+      "sha256": "39982167835af940794d933105b3d6c5834f355b168e8cd1badbbd6bbadf486c"
+    },
+    {
+      "factor": 100,
+      "rows": 38800,
+      "arguments": [
+        "--ignored",
+        "--exact",
+        "cib_eval::predict_frozen_cases",
+        "--nocapture"
+      ],
+      "elapsedNs": 12539706000,
+      "peakWorkingSetBytes": 8482816,
+      "sha256": "e7658652716d5778d1a9837c461524740461cf48707aaffde0dd6fdcf627ebd1"
+    }
+  ]
+}

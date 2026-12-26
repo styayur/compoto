@@ -18,8 +18,18 @@ use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 use uuid::Uuid;
 
+// Keep at most one total per connection. Findings and arbitrary search text
+// never enter this cache. Other connections can also edit the WAL database.
+struct ScanTotal {
+    scope: FindingFilters,
+    local_changes: u64,
+    data_version: i64,
+    count: usize,
+}
+
 pub struct Database {
     connection: Mutex<Connection>,
+    last_total: Mutex<Option<ScanTotal>>,
 }
 
 impl Database {
@@ -33,6 +43,7 @@ impl Database {
         migrations::migrate(&mut connection)?;
         Ok(Self {
             connection: Mutex::new(connection),
+            last_total: Mutex::new(None),
         })
     }
 
@@ -292,14 +303,57 @@ impl Database {
         offset: usize,
         limit: usize,
     ) -> AppResult<FindingPage> {
-        let connection = self.lock()?;
+        let mut connection = self.lock()?;
         let limit = limit.clamp(1, 500);
+        // Pin both results to one read snapshot. Never serve cached rows.
+        let tx = connection.transaction()?;
+        let items = query::list(&tx, filters, Some(limit), offset)?;
+        let total = self.page_total(&tx, filters)?;
+        tx.commit()?;
         Ok(FindingPage {
-            items: query::list(&connection, filters, Some(limit), offset)?,
-            total: query::count(&connection, filters)?,
+            items,
+            total,
             offset,
             limit,
         })
+    }
+
+    fn page_total(&self, db: &Connection, filters: &FindingFilters) -> AppResult<usize> {
+        if !filters.scan_run_id.as_ref().is_some_and(|s| s.len() <= 128)
+            || filters.project_id.as_ref().is_some_and(|s| s.len() > 128)
+        {
+            return query::count(db, filters);
+        }
+        let scope = FindingFilters {
+            project_id: filters.project_id.clone(),
+            scan_run_id: filters.scan_run_id.clone(),
+            ..Default::default()
+        };
+        if &scope != filters {
+            return query::count(db, filters);
+        }
+        let mut memo = self
+            .last_total
+            .lock()
+            .map_err(|_| AppError::Database(rusqlite::Error::InvalidQuery))?;
+        let local_changes = db.total_changes();
+        let data_version: i64 = db.query_row("PRAGMA main.data_version", [], |r| r.get(0))?;
+        if let Some(entry) = memo.as_ref() {
+            if entry.scope == scope
+                && entry.local_changes == local_changes
+                && entry.data_version == data_version
+            {
+                return Ok(entry.count);
+            }
+        }
+        let count = query::count(db, filters)?;
+        *memo = Some(ScanTotal {
+            scope,
+            local_changes,
+            data_version,
+            count,
+        });
+        Ok(count)
     }
     pub fn finding_scanners(&self, project: &str) -> AppResult<Vec<String>> {
         let connection = self.lock()?;
@@ -320,6 +374,27 @@ impl Database {
             |row| row.get(0),
         )?;
         Ok(connection.query_row("WITH ordered AS (SELECT id,LAG(id) OVER w AS previous,LEAD(id) OVER w AS next,ROW_NUMBER() OVER w AS position,COUNT(*) OVER () AS total FROM findings WHERE project_id=?1 WINDOW w AS (ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END,file_path,start_line,id)) SELECT previous,next,position,total FROM ordered WHERE id=?2",params![project,finding_id],|row|Ok(serde_json::json!({"previous":row.get::<_,Option<String>>(0)?,"next":row.get::<_,Option<String>>(1)?,"position":read_index(row, 2)?,"total":read_index(row, 3)?})))?)
+    }
+
+    #[cfg(any(feature = "desktop", test))]
+    pub(crate) fn inspect_identity(
+        &self,
+        project: &str,
+        request: crate::identity::Request,
+    ) -> AppResult<serde_json::Value> {
+        let mut db = self.lock()?;
+        let start = std::time::Instant::now();
+        let mut remaining = 2000usize;
+        db.progress_handler(
+            1000,
+            Some(move || {
+                remaining = remaining.saturating_sub(1);
+                remaining == 0 || start.elapsed() >= std::time::Duration::from_secs(2)
+            }),
+        )?;
+        let result = crate::identity::inspect(&db, project, request);
+        db.progress_handler(0, None::<fn() -> bool>)?;
+        result.map_err(|message| AppError::InvalidInput(message.into()))
     }
 
     pub fn get_finding(&self, finding_id: &str) -> AppResult<Finding> {

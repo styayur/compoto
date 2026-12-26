@@ -67,7 +67,32 @@ with sqlite3.connect(db) as c:
     c.execute("INSERT INTO projects(id,name,path,last_opened_at,created_at) VALUES ('smoke','Synthetic',?,'2026-01-01','2026-01-01')", (chr(92)*2 + '?' + chr(92) + str(pathlib.Path(directory).resolve()),))
 '@ | python - $oldDb $root
 if ($LASTEXITCODE) { throw 'Legacy fixture failed.' }
+python scripts/windows-upgrade-fixture.py seed $oldDb
+if ($LASTEXITCODE) { throw 'Could not register synthetic scan history.' }
 $oldHash = (Get-FileHash -LiteralPath $oldDb).Hash
+
+# Migrate once with the previous public Compoto, then upgrade in place.
+$priorVersion = '0.1.0'
+$priorDigest = 'BA1FDDDCEF531BA2321248C984C6B06A49CD96FB17205D9C2B9F93D5FB80E27D'
+$priorInstaller = Join-Path $root 'prior-compoto.exe'
+$priorName = "Compoto_${priorVersion}_x64-setup.exe"
+Invoke-WebRequest -Uri "https://github.com/styayur/compoto/releases/download/v$priorVersion/$priorName" -OutFile $priorInstaller
+if ((Get-FileHash -LiteralPath $priorInstaller).Hash -ne $priorDigest) { throw 'Previous Compoto installer changed.' }
+./scripts/verify-windows-signature.ps1 -Path $priorInstaller -CertificatePath $cert
+Invoke-InstallerCheck $priorInstaller @('/S', "/D=$product")
+$priorCli = Join-Path $product 'compoto-cli.exe'
+$priorApp = Join-Path $product 'compoto.exe'
+./scripts/verify-windows-signature.ps1 -Path $priorCli -CertificatePath $cert
+./scripts/verify-windows-signature.ps1 -Path $priorApp -CertificatePath $cert
+& $priorCli migrate-dsw $oldDb $new --allow-write
+if ($LASTEXITCODE) { throw 'Previous Compoto migration failed.' }
+$priorBackupHash = (Get-FileHash -LiteralPath "$new/dsw-backup.db").Hash
+Test-NativeLaunch $priorApp $newDb 'Compoto'
+$before = & $priorCli capabilities $newDb $root | ConvertFrom-Json
+if ($LASTEXITCODE -or $before.version -cne $priorVersion) { throw 'Incorrect base version.' }
+python scripts/windows-upgrade-fixture.py check $newDb
+if ($LASTEXITCODE) { throw 'Previous Compoto lost scan history.' }
+
 Invoke-InstallerCheck $installers[0].FullName @('/S', "/D=$product")
 if (-not (Test-Path -LiteralPath $oldExe)) { throw 'Legacy app was displaced.' }
 $installedCli = Join-Path $product 'compoto-cli.exe'
@@ -77,8 +102,21 @@ if ($RequireSignedProduct) {
     ./scripts/verify-windows-signature.ps1 -Path $installedCli -CertificatePath $cert
 }
 Get-FileHash -Algorithm SHA256 -LiteralPath @($installers[0].FullName, $installedCli, $cli) | Format-List
-& $installedCli migrate-dsw $oldDb $new --allow-write
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath "$new/dsw-backup.db")) { throw 'Backup missing.' }
+$expectedVersion = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+$after = & $installedCli capabilities $newDb $root | ConvertFrom-Json
+if ($LASTEXITCODE -or $after.version -cne $expectedVersion -or $after.tools.name -notcontains 'identity') {
+    throw 'Compoto upgrade did not install the expected CLI.'
+}
+if ((Get-FileHash -LiteralPath "$new/dsw-backup.db").Hash -ne $priorBackupHash) { throw 'Upgrade changed backup.' }
+python scripts/windows-upgrade-fixture.py check $newDb
+if ($LASTEXITCODE) { throw 'Compoto upgrade lost history, disposition or notes.' }
+Write-Output "Verified Compoto upgrade $priorVersion to $expectedVersion with history, accepted risk and notes."
+# Test the current version's DSW migration separately with a fresh destination.
+$direct = Join-Path $root 'current-migration'
+& $installedCli migrate-dsw $oldDb $direct --allow-write
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath "$direct/dsw-backup.db")) { throw 'Backup missing.' }
+python scripts/windows-upgrade-fixture.py check (Join-Path $direct 'workspace.db')
+if ($LASTEXITCODE) { throw 'Current Compoto migration lost history.' }
 $exe = Join-Path $product 'compoto.exe'
 Test-NativeLaunch $exe $newDb 'Compoto'
 & $installedCli capabilities $newDb $root
@@ -99,6 +137,10 @@ $restored = Join-Path $root 'restored'
 if ($LASTEXITCODE) { throw 'Retained snapshot did not restore.' }
 & $cli capabilities (Join-Path $restored 'workspace.db') $root
 if ($LASTEXITCODE) { throw 'Restored workspace unavailable.' }
+forEach ($db in @($newDb, (Join-Path $restored 'workspace.db'))) {
+    python scripts/windows-upgrade-fixture.py check $db
+    if ($LASTEXITCODE) { throw 'Reinstall, removal or restore changed synthetic data.' }
+}
 Write-Output 'Verified packaged and standalone CLI and restore after uninstall.'
 Invoke-InstallerCheck (Join-Path $legacy 'uninstall.exe') @('/S')
 if (Test-Path -LiteralPath $oldExe) { throw 'Legacy app still installed.' }

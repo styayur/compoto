@@ -2,6 +2,8 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
+**In development · [Identity](docs/identity.md)** adds a read-only comparison in the finding overview, CLI and MCP. [See all 388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md). The current download below is Genesis.
+
 **[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Release status](https://github.com/styayur/compoto/issues/74)
 
 Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.

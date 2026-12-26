@@ -1,0 +1,229 @@
+{
+  "pooled": {
+    "exact": {
+      "attempts": 388,
+      "positives": 171,
+      "proposed": 171,
+      "correct": 51,
+      "falseLinks": 120,
+      "misses": 120,
+      "rejected": 217,
+      "precision": 0.2982456140350877,
+      "recall": 0.2982456140350877,
+      "falseProposalRate": 0.7017543859649122,
+      "rejectionRate": 0.5592783505154639
+    },
+    "legacy": {
+      "attempts": 388,
+      "positives": 171,
+      "proposed": 251,
+      "correct": 131,
+      "falseLinks": 120,
+      "misses": 40,
+      "rejected": 137,
+      "precision": 0.5219123505976095,
+      "recall": 0.7660818713450293,
+      "falseProposalRate": 0.47808764940239046,
+      "rejectionRate": 0.35309278350515466
+    },
+    "proposal": {
+      "attempts": 388,
+      "positives": 171,
+      "proposed": 151,
+      "correct": 151,
+      "falseLinks": 0,
+      "misses": 20,
+      "rejected": 237,
+      "precision": 1.0,
+      "recall": 0.8830409356725146,
+      "falseProposalRate": 0.0,
+      "rejectionRate": 0.6108247422680413
+    }
+  },
+  "strata": {
+    "history": {
+      "exact": {
+        "attempts": 28,
+        "positives": 11,
+        "proposed": 11,
+        "correct": 11,
+        "falseLinks": 0,
+        "misses": 0,
+        "rejected": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "falseProposalRate": 0.0,
+        "rejectionRate": 0.6071428571428571
+      },
+      "legacy": {
+        "attempts": 28,
+        "positives": 11,
+        "proposed": 11,
+        "correct": 11,
+        "falseLinks": 0,
+        "misses": 0,
+        "rejected": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "falseProposalRate": 0.0,
+        "rejectionRate": 0.6071428571428571
+      },
+      "proposal": {
+        "attempts": 28,
+        "positives": 11,
+        "proposed": 11,
+        "correct": 11,
+        "falseLinks": 0,
+        "misses": 0,
+        "rejected": 17,
+        "precision": 1.0,
+        "recall": 1.0,
+        "falseProposalRate": 0.0,
+        "rejectionRate": 0.6071428571428571
+      }
+    },
+    "synthetic": {
+      "exact": {
+        "attempts": 360,
+        "positives": 160,
+        "proposed": 160,
+        "correct": 40,
+        "falseLinks": 120,
+        "misses": 120,
+        "rejected": 200,
+        "precision": 0.25,
+        "recall": 0.25,
+        "falseProposalRate": 0.75,
+        "rejectionRate": 0.5555555555555556
+      },
+      "legacy": {
+        "attempts": 360,
+        "positives": 160,
+        "proposed": 240,
+        "correct": 120,
+        "falseLinks": 120,
+        "misses": 40,
+        "rejected": 120,
+        "precision": 0.5,
+        "recall": 0.75,
+        "falseProposalRate": 0.5,
+        "rejectionRate": 0.3333333333333333
+      },
+      "proposal": {
+        "attempts": 360,
+        "positives": 160,
+        "proposed": 140,
+        "correct": 140,
+        "falseLinks": 0,
+        "misses": 20,
+        "rejected": 220,
+        "precision": 1.0,
+        "recall": 0.875,
+        "falseProposalRate": 0.0,
+        "rejectionRate": 0.6111111111111112
+      }
+    }
+  },
+  "states": {
+    "unknown": 83,
+    "conflict": 114,
+    "ambiguous": 40,
+    "candidate": 151
+  },
+  "incorrectVerified": 0,
+  "dispositionTransfers": 0,
+  "times": [
+    {
+      "factor": 1,
+      "p50p95p99Ns": {
+        "exact": [
+          500,
+          1300,
+          2400
+        ],
+        "legacy": [
+          20700,
+          38400,
+          87400
+        ],
+        "legacy_build": [
+          93000,
+          204900,
+          358400
+        ],
+        "proposal": [
+          2400,
+          6800,
+          11800
+        ],
+        "site_build": [
+          8600,
+          76200,
+          79800
+        ]
+      }
+    },
+    {
+      "factor": 10,
+      "p50p95p99Ns": {
+        "exact": [
+          400,
+          1000,
+          1600
+        ],
+        "legacy": [
+          19100,
+          35600,
+          55500
+        ],
+        "legacy_build": [
+          84000,
+          179600,
+          251900
+        ],
+        "proposal": [
+          2300,
+          5000,
+          8800
+        ],
+        "site_build": [
+          8200,
+          74600,
+          78200
+        ]
+      }
+    },
+    {
+      "factor": 100,
+      "p50p95p99Ns": {
+        "exact": [
+          800,
+          2100,
+          3200
+        ],
+        "legacy": [
+          32400,
+          77200,
+          110100
+        ],
+        "legacy_build": [
+          132000,
+          354800,
+          614400
+        ],
+        "proposal": [
+          2500,
+          12100,
+          18400
+        ],
+        "site_build": [
+          13900,
+          75600,
+          192800
+        ]
+      }
+    }
+  ],
+  "predictionRecord": "920f9c09f4c55f7f601413f0c9c1b37f6382af47e546ae0f8c24e342359d655b",
+  "passesPooledGate": true
+}

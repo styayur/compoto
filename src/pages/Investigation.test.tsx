@@ -39,6 +39,33 @@ describe("investigation workflow", () => {
     await waitFor(() => expect(triage).toHaveBeenCalledWith("f", "confirmed", ""));
     expect(api.findingPage).toHaveBeenCalledWith(expect.objectContaining({ projectId: "p" }), 0, 100);
   });
+  it("only compares on request and never changes risk when following candidates", async () => {
+    vi.spyOn(api, "getFinding").mockResolvedValue(finding);
+    vi.spyOn(api, "findingNavigation").mockResolvedValue({ total: 1, position: 1 });
+    vi.spyOn(api, "readSource").mockResolvedValue({ path: row.filePath, absolutePath: "/workspace/src/a.ts", content: "query(input)", language: "typescript", size: 12, truncated: false });
+    const triage = vi.spyOn(api, "updateTriage");
+    const scans = vi.spyOn(api, "listScanRuns").mockResolvedValue([
+      { id: "old", projectId: "p", startedAt: "2026-01-01", status: "completed", source: "scan", scanners: [], findingCount: 1 },
+      { id: "s", projectId: "p", startedAt: "2026-01-02", status: "completed", source: "scan", scanners: [], findingCount: 1 },
+    ]);
+    const lookup = vi.spyOn(api, "inspectIdentity").mockResolvedValue({
+      algorithm: "compoto/identity/site-v1", version: "0.2.0", findingId: "f", scanRunId: "old", sourceScanRunId: "s",
+      state: "candidate", linkedFindingId: "other", reasons: ["same_site"], examined: 1, inheritDisposition: false,
+    });
+    const user = userEvent.setup();
+    mount("/workspace/p/findings/f");
+    const history = await screen.findByText("Identity history");
+    expect(scans).not.toHaveBeenCalled();
+    await user.click(history);
+    const select = await screen.findByRole("combobox", { name: /Compare with a recent scan/ });
+    expect(lookup).not.toHaveBeenCalled();
+    await user.selectOptions(select, "old");
+    expect(await screen.findByText(/Likely match/)).toBeInTheDocument();
+    expect(screen.getByText(/Matching source expression/)).toBeInTheDocument();
+    expect(lookup).toHaveBeenCalledWith("p", "f", "old");
+    expect(screen.getByRole("link", { name: "Open related observation" })).toHaveAttribute("href", "/workspace/p/findings/other");
+    expect(triage).not.toHaveBeenCalled();
+  });
   it("filters the comparison into Changed and Reopened buckets", async () => {
     const diff: ScanDiff = { currentRunId: "s", previousRunId: "old", new: [], fixed: [], existing: [], changed: [row], reopened: [], newCount: 0, fixedCount: 0, existingCount: 0, changedCount: 1, reopenedCount: 0, offset: 0, limit: 100 };
     vi.spyOn(api, "scanDiff").mockResolvedValue(diff);

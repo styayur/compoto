@@ -577,3 +577,165 @@ fn candidate_matches_cannot_join_triage_scopes() -> AppResult<()> {
     }
     Ok(())
 }
+
+#[test]
+fn source_proposals_remain_local_and_never_transfer_notes_or_risk() -> AppResult<()> {
+    use crate::identity::Request;
+    use serde_json::json;
+    let root = tempfile::tempdir()?;
+    let db = Database::new(&root.path().join("identity.db"))?;
+    let p = db.open_project(&project(root.path()))?;
+    let store = |file: &str,
+                 symbol: &str,
+                 code: &str,
+                 kind: &str,
+                 duplicate: bool|
+     -> AppResult<(String, String)> {
+        std::fs::write(root.path().join(file), code)?;
+        let run = db.create_scan_run(&p.id, kind)?;
+        let result = json!({"ruleId":"inbox","message":{"text":"Review this expression"},
+            "locations":[{"physicalLocation":{"artifactLocation":{"uri":file},"region":{"startLine":1}},
+                          "logicalLocations":[{"name":symbol,"fullyQualifiedName":symbol}]}]});
+        let mut results = vec![result.clone()];
+        if duplicate {
+            results.push(result)
+        }
+        let log = serde_json::from_value(
+            json!({"version":"2.1.0","runs":[{"tool":{"driver":{"name":"Demo"}},"results":results}]}),
+        )?;
+        let findings = crate::sarif::normalize::normalize_log(&log, root.path(), &p.id, &run.id)?;
+        assert!(findings[0].fingerprints.site.is_some());
+        assert!(!serde_json::to_string(&findings[0].fingerprints)?.contains("member"));
+        db.insert_findings(&findings)?;
+        complete(&db, &run);
+        Ok((run.id, findings[0].id.clone()))
+    };
+    let (a, old) = store("source.ts", "read", "member && allowed", "scan", false)?;
+    db.update_triage(
+        &old,
+        FindingStatus::AcceptedRisk,
+        Some("private decision".into()),
+    )?;
+    let inspect = |project: &str, target: &str| {
+        db.inspect_identity(
+            project,
+            Request {
+                finding_id: old.clone(),
+                scan_run_id: target.into(),
+            },
+        )
+    };
+    assert_eq!(inspect(&p.id, &a)?["state"], "verified");
+    let (b, new) = store("other.ts", "read", " (member&&allowed) ", "scan", false)?;
+    let report = inspect(&p.id, &b)?;
+    assert_eq!(report["state"], "candidate", "{report}");
+    assert_eq!(report["inheritDisposition"], false);
+    assert_eq!(report["linkedFindingId"], new);
+    for secret in ["source.ts", "member", "other.ts", "private decision"] {
+        assert!(!report.to_string().contains(secret));
+    }
+    assert!(inspect("another", &b).is_err());
+    assert!(inspect(&p.id, "unknown").is_err());
+    assert!(inspect(&p.id, &"a".repeat(129)).is_err());
+    let current = db.get_finding(&new)?;
+    assert_ne!(current.status, FindingStatus::AcceptedRisk);
+    assert!(current.triage_note.is_none());
+    assert_ne!(
+        current.lifecycle.identity_id,
+        db.get_finding(&old)?.lifecycle.identity_id
+    );
+    for (symbol, source, kind, duplicate, state) in [
+        ("renamed", "member && allowed", "scan", false, "candidate"),
+        ("read", "member || allowed", "scan", false, "conflict"),
+        ("read", "member && allowed", "scan", true, "ambiguous"),
+        (
+            "read",
+            "member && allowed",
+            "scan_changed",
+            false,
+            "unknown",
+        ),
+    ] {
+        let (scan, _) = store("source.ts", symbol, source, kind, duplicate)?;
+        let result = inspect(&p.id, &scan)?;
+        assert_eq!(result["state"], state, "{result}");
+        assert_eq!(result["inheritDisposition"], false);
+        if state != "candidate" {
+            assert!(result["linkedFindingId"].is_null());
+        }
+    }
+    assert_eq!(db.get_finding(&old)?.status, FindingStatus::AcceptedRisk);
+    db.lock()?.execute(
+        "UPDATE findings SET candidate_json='{}' WHERE id=?1",
+        [&new],
+    )?;
+    assert!(inspect(&p.id, &b).is_err());
+    Ok(())
+}
+
+#[test]
+fn page_totals_follow_local_and_external_writes_and_filter_changes() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("page-total.db");
+    let db = Database::new(&path)?;
+    let p = db.open_project(&project(dir.path()))?;
+    let scan = db.create_scan_run(&p.id, "scan")?;
+    let scope = FindingFilters {
+        scan_run_id: Some(scan.id.clone()),
+        ..Default::default()
+    };
+    let count = |s: &FindingFilters| db.finding_page(s, 0, 1).map(|page| page.total);
+    assert_eq!(count(&scope)?, 0);
+    let f = finding(&p, &scan.id, 7);
+    db.insert_findings(std::slice::from_ref(&f))?;
+    assert_eq!(count(&scope)?, 1);
+    let mut another = finding(&p, &scan.id, 10);
+    another.rule_id = "alternate".into();
+    db.insert_findings(std::slice::from_ref(&another))?;
+    assert_eq!(count(&scope)?, 2);
+    assert_eq!(db.finding_page(&scope, 1, 1)?.items.len(), 1);
+    assert_eq!(db.finding_page(&scope, 2, 1)?.total, 2);
+    for narrowed in [
+        FindingFilters {
+            rule_id: Some("not-present".into()),
+            ..scope.clone()
+        },
+        FindingFilters {
+            project_id: Some("other".into()),
+            ..scope.clone()
+        },
+        FindingFilters {
+            search: Some("absent phrase".into()),
+            ..scope.clone()
+        },
+        FindingFilters {
+            scan_run_id: Some("other".into()),
+            ..scope.clone()
+        },
+        FindingFilters {
+            statuses: vec![FindingStatus::Confirmed],
+            ..scope.clone()
+        },
+    ] {
+        assert_eq!(count(&narrowed)?, 0);
+        assert_eq!(count(&scope)?, 2);
+    }
+    let mut external = Connection::open(path)?;
+    let writer = external.transaction()?;
+    writer.execute("DELETE FROM findings WHERE id=?1", [&another.id])?;
+    assert_eq!(
+        count(&scope)?,
+        2,
+        "other writers' uncommitted changes are invisible"
+    );
+    writer.commit()?;
+    let page = db.finding_page(&scope, 0, 10)?;
+    assert_eq!(page.total, 1);
+    assert_eq!(page.items[0].id, f.id);
+    external.execute("UPDATE findings SET title='fresh' WHERE id=?1", [&f.id])?;
+    assert_eq!(db.finding_page(&scope, 0, 1)?.items[0].title, "fresh");
+    db.lock()?
+        .execute("DELETE FROM findings WHERE id=?1", [&f.id])?;
+    assert_eq!(count(&scope)?, 0);
+    Ok(())
+}
