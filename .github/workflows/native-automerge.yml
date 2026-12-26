@@ -89,8 +89,13 @@ jobs:
           elif any(sensitive(path) for path in files):
               reason = "trust_root"
           elif author_id == OWNER_ID and author_login == OWNER_LOGIN:
-              enable = True
-              reason = "owner"
+              # Release signing requires a successful push CI on the exact main
+              # commit. A merge made with GITHUB_TOKEN can suppress that event.
+              if {"RELEASE_NOTES.md", "src-tauri/tauri.conf.json"}.intersection(files):
+                  reason = "release_requires_main_push"
+              else:
+                  enable = True
+                  reason = "owner"
           elif author_id == DEPENDABOT_ID and author_login == DEPENDABOT_LOGIN:
               if not update_types:
                   reason = "dependabot_metadata_missing"

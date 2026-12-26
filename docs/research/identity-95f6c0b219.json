@@ -1,0 +1,171 @@
+{
+  "build": {
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "startedUtc": "2026-12-26T15:49:34.4424765Z",
+    "testExeSha256": "4263B9576A72906106D755C4E9132BCC8E19498B1B000ED4F549D8F2650C3A06",
+    "revision": "95f6c0b219ca8aa8c7a0c1438873bae29b11cbc2"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "038b676a617628a292720f43d2725c57af2c903c5a9ca4560c9d47f6437d414c",
+        "limit": 536870912,
+        "wallSeconds": 726.303,
+        "peakWorkingSet": 72523776,
+        "peakCommit": 51220480,
+        "jobPeak": 51220480,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          30,
+          25
+        ],
+        "pageSamplesUs": [
+          1618,
+          1451,
+          1724,
+          1574,
+          1886,
+          1959,
+          1628,
+          2055,
+          1445,
+          1682,
+          1915,
+          1375,
+          940,
+          1556,
+          1215,
+          1314,
+          1337,
+          1273,
+          1252,
+          1273
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "44ff3ff4d59d32e6a302773d502594330c085d9912738ef813a45df2b8193105",
+        "limit": 536870912,
+        "wallSeconds": 330.758,
+        "peakWorkingSet": 63660032,
+        "peakCommit": 50909184,
+        "jobPeak": 50909184,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          24,
+          46
+        ],
+        "pageSamplesUs": [
+          1448,
+          2033,
+          1683,
+          1365,
+          1537,
+          1294,
+          1822,
+          1304,
+          1531,
+          1456,
+          1902,
+          1449,
+          10460,
+          4542,
+          1581,
+          1973,
+          1697,
+          7128,
+          1494,
+          2510
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "f4f63b6807b511d3765d2d629989fea4ec2dbc03314fcf897f651d2e28ba2ecd",
+        "limit": 536870912,
+        "wallSeconds": 645.562,
+        "peakWorkingSet": 64020480,
+        "peakCommit": 51445760,
+        "jobPeak": 51445760,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          55,
+          33
+        ],
+        "pageSamplesUs": [
+          3294,
+          1466,
+          1567,
+          1502,
+          2842,
+          4740,
+          3243,
+          2291,
+          1727,
+          2357,
+          2111,
+          1538,
+          5014,
+          1473,
+          1552,
+          1627,
+          1840,
+          1762,
+          1750,
+          1473
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 645.562,
+    "workingSet": 64020480,
+    "p95us": 4740,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 514.037,
+    "workingSet": 63705088,
+    "p95us": 31680
+  },
+  "ratios": {
+    "seconds": 1.255866795580863,
+    "workingSet": 1.0049508133479073,
+    "p95us": 0.14962121212121213
+  },
+  "withinLimits": false
+}

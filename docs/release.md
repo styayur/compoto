@@ -2,6 +2,12 @@
 
 Compoto v0.x restarts numbering. Follow the [frozen gates](../RESEARCH_BACKLOG.md). Build from the approved, CI-verified main SHA only. Run manual Windows CI to check the DSW transfer before tagging. The tag job compares package, Cargo and Tauri versions, checks both desktop signatures and the standalone CLI, and requests Latest explicitly. Confirm the resulting API tag, download hashes and signer again after publication.
 
+### Merge a release change
+
+An owner PR that changes release notes or the Tauri package manifest must be merged through the normal protected GitHub PR interface by an authorized user or client. The repository's automated merge job deliberately leaves it open. [GitHub's event rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow) can suppress push workflows after a merge made with GITHUB_TOKEN. A green PR or manual run cannot supply that missing event. After merging, check for a successful push run of CI on the exact main commit **before** dispatching a manual installer check on that ref. Both use the same concurrency group. The release workflow independently verifies the main push requirement.
+
+If an eligible change reached main without a push run, keep the version untagged. Submit any necessary correction and its evidence through a new protected PR. Repeat all native checks on the new merge commit. Do not modify the existing release source guard.
+
 `ci.yml` runs frozen pnpm install, typecheck, tests, build, Rust fmt, clippy and tests on Ubuntu and Windows. Windows additionally compiles/tests/clippies the `desktop` feature, which includes the Tauri commands omitted from core-only builds. Main pushes and manual CI runs produce an NSIS installer artifact; PRs do not run the heavyweight installer packaging step.
 
 `scanner-integration.yml` is manual and does not block ordinary PRs. It explicitly installs pinned Semgrep, Trivy, TruffleHog, Bandit and Gitleaks versions, verifies the TruffleHog archive checksum, downloads the Trivy database and executes the ignored provider smoke test against the synthetic fixture. TruffleHog credential verification is disabled in this test. Scanner CLIs are never bundled into the app.
