@@ -257,3 +257,10 @@ mod integration_tests {
 
 #[cfg(test)]
 mod regression_tests;
+
+#[cfg(test)]
+#[path = "../../benchmarks/cib/predict.rs"]
+mod cib_eval;
+#[cfg(test)]
+#[path = "../../benchmarks/cib/proposal.rs"]
+mod proposal;
