@@ -43,6 +43,8 @@ pub struct FindingFingerprints {
     pub exact: String,
     pub context: Option<String>,
     pub semantic: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub site: Option<crate::proposal::Site>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]

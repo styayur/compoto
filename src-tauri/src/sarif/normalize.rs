@@ -206,6 +206,13 @@ fn normalize_inner(
             if let Some(Some(source)) = sources.get(&finding.location.file_path) {
                 finding.fingerprints.context =
                     crate::fingerprint::context_from_lines(&finding, source);
+                finding.fingerprints.site = finding
+                    .location
+                    .region
+                    .start_line
+                    .checked_sub(1)
+                    .and_then(|line| source.get(line as usize))
+                    .and_then(|line| crate::proposal::Site::from_line(line));
             }
             findings.push(finding);
         }

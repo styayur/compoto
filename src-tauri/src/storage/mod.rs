@@ -322,6 +322,27 @@ impl Database {
         Ok(connection.query_row("WITH ordered AS (SELECT id,LAG(id) OVER w AS previous,LEAD(id) OVER w AS next,ROW_NUMBER() OVER w AS position,COUNT(*) OVER () AS total FROM findings WHERE project_id=?1 WINDOW w AS (ORDER BY CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END,file_path,start_line,id)) SELECT previous,next,position,total FROM ordered WHERE id=?2",params![project,finding_id],|row|Ok(serde_json::json!({"previous":row.get::<_,Option<String>>(0)?,"next":row.get::<_,Option<String>>(1)?,"position":read_index(row, 2)?,"total":read_index(row, 3)?})))?)
     }
 
+    #[cfg(any(feature = "desktop", test))]
+    pub(crate) fn inspect_identity(
+        &self,
+        project: &str,
+        request: crate::identity::Request,
+    ) -> AppResult<serde_json::Value> {
+        let mut db = self.lock()?;
+        let start = std::time::Instant::now();
+        let mut remaining = 2000usize;
+        db.progress_handler(
+            1000,
+            Some(move || {
+                remaining = remaining.saturating_sub(1);
+                remaining == 0 || start.elapsed() >= std::time::Duration::from_secs(2)
+            }),
+        )?;
+        let result = crate::identity::inspect(&db, project, request);
+        db.progress_handler(0, None::<fn() -> bool>)?;
+        result.map_err(|message| AppError::InvalidInput(message.into()))
+    }
+
     pub fn get_finding(&self, finding_id: &str) -> AppResult<Finding> {
         let connection = self.lock()?;
         let mut finding = connection

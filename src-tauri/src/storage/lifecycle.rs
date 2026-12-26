@@ -96,6 +96,7 @@ pub fn assign_one(
             && old.symbols == candidate.symbols
             && old.fingerprints.native == candidate.fingerprints.native
             && old.fingerprints.context == candidate.fingerprints.context
+            && old.fingerprints.site == candidate.fingerprints.site
     });
     if let (Some(matched), Some((old, lifecycle, status, note))) = (matched, previous) {
         f.lifecycle = lifecycle.clone();

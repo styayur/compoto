@@ -90,6 +90,14 @@ impl Session {
                 "cursor":{"type":"string","pattern":"^[0-9]{1,19}$"}
             }}
         })];
+        tools.push(json!({
+          "name":"identity","description":"Compare one stored finding with a complete scan in this workspace. Never transfer triage.",
+          "annotations":{"readOnlyHint":true},
+          "inputSchema":{"type":"object","additionalProperties":false,"required":["findingId","scanRunId"],"properties":{
+            "findingId":{"type":"string","minLength":1,"maxLength":128},
+            "scanRunId":{"type":"string","minLength":1,"maxLength":128}
+          }}
+        }));
         if self.allow_note {
             tools.push(json!({
                 "name":"add_note", "description":"Set the first note on one finding identity. Existing notes are protected.",
@@ -207,6 +215,9 @@ impl Session {
             "findings" => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| self.page(a)),
+            "identity" => serde_json::from_value(args)
+                .map_err(|_| INVALID)
+                .and_then(|a| crate::identity::inspect(&self.db, &self.project, a)),
             "add_note" if self.allow_note => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| self.note(a)),

@@ -124,6 +124,7 @@ pub fn structured(finding: &Finding) -> crate::security_ir::FindingFingerprints 
         exact: FingerprintEngine::for_finding(finding).workspace,
         context: None,
         semantic,
+        site: None,
     }
 }
 

@@ -8,9 +8,11 @@ mod commands;
 mod error;
 mod extensions;
 mod fingerprint;
+mod identity;
 mod licenses;
 mod matching;
 mod process;
+mod proposal;
 mod sarif;
 mod scanners;
 mod secret_redaction;
@@ -56,6 +58,7 @@ pub fn run() {
             commands::findings::finding_navigation,
             commands::findings::finding_scanners,
             commands::findings::get_finding,
+            commands::findings::inspect_identity,
             commands::findings::update_triage,
             commands::findings::dashboard,
             commands::findings::list_rules,
@@ -261,6 +264,3 @@ mod regression_tests;
 #[cfg(test)]
 #[path = "../../benchmarks/cib/predict.rs"]
 mod cib_eval;
-#[cfg(test)]
-#[path = "../../benchmarks/cib/proposal.rs"]
-mod proposal;

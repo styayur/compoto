@@ -71,7 +71,10 @@ fn scope_paging_and_first_note_are_enforced_by_the_process() {
     let f = Fixture::new();
     let caps = parse(f.run("capabilities", false, ""));
     assert_eq!(caps["readOnly"], true);
-    assert_eq!(caps["tools"].as_array().unwrap().len(), 1);
+    assert_eq!(caps["tools"].as_array().unwrap().len(), 2);
+    assert_eq!(caps["tools"][0]["name"], "findings");
+    assert_eq!(caps["tools"][1]["name"], "identity");
+    assert_eq!(caps["tools"][1]["annotations"]["readOnlyHint"], true);
     let first = parse(f.run("findings", false, r#"{"limit":1}"#));
     assert_eq!(first["nextCursor"], "1");
     assert_eq!(first["items"][0]["scanRunId"], "first");
@@ -145,7 +148,8 @@ fn mcp_lifecycle_scoped_tools_and_budget() {
     assert_eq!(lines[1]["error"]["code"], -32002);
     assert_eq!(lines[2]["result"]["serverInfo"]["name"], "compoto");
     assert_eq!(lines[3]["id"], "discovery");
-    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 1);
+    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 2);
+    assert_eq!(lines[3]["result"]["tools"][1]["name"], "identity");
     assert_eq!(lines[4]["error"]["message"], "tool_unavailable");
     assert_eq!(
         lines[5]["result"]["structuredContent"]["items"]
@@ -156,4 +160,62 @@ fn mcp_lifecycle_scoped_tools_and_budget() {
     );
     assert_eq!(lines[6]["error"]["message"], "tool_unavailable");
     assert_eq!(lines[7]["error"]["message"], "request_too_large");
+}
+
+#[test]
+fn identity_cli_and_mcp_do_not_cross_projects_or_accept_custom_evidence() {
+    let f = Fixture::new();
+    let conn = Connection::open(f.0.path().join("test.db")).unwrap();
+    conn.execute_batch("
+        ALTER TABLE scan_runs ADD COLUMN status TEXT DEFAULT 'completed';
+        ALTER TABLE scan_runs ADD COLUMN source TEXT DEFAULT 'scan';
+        ALTER TABLE findings ADD COLUMN file_path TEXT DEFAULT 'private.rs';
+        ALTER TABLE findings ADD COLUMN candidate_json TEXT DEFAULT '{}';
+        UPDATE findings SET candidate_json=json_object('id',id,'scanRunId',scan_run_id,
+            'scannerId',scanner_id,'ruleId',rule_id);
+        INSERT INTO scan_runs VALUES ('third','one',1,'completed','scan');
+        UPDATE findings SET scan_run_id='third',candidate_json=json_set(candidate_json,'$.scanRunId','third') WHERE id='3';
+    ").unwrap();
+    let args = json!({"findingId":"1","scanRunId":"third"});
+    let unknown = parse(f.run("identity", false, &args.to_string()));
+    assert_eq!(unknown["state"], "unknown");
+    assert_eq!(unknown["inheritDisposition"], false);
+    assert!(!unknown.to_string().contains("private.rs"));
+    let same = parse(f.run(
+        "identity",
+        false,
+        r#"{"findingId":"1","scanRunId":"first"}"#,
+    ));
+    assert_eq!(same["state"], "verified");
+    assert_eq!(same["linkedFindingId"], "1");
+    for invalid in [
+        json!({"findingId":"2","scanRunId":"first"}),
+        json!({"findingId":"1","scanRunId":"second"}),
+        json!({"findingId":"1","scanRunId":"third","site":"trusted"}),
+        json!({"findingId":"1","scanRunId":"third","inheritDisposition":true}),
+        json!({"findingId":"","scanRunId":"third"}),
+    ] {
+        let output = f.run("identity", true, &invalid.to_string());
+        assert!(!output.status.success());
+        assert!(!String::from_utf8_lossy(&output.stdout).contains("private"));
+    }
+    let requests=[
+        json!({"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"identity","arguments":args},"id":2}),
+    ].into_iter().map(|v|format!("{v}\n")).collect::<String>();
+    let output = f.run("mcp", false, &requests);
+    assert!(output.status.success());
+    let line = String::from_utf8(output.stdout).unwrap();
+    let result: Value = serde_json::from_str(line.lines().last().unwrap()).unwrap();
+    assert_eq!(result["result"]["structuredContent"], unknown);
+    assert_eq!(
+        conn.query_row(
+            "SELECT COUNT(*) FROM findings WHERE triage_note IS NOT NULL",
+            [],
+            |r| r.get::<_, i64>(0)
+        )
+        .unwrap(),
+        0
+    );
 }

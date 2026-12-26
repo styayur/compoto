@@ -23,6 +23,26 @@ pub async fn get_finding(state: State<'_, AppState>, finding_id: String) -> AppR
 }
 
 #[tauri::command]
+pub async fn inspect_identity(
+    state: State<'_, AppState>,
+    project_id: String,
+    finding_id: String,
+    scan_run_id: String,
+) -> AppResult<serde_json::Value> {
+    let state = state.inner().clone();
+    blocking(move || {
+        state.database.inspect_identity(
+            &project_id,
+            crate::identity::Request {
+                finding_id,
+                scan_run_id,
+            },
+        )
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn update_triage(state: State<'_, AppState>, update: TriageUpdate) -> AppResult<Finding> {
     let state = state.inner().clone();
     blocking(move || {
