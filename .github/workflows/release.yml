@@ -128,6 +128,9 @@ jobs:
             $app = @(Get-ChildItem -LiteralPath $payload -Recurse -Filter compoto.exe)
             if ($app.Count -ne 1) { throw 'Expected exactly one packaged application' }
             ./scripts/verify-windows-signature.ps1 -Path $app[0].FullName -CertificatePath docs/release/DSW-self-signed.cer
+            $cli = @(Get-ChildItem -LiteralPath $payload -Recurse -Filter compoto-cli.exe)
+            if ($cli.Count -ne 1) { throw 'Expected exactly one packaged CLI' }
+            ./scripts/verify-windows-signature.ps1 -Path $cli[0].FullName -CertificatePath docs/release/DSW-self-signed.cer
           }
       - name: Remove runner private key
         if: always()

@@ -30,26 +30,24 @@ pub(super) fn finding(
                 ],
             )?;
     for location in std::iter::once(&finding.location).chain(finding.related_locations.iter()) {
-        connection.execute(
-                    "INSERT INTO finding_locations(finding_id,relation,file_path,start_line,start_column,end_line,end_column) VALUES (?1,?2,?3,?4,?5,?6,?7)",
-                    params![finding.id, "related", location.file_path, location.region.start_line as i64, location.region.start_column as i64, location.region.end_line as i64, location.region.end_column as i64],
+        connection.prepare_cached("INSERT INTO finding_locations(finding_id,relation,file_path,start_line,start_column,end_line,end_column) VALUES (?1,?2,?3,?4,?5,?6,?7)")?.execute(params![finding.id, "related", location.file_path, location.region.start_line as i64, location.region.start_column as i64, location.region.end_line as i64, location.region.end_column as i64],
                 )?;
     }
     if let Some(native) = &finding.native_fingerprint {
-        connection.execute(
-            "INSERT INTO finding_fingerprints(finding_id,kind,value) VALUES (?1,'native',?2)",
-            params![finding.id, native],
-        )?;
+        connection
+            .prepare_cached(
+                "INSERT INTO finding_fingerprints(finding_id,kind,value) VALUES (?1,'native',?2)",
+            )?
+            .execute(params![finding.id, native])?;
     }
-    connection.execute(
-        "INSERT INTO finding_fingerprints(finding_id,kind,value) VALUES (?1,'workspace',?2)",
-        params![finding.id, finding.workspace_fingerprint],
-    )?;
-    connection.execute(
-                r#"INSERT INTO rules(project_id,scanner_id,rule_id,name,description,help,help_uri,severity,cwe_json,tags_json)
+    connection
+        .prepare_cached(
+            "INSERT INTO finding_fingerprints(finding_id,kind,value) VALUES (?1,'workspace',?2)",
+        )?
+        .execute(params![finding.id, finding.workspace_fingerprint])?;
+    connection.prepare_cached(r#"INSERT INTO rules(project_id,scanner_id,rule_id,name,description,help,help_uri,severity,cwe_json,tags_json)
                    VALUES (?1,?2,?3,?4,NULL,NULL,NULL,?5,?6,'[]')
-                   ON CONFLICT(project_id,scanner_id,rule_id) DO UPDATE SET severity=excluded.severity,cwe_json=excluded.cwe_json"#,
-                params![finding.project_id, finding.scanner_id, finding.rule_id, finding.title, enum_string(&finding.severity)?, serde_json::to_string(&finding.cwe)?],
+                   ON CONFLICT(project_id,scanner_id,rule_id) DO UPDATE SET severity=excluded.severity,cwe_json=excluded.cwe_json"#)?.execute(params![finding.project_id, finding.scanner_id, finding.rule_id, finding.title, enum_string(&finding.severity)?, serde_json::to_string(&finding.cwe)?],
             )?;
 
     Ok(())

@@ -26,7 +26,7 @@ $cli = Resolve-Path src-tauri/target/release/compoto-cli.exe
 & $cli migrate-dsw $old $new --allow-write
 ```
 
-The SQLite backup API includes committed WAL data. A complete backup is published before schema migration on a disposable copy. Integrity and foreign keys are checked. A future schema, corrupt input or existing destination including sidecars fails closed. SQLite read-only WAL access can still require shared-memory coordination. A process termination test covers the interval after backup publication. It cannot establish physical power-loss durability.
+The SQLite backup API includes committed WAL data. The transfer checks the [SQLite WAL header and frame boundaries](https://www.sqlite.org/fileformat2.html#walformat) before opening the source. It cannot detect a missing sidecar or prove that a valid prefix contains every historical commit. A complete backup is published before schema migration on a disposable copy. Integrity and foreign keys are checked. A future schema, corrupt input or existing destination including sidecars fails closed. SQLite read-only WAL access can still require shared-memory coordination. A process termination test covers the interval after backup publication. It cannot establish physical power-loss durability.
 
 ## Local tool access
 
@@ -50,4 +50,4 @@ Use the CLI executable as an MCP stdio server with arguments `["mcp", "<database
 
 Compoto 的 Windows 标识为 `dev.styayur.compoto`。保留 DSW 原始安装和数据，关闭两个程序，先备份原配置目录，再用上方迁移命令写入全新目录。新目录内的 `dsw-backup.db` 是迁移前快照，`workspace.db` 是工作副本。失败时保留现场，用快照和另一空目录重试。回退到 DSW 时使用原目录。不要将工作副本交给旧程序。
 
-命令行和 MCP 默认只读。启动时由操作者指定数据库和已登记的项目目录。只有显式添加 `--allow-note` 才能写入首条身份备注。结果只表示扫描观察，无法直接判断可达性或修复是否有效。桌面欢迎页和导航支持中英文，调查详情中仍有英文界面。
+命令行和 MCP 默认只读。启动时由操作者指定数据库和已登记的项目目录。只有显式添加 `--allow-note` 才能写入首条身份备注。结果只表示扫描观察，无法直接判断可达性或修复是否有效。欢迎、导航、调查、差异、扫描器和设置等页面支持中英文切换。部分动态提示与状态仍为英文，工具提供的原文保留不变。

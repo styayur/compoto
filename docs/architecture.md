@@ -36,6 +36,8 @@ Trace kinds are Source, Propagation, Sanitizer, Sink, Call, Return and Unknown. 
 
 `FindingMatcher` applies Native -> Exact -> Context -> Relocated. Every stage requires a unique candidate on both sides and consumes both occurrences once. Conflicting supplied symbols are rejected. Duplicate ambiguous candidates remain unmatched rather than inheriting someone else's triage. Context may disambiguate a repeated exact hash. Explanations retain previous occurrence/run, method and Exact/Strong/Weak confidence, without invented numeric probabilities.
 
+Genesis separates matching from persisted triage. Only unique Native or Exact links with the same nonempty exact fingerprint, identical symbols and consistent native and context fields share an identity. A context-only or relocation suggestion, missing corroboration or conflicting context creates a new identity with independent notes and risk decisions. This conservative choice may split real moves. The exact fingerprint still normalizes messages and ignores line numbers. It cannot prove semantic identity. Existing imported history is preserved. A scan diff marked fixed is an absence under scanner coverage, never independent verification of a repair.
+
 ## Lifecycle and comparisons
 
 Each occurrence belongs to a long-lived identity. Identities retain firstSeen, lastSeen, occurrenceCount, fixedAt, reopenedAt, latest occurrence and user triage. New observations inherit Confirmed, False Positive, Accepted Risk and Ignored decisions by identity. Triage is distinct from the occurrence's diff class.

@@ -1,3 +1,4 @@
+import { useText } from "../lib/locale";
 import { useQuery } from "@tanstack/react-query";
 import { GitCompareArrows } from "lucide-react";
 import { useState } from "react";
@@ -8,15 +9,16 @@ import { FindingRow } from "../components/FindingRow";
 import { Button, EmptyState, ErrorState, Spinner } from "../components/ui";
 
 export function ScanDiffPage() {
+  const t = useText();
   const project = useOutletContext<Project>();
   const { runId } = useParams();
   const [tab, setTab] = useState<"new" | "fixed" | "existing" | "changed" | "reopened">("new");
   const [offset, setOffset] = useState(0);
   const diff = useQuery({ queryKey: ["scan-diff", project.id, runId, offset], queryFn: () => api.scanDiff(project.id, runId!, undefined, offset, 100), enabled: Boolean(runId) });
-  if (diff.isLoading) return <div className="page-loading"><Spinner label="Comparing finding identities…" /></div>;
+  if (diff.isLoading) return <div className="page-loading"><Spinner label={t("Comparing finding identities…", "正在比较发现身份…")} /></div>;
   if (diff.error) return <ErrorState error={diff.error} />;
-  if (!diff.data) return <div className="page"><EmptyState icon={<GitCompareArrows size={25} />} title="No previous scan to compare" description="Complete or import a second scan run in this workspace to calculate New, Existing, and Fixed findings." action={<Link className="button button-secondary" to={"/workspace/" + project.id + "/scans"}>Back to scan history</Link>} /></div>;
+  if (!diff.data) return <div className="page"><EmptyState icon={<GitCompareArrows size={25} />} title={t("No previous scan to compare", "没有更早的扫描可供对比")} description={t("Complete or import a second scan run in this workspace to calculate New, Existing, and Fixed findings.", "完成或导入第二次扫描后，即可比较新增、持续存在和未再检出的发现。")} action={<Link className="button button-secondary" to={"/workspace/" + project.id + "/scans"}>{t("Back to scan history", "返回扫描历史")}</Link>} /></div>;
   const data = diff.data;
   const rows = data[tab];
-  return <div className="page diff-page"><header className="page-header"><div><span className="eyebrow">Finding identity diff</span><h1>Scan comparison</h1><p>Native, exact, source context and symbol evidence explain correspondence across scans.</p></div><Link className="button button-ghost" to={"/workspace/" + project.id + "/scans?run=" + data.currentRunId}>Open run</Link></header><div className="diff-summary">{(["new", "existing", "fixed", "reopened", "changed"] as const).map((value) => <button key={value} className={tab === value ? "active" : ""} onClick={() => { setTab(value); setOffset(0); }}><span>{data[`${value}Count`]}</span>{value}</button>)}</div><div className="trace-controls"><Button disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 100))}>Previous page</Button><span>{offset + 1}–{offset + rows.length} / {data[`${tab}Count`]}</span><Button disabled={offset + 100 >= data[`${tab}Count`]} onClick={() => setOffset(offset + 100)}>Next page</Button></div>{rows.length ? <div className="diff-list">{rows.map((finding) => <FindingRow key={finding.id} finding={finding} projectId={project.id} compact />)}</div> : <EmptyState icon={<GitCompareArrows size={22} />} title={"No " + tab + " findings"} description="The selected comparison bucket is empty." />}</div>;
+  return <div className="page diff-page"><header className="page-header"><div><span className="eyebrow">{t("Finding identity diff", "身份变化")}</span><h1>{t("Scan comparison", "扫描对比")}</h1><p>Native, exact, source context and symbol evidence explain correspondence across scans.</p></div><Link className="button button-ghost" to={"/workspace/" + project.id + "/scans?run=" + data.currentRunId}>{t("Open run", "打开扫描")}</Link></header><div className="diff-summary">{(["new", "existing", "fixed", "reopened", "changed"] as const).map((value) => <button key={value} className={tab === value ? "active" : ""} onClick={() => { setTab(value); setOffset(0); }}><span>{data[`${value}Count`]}</span>{value}</button>)}</div><div className="trace-controls"><Button disabled={!offset} onClick={() => setOffset(Math.max(0, offset - 100))}>{t("Previous page", "上一页")}</Button><span>{offset + 1}–{offset + rows.length} / {data[`${tab}Count`]}</span><Button disabled={offset + 100 >= data[`${tab}Count`]} onClick={() => setOffset(offset + 100)}>{t("Next page", "下一页")}</Button></div>{rows.length ? <div className="diff-list">{rows.map((finding) => <FindingRow key={finding.id} finding={finding} projectId={project.id} compact />)}</div> : <EmptyState icon={<GitCompareArrows size={22} />} title={"No " + tab + " findings"} description={t("The selected comparison bucket is empty.", "所选类别没有记录。")} />}</div>;
 }

@@ -69,11 +69,14 @@ if ($LASTEXITCODE) { throw 'Legacy fixture failed.' }
 $oldHash = (Get-FileHash -LiteralPath $oldDb).Hash
 Invoke-InstallerCheck $installers[0].FullName @('/S', "/D=$product")
 if (-not (Test-Path -LiteralPath $oldExe)) { throw 'Legacy app was displaced.' }
-& $cli migrate-dsw $oldDb $new --allow-write
+$installedCli = Join-Path $product 'compoto-cli.exe'
+if (-not (Test-Path -LiteralPath $installedCli)) { throw 'Packaged CLI missing.' }
+Get-FileHash -Algorithm SHA256 -LiteralPath @($installers[0].FullName, $installedCli, $cli) | Format-List
+& $installedCli migrate-dsw $oldDb $new --allow-write
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath "$new/dsw-backup.db")) { throw 'Backup missing.' }
 $exe = Join-Path $product 'compoto.exe'
 Test-NativeLaunch $exe $newDb 'Compoto'
-& $cli capabilities $newDb $root
+& $installedCli capabilities $newDb $root
 if ($LASTEXITCODE) { throw 'Migrated workspace unavailable.' }
 Invoke-InstallerCheck $installers[0].FullName @('/S', "/D=$product")
 Test-NativeLaunch $exe $newDb 'Compoto'
@@ -83,6 +86,15 @@ Invoke-InstallerCheck (Join-Path $product 'uninstall.exe') @('/S')
 if ((Test-Path -LiteralPath $exe) -or -not (Test-Path -LiteralPath $oldExe)) { throw 'Unexpected uninstall state.' }
 if ((Get-FileHash -LiteralPath $oldDb).Hash -ne $oldHash) { throw 'Legacy database changed.' }
 if (-not (Test-Path -LiteralPath "$new/dsw-backup.db")) { throw 'Uninstall removed backup.' }
+if (Test-Path -LiteralPath $installedCli) { throw 'Uninstall retained packaged CLI.' }
+& $cli capabilities $newDb $root
+if ($LASTEXITCODE) { throw 'Uninstall lost migrated workspace.' }
+$restored = Join-Path $root 'restored'
+& $cli migrate-dsw (Join-Path $new 'dsw-backup.db') $restored --allow-write
+if ($LASTEXITCODE) { throw 'Retained snapshot did not restore.' }
+& $cli capabilities (Join-Path $restored 'workspace.db') $root
+if ($LASTEXITCODE) { throw 'Restored workspace unavailable.' }
+Write-Output 'Verified packaged and standalone CLI and restore after uninstall.'
 Invoke-InstallerCheck (Join-Path $legacy 'uninstall.exe') @('/S')
 if (Test-Path -LiteralPath $oldExe) { throw 'Legacy app still installed.' }
 Write-Output 'Verified DSW co-install, explicit migration, native windows, same-version reinstall and uninstall.'
