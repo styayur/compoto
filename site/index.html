@@ -18,15 +18,15 @@
 <main>
   <section class="hero">
     <div>
-      <p class="kicker"><i></i> <span>Genesis · In development</span><span lang="zh">Genesis · 开发中</span></p>
+      <p class="kicker"><i></i> <span>Genesis · v0.1.0</span><span lang="zh">Genesis · v0.1.0</span></p>
       <h1><span>Follow the<br>evidence.</span><span lang="zh">沿着证据，<br>追溯发现。</span></h1>
       <p class="tag"><span>Local-first security computation and evidence reasoning.</span><span lang="zh">本地优先的安全计算与证据推理。</span></p>
       <p><span>Review a SARIF report, step through a code path and compare scans on your own machine. No Compoto account, telemetry or hosted database.</span><span lang="zh">在自己的电脑上查看 SARIF 报告，逐步追踪代码路径，对比历史扫描。无需 Compoto 账号，无遥测，无云端数据库。</span></p>
       <div class="actions">
-        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v1.0.1"><span>Download DSW v1.0.1</span><span lang="zh">下载 DSW v1.0.1</span> ↓</a>
+        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v0.1.0"><span>Download v0.1.0</span><span lang="zh">下载 v0.1.0</span> ↓</a>
         <a href="https://github.com/styayur/compoto/blob/main/docs/demo-workspace.md"><span>Demo guide</span><span lang="zh">演示指南</span> →</a>
       </div>
-      <small><span>Legacy Windows x64 release · Self-signed certificate</span><span lang="zh">历史版本 · Windows x64 · 自签名证书</span></small>
+      <small><span>Windows x64 · Self-signed certificate</span><span lang="zh">Windows x64 · 自签名证书</span></small>
     </div>
     <article class="example">
       <div class="caption"><span>Interactive example</span><span lang="zh">交互示例</span><code>SARIF / 01</code></div>
@@ -47,18 +47,20 @@
   <section class="split" id="bench">
     <div><p class="kicker">01 / <span>Benchmark</span><span lang="zh">基准</span></p><h2><span>What was measured</span><span lang="zh">已有测量结果</span></h2></div>
     <div>
-      <p><span>Historical DSW v1.0.1 · Two imports of 100,000 synthetic results and one comparison under a 512 MiB process limit. One Windows GNU debug run with concurrent builds. WebView2 was outside the measurement.</span><span lang="zh">历史版 DSW v1.0.1 · 在 512 MiB 进程内存上限下，两次导入 10 万条合成结果并比较。数据取自一次有其他构建并行运行的 Windows GNU 调试测试，不含 WebView2。</span></p>
-      <dl><div><dt>63.7 MiB</dt><dd><span>Peak working set</span><span lang="zh">峰值工作集</span></dd></div><div><dt>947.45 s</dt><dd><span>Elapsed time</span><span lang="zh">总耗时</span></dd></div></dl>
-      <a href="https://github.com/styayur/compoto/blob/161c513/BASELINE.md"><span>Review methods and raw results</span><span lang="zh">查看方法和原始结果</span> ↗</a>
+      <p><span>Genesis · Three Windows x64 runs, each with two imports of 100,000 synthetic findings and a comparison. Median total time was 514.04 seconds, compared to 590.97 seconds for DSW v1.0.1.</span><span lang="zh">Genesis · 在 Windows x64 上测量三轮，每轮导入两次 10 万条合成发现并比较。Genesis 总耗时中位数为 514.04 秒，DSW v1.0.1 为 590.97 秒。</span></p>
+      <dl><div><dt>60.8 MiB</dt><dd><span>Median peak memory</span><span lang="zh">峰值工作集中位数</span></dd></div><div><dt>31.68 ms</dt><dd><span>Page latency p95</span><span lang="zh">分页延迟 p95</span></dd></div></dl>
+      <p><span>Rust debug builds with a 512 MiB process limit. WebView2 excluded. Background builds affected timing.</span><span lang="zh">Rust 调试构建，进程上限 512 MiB，不含 WebView2。后台构建影响计时。</span></p>
+      <a href="https://github.com/styayur/compoto/blob/main/docs/research/genesis-performance.md"><span>Methods and results</span><span lang="zh">方法与结果</span> ↗</a>
       <p><span>Identity, continuity, evidence and equivalence benchmarks are research targets. No Stable results have been published for these suites.</span><span lang="zh">身份、连续性、证据与等价性基准属于研究计划，尚无正式版验收结果。</span></p>
     </div>
   </section>
   <section class="split">
     <div><p class="kicker">02 / <span>Releases</span><span lang="zh">发行</span></p><h2><span>From DSW to Compoto</span><span lang="zh">从 DSW 到 Compoto</span></h2></div>
     <div>
-      <p><span>Compoto restarts numbering at v0.1.0. The published installer still belongs to Developer Security Workspace. Preserve your database and verify signatures before installation. A self-signed certificate has no public CA trust.</span><span lang="zh">Compoto 从 v0.1.0 重新编号。现有安装器仍属于 Developer Security Workspace。请备份数据库并核验签名。自签名证书不具备公共 CA 信任。</span></p>
+      <p><span>Compoto installs separately from DSW. Verify the downloads, back up DSW and migrate the database before first launch. The self-signed certificate has no public CA trust.</span><span lang="zh">Compoto 和 DSW 独立安装。请核验下载文件，备份 DSW，在首次启动前迁移数据库。自签名证书不具备公共 CA 信任。</span></p>
+      <a href="https://github.com/styayur/compoto/blob/main/docs/genesis.md"><span>Migration, CLI and MCP guide</span><span lang="zh">迁移、CLI 与 MCP 指南</span> ↗</a>
       <p><span>External scanners run with their own permissions and may use the network. Review scan coverage before interpreting a missing finding.</span><span lang="zh">外部扫描器使用自身权限，可能联网。解释未检出结果前，请检查扫描覆盖范围。</span></p>
-      <a href="https://github.com/styayur/compoto/issues/74"><span>Track Genesis review</span><span lang="zh">查看 Genesis 审查进度</span> ↗</a>
+      <a href="https://github.com/styayur/compoto/issues/74"><span>Release verification</span><span lang="zh">查看发行核验记录</span> ↗</a>
     </div>
   </section>
 </main>
