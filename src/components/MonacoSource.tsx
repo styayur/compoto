@@ -1,3 +1,4 @@
+import { useText } from "../lib/locale";
 import Editor, { type OnMount } from "@monaco-editor/react";
 import type { editor as MonacoEditor } from "monaco-editor";
 import { useCallback, useEffect, useRef } from "react";
@@ -6,6 +7,7 @@ import type { FindingLocation, SourceFile } from "../types/domain";
 type MonacoApi = typeof import("monaco-editor");
 
 export function MonacoSource({ source, location, readOnly = true, height = "100%", theme = "vs-dark" }: { source?: SourceFile; location: FindingLocation; readOnly?: boolean; height?: string; theme?: "vs" | "vs-dark" }) {
+  const t = useText();
   const editorRef = useRef<MonacoEditor.IStandaloneCodeEditor | null>(null);
   const monacoRef = useRef<MonacoApi | null>(null);
   const decorations = useRef<MonacoEditor.IEditorDecorationsCollection | undefined>(undefined);
@@ -24,6 +26,6 @@ export function MonacoSource({ source, location, readOnly = true, height = "100%
   }, [location]);
   useEffect(() => { applyLocation(); }, [applyLocation, source?.absolutePath]);
   const onMount: OnMount = (editor, monaco) => { editorRef.current = editor; monacoRef.current = monaco; applyLocation(); };
-  if (!source) return <div className="editor-placeholder">Select a finding to load source.</div>;
+  if (!source) return <div className="editor-placeholder">{t("Select a finding to load source.", "选择一条发现以查看源码。")}</div>;
   return <Editor height={height} path={source.absolutePath} language={source.language} value={source.content} theme={theme} onMount={onMount} options={{ readOnly, domReadOnly: readOnly, minimap: { enabled: false }, fontFamily: "'JetBrains Mono', 'Cascadia Code', Consolas, monospace", fontSize: 13, lineHeight: 21, scrollBeyondLastLine: false, renderLineHighlight: "all", glyphMargin: true, folding: true, automaticLayout: true, padding: { top: 12 }, stickyScroll: { enabled: false } }} />;
 }

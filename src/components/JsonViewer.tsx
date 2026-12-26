@@ -1,13 +1,15 @@
+import { useText } from "../lib/locale";
 import { ChevronDown, ChevronRight, Copy, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button, Input } from "./ui";
 
 export function JsonViewer({ value, searchable = true, defaultExpanded = true }: { value: unknown; searchable?: boolean; defaultExpanded?: boolean }) {
+  const t = useText();
   const [query, setQuery] = useState("");
   const text = useMemo(() => JSON.stringify(value, null, 2), [value]);
   const copy = () => navigator.clipboard.writeText(text);
   const matches = query && text.toLowerCase().includes(query.toLowerCase());
-  return <div className="json-viewer"><div className="json-toolbar">{searchable ? <label className="search-field"><Search size={14} /><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search this result" /></label> : <span />}{matches ? <span className="match-note">Match found</span> : null}<Button variant="ghost" onClick={copy}><Copy size={14} />Copy JSON</Button></div><JsonNode value={value} name="root" depth={0} defaultExpanded={defaultExpanded} query={query} /></div>;
+  return <div className="json-viewer"><div className="json-toolbar">{searchable ? <label className="search-field"><Search size={14} /><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search this result", "在此结果中搜索")} /></label> : <span />}{matches ? <span className="match-note">{t("Match found", "已找到匹配项")}</span> : null}<Button variant="ghost" onClick={copy}><Copy size={14} />{t("Copy JSON", "复制 JSON")}</Button></div><JsonNode value={value} name="root" depth={0} defaultExpanded={defaultExpanded} query={query} /></div>;
 }
 
 function JsonNode({ value, name, depth, defaultExpanded, query }: { value: unknown; name: string; depth: number; defaultExpanded: boolean; query: string }) {

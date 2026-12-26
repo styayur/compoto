@@ -87,6 +87,11 @@ CREATE TABLE IF NOT EXISTS findings (
 );
 CREATE INDEX IF NOT EXISTS idx_findings_project ON findings(project_id);
 CREATE INDEX IF NOT EXISTS idx_findings_scan ON findings(scan_run_id);
+-- Match query::list ordering so a bounded page does not sort an entire scan.
+CREATE INDEX IF NOT EXISTS idx_findings_scan_page ON findings(
+    scan_run_id, CASE severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1
+    WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END, file_path, start_line, id
+);
 CREATE INDEX IF NOT EXISTS idx_findings_fingerprint ON findings(workspace_fingerprint);
 CREATE INDEX IF NOT EXISTS idx_findings_severity ON findings(severity);
 CREATE INDEX IF NOT EXISTS idx_findings_scanner ON findings(scanner_id);

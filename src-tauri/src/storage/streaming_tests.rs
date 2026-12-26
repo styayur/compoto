@@ -192,9 +192,34 @@ fn streaming_large_benchmark() {
             query.elapsed().as_millis(),
             serde_json::to_vec(&page).unwrap().len()
         );
+        if std::env::var_os("COMPOTO_QUERY_SAMPLES").is_some() {
+            let expected = serde_json::to_vec(&page).unwrap();
+            assert_eq!(count, 100_000);
+            assert_eq!(page.items.len(), 100);
+            assert!(expected.len() < 128 * 1024);
+            for sample in 0..10 {
+                let query = std::time::Instant::now();
+                let sampled = db
+                    .finding_page(
+                        &FindingFilters {
+                            scan_run_id: Some(run.id.clone()),
+                            ..Default::default()
+                        },
+                        0,
+                        100,
+                    )
+                    .unwrap();
+                println!(
+                    "query_sample pass={pass} sample={sample} us={}",
+                    query.elapsed().as_micros()
+                );
+                assert_eq!(expected, serde_json::to_vec(&sampled).unwrap());
+            }
+        }
         if let Some(old) = previous {
             let diff = db.scan_diff(&p.id, &run.id, Some(&old)).unwrap().unwrap();
             assert_eq!(diff.existing_count, count);
+            println!("existing={}", diff.existing_count);
         }
         previous = Some(run.id);
     }

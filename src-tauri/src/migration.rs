@@ -30,7 +30,46 @@ fn validate(connection: &Connection) -> AppResult<()> {
     Ok(())
 }
 
+// Reject torn headers and partial frames before SQLite can silently fall back
+// to an older committed view. SQLite selects valid committed frames itself.
+// https://www.sqlite.org/fileformat2.html#walformat
+fn check_wal(source: &Path) -> AppResult<()> {
+    use std::io::Read;
+    let mut name = source.as_os_str().to_owned();
+    name.push("-wal");
+    let meta = match std::fs::symlink_metadata(&name) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        other => other?,
+    };
+    if !meta.is_file() {
+        return Err(refusal("Unexpected source WAL type"));
+    }
+    let len = meta.len();
+    if len == 0 {
+        return Ok(());
+    }
+    if len < 32 {
+        return Err(refusal("Incomplete source WAL header"));
+    }
+    let mut header = [0; 32];
+    std::fs::File::open(name)?.read_exact(&mut header)?;
+    let magic = u32::from_be_bytes(header[0..4].try_into().unwrap());
+    let version = u32::from_be_bytes(header[4..8].try_into().unwrap());
+    let page = u32::from_be_bytes(header[8..12].try_into().unwrap());
+    if !matches!(magic, 0x377f0682 | 0x377f0683)
+        || version != 3_007_000
+        || !(512..=65536).contains(&page)
+        || !page.is_power_of_two()
+        || !(len - 32).is_multiple_of(u64::from(page) + 24)
+    {
+        return Err(refusal("Incomplete or unsupported source WAL"));
+    }
+    Ok(())
+}
+
 fn snapshot(source: &Path, target: &Path) -> AppResult<()> {
+    let source = source.canonicalize()?;
+    check_wal(&source)?;
     let from = Connection::open_with_flags(source, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
     validate(&from)?;
     from.backup(rusqlite::MAIN_DB, target, None::<fn(_)>)?;
@@ -152,6 +191,36 @@ mod tests {
         );
         assert_eq!(actual.triage_note.as_deref(), Some("reviewed"));
         assert_eq!(before, std::fs::read(old).unwrap());
+    }
+
+    #[test]
+    fn preserves_committed_wal_and_rejects_partial_frames() -> AppResult<()> {
+        let tmp = tempfile::tempdir()?;
+        let source = tmp.path().join("old.db");
+        drop(Database::new(&source)?);
+        let db = Connection::open(&source)?;
+        db.pragma_update(None, "wal_autocheckpoint", 0)?;
+        db.execute("INSERT INTO projects(id,name,path,last_opened_at,created_at) VALUES('w','Synthetic','w','now','now')", [])?;
+        let wal = std::fs::read(tmp.path().join("old.db-wal"))?;
+        assert!(wal.len() > 32);
+        let good = tmp.path().join("good");
+        migrate(&source, &good)?;
+        for name in ["dsw-backup.db", "workspace.db"] {
+            let copy = Connection::open(good.join(name))?;
+            assert!(copy
+                .prepare("SELECT id FROM projects WHERE id='w'")?
+                .exists([])?);
+        }
+        let torn = tmp.path().join("torn.db");
+        std::fs::copy(&source, &torn)?;
+        for n in [20, wal.len() - 1] {
+            let dest = tmp.path().join(format!("rejected-{n}"));
+            std::fs::write(tmp.path().join("torn.db-wal"), &wal[..n])?;
+            assert!(migrate(&torn, &dest).is_err());
+            assert!(!dest.join("dsw-backup.db").exists());
+            assert!(!dest.join("workspace.db").exists());
+        }
+        Ok(())
     }
 
     #[test]
