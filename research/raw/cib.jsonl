@@ -1,0 +1,17 @@
+{"attempts":14,"fp":4,"method":"exact","precision":0.42857142857142855,"recall":0.5,"rejections":7,"tp":3,"truth":6}
+{"attempts":14,"fp":4,"method":"legacy","precision":0.5,"recall":0.6666666666666666,"rejections":6,"tp":4,"truth":6}
+{"attempts":14,"fp":1,"method":"proposal","precision":0.8333333333333334,"recall":0.8333333333333334,"rejections":8,"tp":5,"truth":6}
+{"case":"line shift","exact":true,"legacy":true,"legacy_and_exact_ns":251300,"method":"exact","proposal":"candidate","proposal_ns":60900,"same":true}
+{"case":"file move","exact":false,"legacy":true,"legacy_and_exact_ns":26800,"method":"context","proposal":"candidate","proposal_ns":6900,"same":true}
+{"case":"symbol rename","exact":false,"legacy":false,"legacy_and_exact_ns":30500,"method":null,"proposal":"candidate","proposal_ns":5800,"same":true}
+{"case":"version drift","exact":true,"legacy":true,"legacy_and_exact_ns":18600,"method":"exact","proposal":"candidate","proposal_ns":5300,"same":true}
+{"case":"spacing","exact":true,"legacy":true,"legacy_and_exact_ns":20200,"method":"exact","proposal":"candidate","proposal_ns":6200,"same":true}
+{"case":"two simultaneous moves","exact":false,"legacy":false,"legacy_and_exact_ns":33100,"method":null,"proposal":"unknown","proposal_ns":5500,"same":true}
+{"case":"opposite operator","exact":true,"legacy":true,"legacy_and_exact_ns":23200,"method":"exact","proposal":"conflict","proposal_ns":5900,"same":false}
+{"case":"unrelated symbol","exact":false,"legacy":false,"legacy_and_exact_ns":29300,"method":null,"proposal":"conflict","proposal_ns":7000,"same":false}
+{"case":"new rule","exact":false,"legacy":false,"legacy_and_exact_ns":29900,"method":null,"proposal":"conflict","proposal_ns":6900,"same":false}
+{"case":"ambiguous copies","exact":false,"legacy":false,"legacy_and_exact_ns":101700,"method":null,"proposal":"ambiguous","proposal_ns":18500,"same":false}
+{"case":"missing source","exact":true,"legacy":true,"legacy_and_exact_ns":24800,"method":"exact","proposal":"unknown","proposal_ns":5000,"same":false}
+{"case":"bad syntax","exact":true,"legacy":true,"legacy_and_exact_ns":32100,"method":"exact","proposal":"unknown","proposal_ns":8800,"same":false}
+{"case":"native collision","exact":true,"legacy":true,"legacy_and_exact_ns":21300,"method":"native","proposal":"conflict","proposal_ns":5600,"same":false}
+{"case":"same local code in unrelated scope","exact":false,"legacy":false,"legacy_and_exact_ns":33900,"method":null,"proposal":"candidate","proposal_ns":10100,"same":false}

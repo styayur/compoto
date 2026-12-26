@@ -1,0 +1,64 @@
+{"case": "commute", "source": "0af979927e6b79b4f3f8fad5a501debcacbcfa99e2f707558e1ec3942db59e42", "solve_ns": 6948300, "status": "equivalent", "agrees": true}
+{"case": "de_morgan", "source": "21b6f1900a6dbe2cb9f4781566f8ffe8300945098bb51b4c4e8565014f1f6123", "solve_ns": 1131600, "status": "equivalent", "agrees": true}
+{"case": "distribute", "source": "9494a6b9925616b6fd0d8f66acd28590c010df6d475bd94c3af8a3d64208c291", "solve_ns": 1153000, "status": "equivalent", "agrees": true}
+{"case": "short_circuit", "source": "1d87b61aea141474596929ed71777f06ff0c61d3e78dbbce106e4aa9b8452a61", "solve_ns": 578300, "status": "equivalent", "agrees": true}
+{"case": "changed_guard", "source": "0670fcd47e76a7f45ac4d503acf1ab10c0a095db96491a5a0e487934a9034cca", "solve_ns": 739600, "witness": {"member": false, "admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "faulty_rewrite", "source": "e8b51e470f7e59074838f298c0606b330a6168e8ffb5ab13e9a36582761c38fb", "solve_ns": 1092200, "witness": {"member": false, "admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "guard_fix", "source": "53d7437d23f34dbcd815a39a9ac33e0509f0141d0589cd1ad777e285d8356e5c", "solve_ns": 1049400, "witness": {"admin": false, "owner": true, "suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "cosmetic_fix", "source": "ec578328d791d8e700523db42b095b979cc199dad2ec9f268714809286af1d30", "solve_ns": 870700, "status": "equivalent", "agrees": true}
+{"case": "type", "source": "0a8f57993ea65fef250772b8903150166f84f4a4d970d8593e52fcda233a5b61", "status": "out_of_scope", "reason": "unsupported_semantics"}
+{"case": "overflow", "source": "e402a77802e68a7978e22b93515d8b36c7820d09aa7834f65525115f04ba0c2b", "status": "out_of_scope", "reason": "unsupported_semantics"}
+{"case": "effects", "source": "3302657406284300aafa394605cf7cd2093cb7dba410799465dee3e323cb9232", "status": "out_of_scope", "reason": "unsupported_semantics"}
+{"case": "unsupported", "source": "95038e39f6aef28eb3cb34cfeacee0d7f33584bcb84fa6d44d89d80bbf685947", "status": "out_of_scope", "reason": "unsupported_semantics"}
+{"case": "missing", "source": "708a7ff2a84d2f83d3caabdfe708e81800001756e5e040017f7ee5f4f839cf7c", "status": "out_of_scope", "reason": "insufficient_evidence"}
+{"case": "steps", "source": "47fd5f3284c71e6dcbb084baab7049ef5de5cbc4d57e48b0dde64ac73224b1ec", "status": "out_of_scope", "reason": "budget_exceeded"}
+{"case": "mutant-14", "source": "17a87611333cb43947c8abf20b0e8fc89ffdfa98e80ae9b8b00d2144503212cd", "solve_ns": 651000, "status": "equivalent", "agrees": true}
+{"case": "mutant-15", "source": "0670fcd47e76a7f45ac4d503acf1ab10c0a095db96491a5a0e487934a9034cca", "solve_ns": 839700, "witness": {"member": false, "admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-16", "source": "ceb6e6d7e86183a650665f091bbcb06474397ad14d9720efaf2aeace0b63f76b", "solve_ns": 920400, "witness": {"member": false, "suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-17", "source": "2cc9d0298e494de513b98261670d8559ec014861846b5378876e45ba6e7422ab", "solve_ns": 864500, "witness": {"member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-18", "source": "9752c68d0f42105b3ac943abad96ed10970ed4d84afff995e41f871f7e16673a", "solve_ns": 908600, "witness": {"member": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-19", "source": "09bc7a77f6dc2107b6f655720d1f386d09542cd398f9f65214781c3d5067df57", "solve_ns": 923600, "witness": {"admin": false, "member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-20", "source": "cb3dd1e520830e0d1df4b1e408b76c48c966d4ce2df1be4ed533df82f41f12f1", "solve_ns": 658800, "status": "equivalent", "agrees": true}
+{"case": "mutant-21", "source": "44551291bdf2caa0d4b02fa3ec78547720b26ac47e78e803bfb471184d5965a5", "solve_ns": 735400, "witness": {"admin": false, "suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-22", "source": "90a0a6f4b972214daa1b962544262c8b4650d6f1bd92a223b30e420c1c5f7e72", "solve_ns": 847100, "witness": {"admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-23", "source": "4e2aec57b4d78fe8832ad9d814faafc7e339efb92835616cdb5ae581fa6e464d", "solve_ns": 929500, "witness": {"admin": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-24", "source": "9a0db7b11f6f7e23be17d2e47484c97c8630d63b1461788fc842c7cde20caca7", "solve_ns": 947800, "witness": {"suspended": false, "member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-25", "source": "8579723a02364965d479e54544cf6bfa255e30a9673fe29aa9436aec6ba71568", "solve_ns": 878400, "witness": {"suspended": false, "admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-26", "source": "c6bc2a63721fe514e5b149e3a79a898119aac83b67839e0e7bbd5cc048c113ab", "solve_ns": 677700, "status": "equivalent", "agrees": true}
+{"case": "mutant-27", "source": "fdf54b42b8d90dc946537cfd2b2e2817bfe7d8ecf112af7fd3bf87cd6242f667", "solve_ns": 696200, "witness": {"suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-28", "source": "9d59c8ce39aefba91908f0271e5bfa487b197d11a54ad025c85856344bac2492", "solve_ns": 924100, "witness": {"suspended": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-29", "source": "6857819e5bfb2b217b6d426ef61226f0295151811809f305278f7174ffaf5ce2", "solve_ns": 1036900, "witness": {"member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-30", "source": "607e5d0ee5da30f3d9b2f2cfe3c303bd490b8f99951c67b170e509a9cb561770", "solve_ns": 982000, "witness": {"admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-31", "source": "f807482bd2768cba920ebea106bc607632da56302c22389dcd6c7f6da7f83566", "solve_ns": 938600, "witness": {"suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-32", "source": "be9d75c50bdd0866f987eac240d7c07a12e71b360982c32ea8ffd6f6c711e7fe", "solve_ns": 726700, "status": "equivalent", "agrees": true}
+{"case": "mutant-33", "source": "c1bea405f10d2d85767b9d868b5f0ad06659fbd871fe723a3a993e610c3d1514", "solve_ns": 503800, "witness": {}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-34", "source": "67446b7ac82ed44ec3b70f27fe5ce7d429d39cd422949a3d588c1537416a717b", "solve_ns": 734600, "witness": {"member": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-35", "source": "4d38f0d9a7aa52e4097a08455bdf44f6b936c11afd0c3d417d4d2419c0ad8b98", "solve_ns": 1086600, "witness": {"admin": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-36", "source": "3e452dd26e5843ba8213468279d4b26f0c48b5c7e4113646615ad409522d823f", "solve_ns": 1020900, "witness": {"suspended": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-37", "source": "afb4508147ac4db17e40a5f7877c7c63003ae55e18ab1893df8bb7ccb408f2d4", "solve_ns": 739600, "witness": {}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-38", "source": "d60229daba6383ca37a7c45fa8a7eaf2c89a608fd09e65304d8403642e944f03", "solve_ns": 518600, "status": "equivalent", "agrees": true}
+{"case": "mutant-39", "source": "ee31df02c8b3fd8987f85385cf6dfb971a6522bbdd8b0e4221a273e9e29d3927", "solve_ns": 493100, "status": "equivalent", "agrees": true}
+{"case": "mutant-40", "source": "42d9a6de10a9da6d392f9033f8ca7139cbe0d5619c11519d7eeb0ba6e9ba377c", "solve_ns": 722100, "witness": {"member": true, "admin": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-41", "source": "4c263609aac70284de337b141ee3afd6fbf0a5f2ed3688bedc783f6f7787d781", "solve_ns": 866900, "witness": {"member": false, "suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-42", "source": "f618003ffca41fbf58ced80f2ab2440b25a9acf36adf20a020a89a35184ca839", "solve_ns": 834000, "witness": {"member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-43", "source": "b29aadc62de6ec5e783f035b85a1ec41dcfb5a652c0a42351c20ec9379b12b66", "solve_ns": 692500, "witness": {"member": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-44", "source": "c853f66dd6e1d178af6b3503c12b880741761f1f5a539ec6efdbc4a162516fa7", "solve_ns": 712000, "witness": {"admin": false, "member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-45", "source": "179ca1fa7d9d6aad554dafb6ed44d836a9b5afacc9308f985960772d09eb6741", "solve_ns": 667700, "status": "equivalent", "agrees": true}
+{"case": "mutant-46", "source": "4d04bd7dedd4fd665989bee1ad9ce16b7e38c9d1f4cad5c266546d95d3be16e6", "solve_ns": 730400, "witness": {"admin": false, "suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-47", "source": "8f6cb01c3f8cf96b25a7cda40cce909de6cf8c9879fa83ce1d9755b9ee004bd6", "solve_ns": 650000, "witness": {"admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-48", "source": "eb17ab6442589592c95b4f739fd27860badf484edc56a7ec207f9a1bb510ea9c", "solve_ns": 932100, "witness": {"admin": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-49", "source": "472a7fd8dc19261a6c4c76ebf5f9a57a43d602b80ae7a2b1a88728f9f9d9e905", "solve_ns": 758100, "witness": {"suspended": true, "member": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-50", "source": "61e3b51a612dafd2ef97a5c4ecba860e3ad8c88926ea71536a42a48443b41d23", "solve_ns": 918100, "witness": {"suspended": false, "admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-51", "source": "42fb4686c17193a49439533d721f7e85081dc9587e7e34d19460484617e71c9d", "solve_ns": 518200, "status": "equivalent", "agrees": true}
+{"case": "mutant-52", "source": "6073eb2e4c0f848c7f310407ec2a7393c982bb4c884a78076d067854acd413e2", "solve_ns": 646900, "witness": {"suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-53", "source": "4f47a8d1956e4bd819492c36691355e7bd8fd70800a08a7b7e9d2f48bd45d82b", "solve_ns": 865700, "witness": {"suspended": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-54", "source": "0abcfed1fe503c7ea782d95d0491584ce87d86c46eed3a848abc839b6f27a0b6", "solve_ns": 677700, "witness": {"member": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-55", "source": "c4ba7b84ab6ca2ac3fce7a325871de6b4cafe48d5f9300a13dc60b831f812c62", "solve_ns": 899600, "witness": {"admin": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-56", "source": "9dca910ddff1c1e767c92e3fe4590683d2e2a0a0456ed437fd7ee7f93c8aebdd", "solve_ns": 660400, "witness": {"suspended": true}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-57", "source": "816f25cad5edb140f1b1b67e997cddb4053e82d307fe86d9ba3e517024521882", "solve_ns": 650400, "status": "equivalent", "agrees": true}
+{"case": "mutant-58", "source": "03746d434e14ad1000276ad71e88dbd221d929aa24bbca9252c37539f9e681f7", "solve_ns": 472200, "witness": {}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-59", "source": "5c6c77628527384e98322e6165ef2b0bd58258f5bf908359f56611fb0d918965", "solve_ns": 694300, "witness": {"member": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-60", "source": "c586a9ff37d4e23f995c8e20a9ee061a1725efc8a0943e1e8f8ab7acb691abf3", "solve_ns": 896300, "witness": {"admin": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-61", "source": "58e678b4f68a8dcba229bea8a86e908ec185249e6e32a17e5a3ae3dcbc1627fa", "solve_ns": 1209800, "witness": {"suspended": false}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-62", "source": "7fd01c3b10815979d3bdbb0124d7630fb5118aa3e18410ea955c82ce52ffc41e", "solve_ns": 731500, "witness": {}, "replayed": true, "status": "not_equivalent", "agrees": true}
+{"case": "mutant-63", "source": "8f7091ee7f91a62208efe2c9c50c2d6b3e745bda2636125ab4233ac6659e941e", "solve_ns": 480500, "status": "equivalent", "agrees": true}

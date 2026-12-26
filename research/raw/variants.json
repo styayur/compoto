@@ -1,0 +1,368 @@
+{
+  "python_peak_bytes": 47237,
+  "totals": [
+    {
+      "method": "C",
+      "tp": 6,
+      "fp": 1,
+      "attempts": 14,
+      "truth": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "rejections": 7
+    },
+    {
+      "method": "D",
+      "tp": 6,
+      "fp": 1,
+      "attempts": 14,
+      "truth": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "rejections": 7
+    },
+    {
+      "method": "E",
+      "tp": 6,
+      "fp": 1,
+      "attempts": 14,
+      "truth": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "rejections": 7
+    },
+    {
+      "method": "F",
+      "tp": 6,
+      "fp": 1,
+      "attempts": 14,
+      "truth": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "rejections": 7
+    },
+    {
+      "method": "G",
+      "tp": 5,
+      "fp": 1,
+      "attempts": 14,
+      "truth": 6,
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "rejections": 8
+    }
+  ],
+  "cases": [
+    {
+      "case": "line shift",
+      "same": true,
+      "elapsed_ns": 3900100,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 2,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    },
+    {
+      "case": "file move",
+      "same": true,
+      "elapsed_ns": 2200300,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 1,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    },
+    {
+      "case": "symbol rename",
+      "same": true,
+      "elapsed_ns": 2261500,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 1,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    },
+    {
+      "case": "version drift",
+      "same": true,
+      "elapsed_ns": 2071300,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 2,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    },
+    {
+      "case": "spacing",
+      "same": true,
+      "elapsed_ns": 2294800,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 2,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    },
+    {
+      "case": "two simultaneous moves",
+      "same": true,
+      "elapsed_ns": 2124700,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 0,
+        "mandatory": []
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": false
+      }
+    },
+    {
+      "case": "opposite operator",
+      "same": false,
+      "elapsed_ns": 2030900,
+      "edit": {
+        "anchors": 2,
+        "moves": 0,
+        "updates": 1,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 0,
+        "mandatory": []
+      },
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "unrelated symbol",
+      "same": false,
+      "elapsed_ns": 1993800,
+      "edit": {
+        "anchors": 2,
+        "moves": 0,
+        "updates": 1,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 0,
+        "mandatory": []
+      },
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "new rule",
+      "same": false,
+      "elapsed_ns": 60100,
+      "reason": "unsupported_or_rule_changed",
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "ambiguous copies",
+      "same": false,
+      "elapsed_ns": 1979100,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 2,
+        "mandatory": []
+      },
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "missing source",
+      "same": false,
+      "elapsed_ns": 36500,
+      "reason": "unsupported_or_rule_changed",
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "bad syntax",
+      "same": false,
+      "elapsed_ns": 133500,
+      "reason": "unsupported_or_rule_changed",
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "native collision",
+      "same": false,
+      "elapsed_ns": 1965300,
+      "edit": {
+        "anchors": 2,
+        "moves": 0,
+        "updates": 1,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 0,
+        "mandatory": []
+      },
+      "proposals": {
+        "C": false,
+        "D": false,
+        "E": false,
+        "F": false,
+        "G": false
+      }
+    },
+    {
+      "case": "same local code in unrelated scope",
+      "same": false,
+      "elapsed_ns": 1991700,
+      "edit": {
+        "anchors": 3,
+        "moves": 0,
+        "updates": 0,
+        "mapped_parent": true
+      },
+      "assignment": {
+        "score": 1,
+        "mandatory": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "proposals": {
+        "C": true,
+        "D": true,
+        "E": true,
+        "F": true,
+        "G": true
+      }
+    }
+  ]
+}

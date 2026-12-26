@@ -1,0 +1,19 @@
+{"n": 1000, "cold_ns": 57079300, "invalidated": 8}
+{"n": 1000, "label": "one", "repetitions": 100, "p50_p95_p99_ns": [4128600, 15056500, 28369900]}
+{"n": 1000, "label": "one_percent", "repetitions": 100, "p50_p95_p99_ns": [10539700, 30309100, 57656200]}
+{"n": 1000, "label": "quarter", "repetitions": 100, "p50_p95_p99_ns": [15275200, 59184000, 83341700]}
+{"n": 1000, "label": "full", "repetitions": 100, "p50_p95_p99_ns": [38131100, 150806200, 218047700]}
+{"n": 1000, "label": "rule", "repetitions": 100, "p50_p95_p99_ns": [41758600, 186009800, 249881700]}
+{"n": 10000, "cold_ns": 483259000, "invalidated": 73}
+{"n": 10000, "label": "one", "repetitions": 12, "p50_p95_p99_ns": [7577300, 34991300, 34991300]}
+{"n": 10000, "label": "one_percent", "repetitions": 12, "p50_p95_p99_ns": [17741200, 25077200, 25077200]}
+{"n": 10000, "label": "quarter", "repetitions": 12, "p50_p95_p99_ns": [63442200, 121678000, 121678000]}
+{"n": 10000, "label": "full", "repetitions": 12, "p50_p95_p99_ns": [231326000, 375979500, 375979500]}
+{"n": 10000, "label": "rule", "repetitions": 12, "p50_p95_p99_ns": [256748500, 603531900, 603531900]}
+{"n": 100000, "cold_ns": 5513844200, "invalidated": 730}
+{"n": 100000, "label": "one", "repetitions": 2, "p50_p95_p99_ns": [1484400, 5030700, 5030700]}
+{"n": 100000, "label": "one_percent", "repetitions": 2, "p50_p95_p99_ns": [14401400, 23927900, 23927900]}
+{"n": 100000, "label": "quarter", "repetitions": 2, "p50_p95_p99_ns": [353005600, 546128000, 546128000]}
+{"n": 100000, "label": "full", "repetitions": 2, "p50_p95_p99_ns": [2375718100, 2638029400, 2638029400]}
+{"n": 100000, "label": "rule", "repetitions": 2, "p50_p95_p99_ns": [2577089400, 2941752300, 2941752300]}
+{"python_peak_allocated": 38668115}
