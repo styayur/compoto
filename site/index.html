@@ -18,12 +18,12 @@
 <main>
   <section class="hero">
     <div>
-      <p class="kicker"><i></i> <span>Genesis · v0.1.0</span><span lang="zh">Genesis · v0.1.0</span></p>
+      <p class="kicker"><i></i> <span>Identity · v0.2.0</span><span lang="zh">Identity · v0.2.0</span></p>
       <h1><span>Follow the<br>evidence.</span><span lang="zh">沿着证据，<br>追溯发现。</span></h1>
       <p class="tag"><span>Local-first security computation and evidence reasoning.</span><span lang="zh">本地优先的安全计算与证据推理。</span></p>
       <p><span>Review a SARIF report, step through a code path and compare scans on your own machine. No Compoto account, telemetry or hosted database.</span><span lang="zh">在自己的电脑上查看 SARIF 报告，逐步追踪代码路径，对比历史扫描。无需 Compoto 账号，无遥测，无云端数据库。</span></p>
       <div class="actions">
-        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v0.1.0"><span>Download v0.1.0</span><span lang="zh">下载 v0.1.0</span> ↓</a>
+        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v0.2.0"><span>Download v0.2.0</span><span lang="zh">下载 v0.2.0</span> ↓</a>
         <a href="https://github.com/styayur/compoto/blob/main/docs/demo-workspace.md"><span>Demo guide</span><span lang="zh">演示指南</span> →</a>
       </div>
       <small><span>Windows x64 · Self-signed certificate</span><span lang="zh">Windows x64 · 自签名证书</span></small>
@@ -51,7 +51,11 @@
       <dl><div><dt>60.8 MiB</dt><dd><span>Median peak memory</span><span lang="zh">峰值工作集中位数</span></dd></div><div><dt>31.68 ms</dt><dd><span>Page latency p95</span><span lang="zh">分页延迟 p95</span></dd></div></dl>
       <p><span>Rust debug builds with a 512 MiB process limit. WebView2 excluded. Background builds affected timing.</span><span lang="zh">Rust 调试构建，进程上限 512 MiB，不含 WebView2。后台构建影响计时。</span></p>
       <a href="https://github.com/styayur/compoto/blob/main/docs/research/genesis-performance.md"><span>Methods and results</span><span lang="zh">方法与结果</span> ↗</a>
-      <p><span>Identity, continuity, evidence and equivalence benchmarks are research targets. No Stable results have been published for these suites.</span><span lang="zh">身份、连续性、证据与等价性基准属于研究计划，尚无正式版验收结果。</span></p>
+      <p><span>Identity · Compare a finding with an earlier scan from the app, CLI or MCP. A proposed link never transfers an accepted risk.</span><span lang="zh">Identity · 在应用、CLI 或 MCP 中对照历史扫描。候选关联不会转移风险接受状态。</span></p>
+      <dl><div><dt>151 / 171</dt><dd><span>Supported links found</span><span lang="zh">命中的有效关联</span></dd></div><div><dt>3.564 ms</dt><dd><span>Repeated page p95</span><span lang="zh">重复分页 p95</span></dd></div></dl>
+      <p><span>All gains in 388 comparisons came from synthetic edits. The 28 historical comparisons showed no improvement. Windows median time was 472.55 s under the same import test. First reads are reported separately.</span><span lang="zh">388 次身份比较中的提升全部来自合成变更。28 次真实历史对照没有提升。同一导入测试耗时中位数为 472.55 秒，首次分页时间单列。</span></p>
+      <a href="https://github.com/styayur/compoto/blob/main/benchmarks/cib/RESULTS.md"><span>Identity study</span><span lang="zh">身份实验</span> ↗</a> ·
+      <a href="https://github.com/styayur/compoto/blob/main/docs/research/identity-performance.md"><span>Windows measurements</span><span lang="zh">Windows 实测</span> ↗</a>
     </div>
   </section>
   <section class="split">
@@ -60,7 +64,7 @@
       <p><span>Compoto installs separately from DSW. Verify the downloads, back up DSW and migrate the database before first launch. The self-signed certificate has no public CA trust.</span><span lang="zh">Compoto 和 DSW 独立安装。请核验下载文件，备份 DSW，在首次启动前迁移数据库。自签名证书不具备公共 CA 信任。</span></p>
       <a href="https://github.com/styayur/compoto/blob/main/docs/genesis.md"><span>Migration, CLI and MCP guide</span><span lang="zh">迁移、CLI 与 MCP 指南</span> ↗</a>
       <p><span>External scanners run with their own permissions and may use the network. Review scan coverage before interpreting a missing finding.</span><span lang="zh">外部扫描器使用自身权限，可能联网。解释未检出结果前，请检查扫描覆盖范围。</span></p>
-      <a href="https://github.com/styayur/compoto/issues/74"><span>Release verification</span><span lang="zh">查看发行核验记录</span> ↗</a>
+      <a href="https://github.com/styayur/compoto/issues/77"><span>Release verification</span><span lang="zh">查看发行核验记录</span> ↗</a>
     </div>
   </section>
 </main>

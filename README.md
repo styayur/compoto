@@ -2,15 +2,15 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
-**In development · [Identity](docs/identity.md)** adds a read-only comparison in the finding overview, CLI and MCP. [See all 388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md). The current download below is Genesis.
+**[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** adds [read-only comparisons](docs/identity.md) in the finding overview, CLI and MCP. Back up your workspace before upgrading. [388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md) · [Release verification](https://github.com/styayur/compoto/issues/77)
 
-**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Release status](https://github.com/styayur/compoto/issues/74)
+**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Genesis verification](https://github.com/styayur/compoto/issues/74)
 
 Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.
 
 [简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Documentation](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
 
-[Windows x64 and CLI](https://github.com/styayur/compoto/releases/tag/v0.1.0) · [Genesis measurements](docs/research/genesis-performance.md)
+[Windows x64 and CLI](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [Genesis measurements](docs/research/genesis-performance.md) · [Identity measurements](docs/research/identity-performance.md)
 [![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)
 [![license: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
@@ -20,7 +20,7 @@ Investigate SARIF findings on Windows. Follow a trace across source files, compa
 
 ## Install
 
-Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Genesis uses a self-signed Authenticode certificate. It provides no public CA trust or SmartScreen exemption. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
+Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Compoto uses a self-signed Authenticode certificate. It provides no public CA trust or SmartScreen exemption. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
 
 ## First investigation
 
