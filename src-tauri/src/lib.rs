@@ -5,6 +5,7 @@
 
 #[cfg(feature = "desktop")]
 mod commands;
+mod continuity;
 mod error;
 mod extensions;
 mod fingerprint;
@@ -59,6 +60,7 @@ pub fn run() {
             commands::findings::finding_scanners,
             commands::findings::get_finding,
             commands::findings::inspect_identity,
+            commands::findings::inspect_continuity,
             commands::findings::update_triage,
             commands::findings::dashboard,
             commands::findings::list_rules,

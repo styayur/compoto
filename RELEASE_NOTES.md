@@ -1,3 +1,17 @@
+# Compoto v0.3.0 · Continuity
+
+In **Scan comparison**, choose **Check recorded evidence**. The read-only `continuity` tool exposes the same comparison through the CLI and MCP. It compares recorded rule, file, symbol and evidence changes for shared findings and counts new and missing observations. A separate full computation must match before it returns a result.
+
+Use completed runs with matching scanner IDs. Imported report coverage and origin remain unverified. Git revisions refer to the workspace at open time. A missing observation cannot close a finding. This computation neither starts nor accelerates external scanners. Limits include 4,096 findings per run, 8 MiB of input fields and cooperative time and SQL budgets.
+
+[Operator guide](https://github.com/styayur/compoto/blob/v0.3.0/docs/genesis.md#compare-recorded-evidence) · [Continuity Benchmark](https://github.com/styayur/compoto/blob/v0.3.0/benchmarks/ccb/RESULTS.md) · [Architecture](https://github.com/styayur/compoto/blob/v0.3.0/docs/architecture.md)
+
+Back up the database before upgrading Identity. The installation ID and schema 2 are unchanged. DSW still requires explicit migration. Verify SHA-256 and the pinned self-signed Authenticode certificate. There is no public CA trust.
+
+## 中文
+
+在“扫描对比”中点“核对已有证据”，或使用 CLI 和 MCP 的只读 `continuity` 工具。两次扫描须已完成且扫描器集合一致。每次最多 4,096 条发现，读取字段合计不超过 8 MiB。仅返回通过全量重算核对的结果。工作区提交号不能证明报告来源，未再检出不能证明问题已修复。此功能不会启动外部扫描器。升级前请备份数据库，核对 SHA-256 与自签名证书。该证书不具备公开 CA 信任。
+
 # Compoto v0.2.0 · Identity
 
 Open **Identity history** in a finding overview or call the new read-only CLI and MCP tool `identity` with a recorded finding and scan run in the selected workspace. A candidate can explain a move, a rename or simple formatting changes. Comparing observations cannot transfer notes, accepted risk or closure. Only an identical stored occurrence is verified.

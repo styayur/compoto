@@ -1,10 +1,10 @@
 # Security Policy
 
-Compoto v0.1.0 is under development. See [trust boundaries](THREAT_MODEL.md) and the [local CLI and MCP contract](docs/genesis.md). Tool output and user-selected databases must be handled as sensitive data.
+Refer to [Releases](https://github.com/styayur/compoto/releases) for published Compoto versions. Development builds on `main` can include additional tools. See [trust boundaries](THREAT_MODEL.md) and the [local CLI and MCP contract](docs/genesis.md). Tool output and user-selected databases must be handled as sensitive data.
 
 ## Supported versions
 
-Security fixes target the latest v1 release and current `main`. Older preview builds may receive compatibility guidance only. Do not treat scanner output, fingerprints, triage state, or exported SARIF as a complete security assessment.
+Security fixes target the latest Compoto release, the latest DSW v1 release and current `main`. Older preview builds may receive compatibility guidance only. Do not treat scanner output, fingerprints, triage state, or exported SARIF as a complete security assessment.
 
 ## Reporting a vulnerability
 

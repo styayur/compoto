@@ -43,6 +43,26 @@ pub async fn inspect_identity(
 }
 
 #[tauri::command]
+pub async fn inspect_continuity(
+    state: State<'_, AppState>,
+    project_id: String,
+    base_scan_run_id: String,
+    scan_run_id: String,
+) -> AppResult<serde_json::Value> {
+    let state = state.inner().clone();
+    blocking(move || {
+        state.database.inspect_continuity(
+            &project_id,
+            crate::continuity::Request {
+                base_scan_run_id,
+                scan_run_id,
+            },
+        )
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn update_triage(state: State<'_, AppState>, update: TriageUpdate) -> AppResult<Finding> {
     let state = state.inner().clone();
     blocking(move || {

@@ -25,7 +25,7 @@ pub fn detect_project(path: &Path) -> AppResult<Project> {
         None
     };
     let commit_hash = if is_git {
-        git_value(&canonical, &["rev-parse", "--short", "HEAD"])
+        git_value(&canonical, &["rev-parse", "--verify", "HEAD"])
     } else {
         None
     };

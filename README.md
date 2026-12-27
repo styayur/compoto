@@ -2,13 +2,15 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
+**Source builds for v0.3.0** add [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases)
+
 **[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** adds [read-only comparisons](docs/identity.md) in the finding overview, CLI and MCP. Back up your workspace before upgrading. [388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md) · [Release verification](https://github.com/styayur/compoto/issues/77)
 
 **[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Genesis verification](https://github.com/styayur/compoto/issues/74)
 
 Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.
 
-[简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Documentation](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
+[简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Architecture](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
 
 [Windows x64 and CLI](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [Genesis measurements](docs/research/genesis-performance.md) · [Identity measurements](docs/research/identity-performance.md)
 [![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)

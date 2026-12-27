@@ -1,6 +1,6 @@
 [package]
 name = "compoto"
-version = "0.2.0"
+version = "0.3.0"
 default-run = "compoto"
 description = "Local-first security computation and evidence reasoning"
 authors = ["Developer Security Workspace contributors"]

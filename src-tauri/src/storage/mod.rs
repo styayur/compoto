@@ -30,6 +30,8 @@ struct ScanTotal {
 pub struct Database {
     connection: Mutex<Connection>,
     last_total: Mutex<Option<ScanTotal>>,
+    #[cfg(any(feature = "desktop", test))]
+    continuity_cache: Mutex<crate::continuity::Cache>,
 }
 
 impl Database {
@@ -44,6 +46,8 @@ impl Database {
         Ok(Self {
             connection: Mutex::new(connection),
             last_total: Mutex::new(None),
+            #[cfg(any(feature = "desktop", test))]
+            continuity_cache: Mutex::default(),
         })
     }
 
@@ -382,6 +386,29 @@ impl Database {
         project: &str,
         request: crate::identity::Request,
     ) -> AppResult<serde_json::Value> {
+        self.inspect_bounded(|db| crate::identity::inspect(db, project, request))
+    }
+
+    #[cfg(any(feature = "desktop", test))]
+    pub(crate) fn inspect_continuity(
+        &self,
+        project: &str,
+        request: crate::continuity::Request,
+    ) -> AppResult<serde_json::Value> {
+        self.inspect_bounded(|db| {
+            let mut cache = self
+                .continuity_cache
+                .lock()
+                .map_err(|_| "cache_unavailable")?;
+            crate::continuity::inspect(db, project, request, &mut cache)
+        })
+    }
+
+    #[cfg(any(feature = "desktop", test))]
+    fn inspect_bounded(
+        &self,
+        inspect: impl FnOnce(&Connection) -> Result<serde_json::Value, &'static str>,
+    ) -> AppResult<serde_json::Value> {
         let mut db = self.lock()?;
         let start = std::time::Instant::now();
         let mut remaining = 2000usize;
@@ -392,7 +419,7 @@ impl Database {
                 remaining == 0 || start.elapsed() >= std::time::Duration::from_secs(2)
             }),
         )?;
-        let result = crate::identity::inspect(&db, project, request);
+        let result = inspect(&db);
         db.progress_handler(0, None::<fn() -> bool>)?;
         result.map_err(|message| AppError::InvalidInput(message.into()))
     }

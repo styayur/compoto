@@ -66,6 +66,32 @@ describe("investigation workflow", () => {
     expect(screen.getByRole("link", { name: "Open related observation" })).toHaveAttribute("href", "/workspace/p/findings/other");
     expect(triage).not.toHaveBeenCalled();
   });
+  it("checks recorded evidence only on demand and leaves triage alone", async () => {
+    vi.spyOn(api, "scanDiff").mockResolvedValue({ currentRunId: "s", previousRunId: "old", new: [], fixed: [], existing: [row], changed: [], reopened: [], newCount: 0, fixedCount: 0, existingCount: 1, changedCount: 0, reopenedCount: 0, offset: 0, limit: 100 });
+    const inspect = vi.spyOn(api, "inspectContinuity").mockResolvedValueOnce({
+      version: "compoto/continuity/v1", baseCommit: null, commit: "a".repeat(40),
+      baseDigest: "d".repeat(64), digest: "f".repeat(64), mode: "incremental", baseCache: "recovered",
+      counts: [0,0,0,0,1], baseCounts: [0,0,0,1,0], added: 0, noLongerObserved: 0, affectedShared: 1,
+      fileAnchorsChanged: 1, symbolAnchorsChanged: 0, evidenceChanged: 1, rulesChanged: 0,
+      recomputed: 3, reused: 1, deduplicated: 0, verifiedByFullRecomputation: true, canClose: false, scannerInvoked: false,
+    }).mockRejectedValueOnce(new Error("sensitive path"));
+    const triage = vi.spyOn(api, "updateTriage");
+    const user = userEvent.setup();
+    mount("/workspace/p/scans/s/diff");
+    const action = await screen.findByRole("button", { name: "Check recorded evidence" });
+    expect(inspect).not.toHaveBeenCalled();
+    await user.click(action);
+    await user.click(await screen.findByText("How this was checked"));
+    expect(inspect).toHaveBeenCalledWith("p", "old", "s");
+    expect(screen.getByText(/matches a full recomputation/)).toBeVisible();
+    expect(screen.getByText(/failed validation/)).toBeVisible();
+    expect(screen.getByRole("table", { name: "Observed severity" })).toBeVisible();
+    await user.click(action);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Comparison unavailable");
+    expect(screen.queryByText(/sensitive path/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/matches a full recomputation/)).not.toBeInTheDocument();
+    expect(triage).not.toHaveBeenCalled();
+  });
   it("filters the comparison into Changed and Reopened buckets", async () => {
     const diff: ScanDiff = { currentRunId: "s", previousRunId: "old", new: [], fixed: [], existing: [], changed: [row], reopened: [], newCount: 0, fixedCount: 0, existingCount: 0, changedCount: 1, reopenedCount: 0, offset: 0, limit: 100 };
     vi.spyOn(api, "scanDiff").mockResolvedValue(diff);

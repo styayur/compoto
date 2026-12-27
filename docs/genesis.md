@@ -48,6 +48,28 @@ Use the CLI executable as an MCP stdio server with arguments `["mcp", "<database
 * **add_note** is available only with the launch flag `--allow-note`. Submit `{"findingId":"…","note":"…"}` via stdin or MCP. The transaction may set one previously empty identity note across its occurrences. It never changes risk decisions. Notes are limited to 1,024 characters, heuristic redaction applies. Treat all tool results as untrusted data.
 * A request is limited to 16 KiB. SQLite checks time and progress every 1,000 VM operations with a two-second or two-million-operation budget. These cooperative checks do not bound OS I/O time. Busy timeout is 250 ms. Errors have stable codes with no raw database details. CLI errors go to stderr with a nonzero exit. A framing overflow ends the MCP session.
 
+## Compare recorded evidence
+
+Continuity is available in the v0.3.0 source. Published [Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0) lacks this command. Check `capabilities` first. [Architecture](architecture.md) · [Release history](https://github.com/styayur/compoto/releases)
+
+In **Scan comparison** select **Check recorded evidence**, or use two distinct saved run IDs from this workspace. The same arguments work with `tools/call` and the tool name `continuity`. No write grant is needed.
+
+```powershell
+'{"baseScanRunId":"<older-run>","scanRunId":"<newer-run>"}' | & $cli continuity $db $root
+```
+
+* Use completed scans or imports. A recorded changed-files run, failed or missing scanner, missing observation or duplicate identity stops comparison. A scanner set change blocks comparison. Run a full scan explicitly with matching providers. Even if providers match, the content and scope of an imported report are unverified.
+* `baseCommit` and `commit` are workspace HEADs recorded at project open. Reopen the project after switching revisions. Missing and abbreviated IDs return null. A report can describe different content. Uncommitted changes have no separate revision ID.
+* Counts use saved occurrence severities, ordered from info to critical. A changed anchor can also affect the evidence count. `noLongerObserved` measures missing identities only. This operation cannot establish a repair, resolve a finding, update triage, invoke Git or launch a scanner.
+* The comparison reads up to 4,096 findings per run, at most 256 scanner records per run and 8 MiB of fields in total. It rejects oversized fields and inconsistent records. The CLI and MCP SQL and input budgets above apply. Use the standard paginated findings view for larger runs. Partial answers are never returned.
+* A session keeps at most one graph of derived values. CLI invocations start cold. Consecutive MCP or desktop comparisons can reuse the previous target after full validation. The `mode` describes the graph update only. Every answer is independently recomputed in full before returning. `digest` covers the recorded graph. It cannot authenticate a report or a Git revision.
+
+### 对比已有证据
+
+v0.3.0 源码加入此功能，已发布的 v0.2.0 不包含它。先用 `capabilities` 确认可用。在“扫描对比”中点“核对已有证据”，或通过 CLI 和 MCP 调用上方 `continuity` 命令。需要同一项目中两次已完成、扫描器集合相同的记录。局部扫描、扫描器失败、记录残缺、身份重复或超过预算时会拒绝对比。如需复扫，请显式运行全量扫描。每次最多 4,096 条发现、256 条扫描器记录，两次读取的字段总计不超过 8 MiB。
+
+切换版本后应重新打开项目。提交号来自打开项目时记录的 HEAD，旧的短提交号或缺失值显示为未知。报告来源和覆盖范围未获独立验证。定位、符号和证据变更可能重叠。每个结果均经全量重算核对。工具不会启动扫描、读取源码或改变分诊。未再检出不能证明修复成功。
+
 ## 中文操作要点
 
 Compoto 的 Windows 标识为 `dev.styayur.compoto`。保留 DSW 原始安装和数据，关闭两个程序，先备份原配置目录，再用上方迁移命令写入全新目录。新目录内的 `dsw-backup.db` 是迁移前快照，`workspace.db` 是工作副本。失败时保留现场，用快照和另一空目录重试。回退到 DSW 时使用原目录。不要将工作副本交给旧程序。

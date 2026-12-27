@@ -71,7 +71,9 @@ fn scope_paging_and_first_note_are_enforced_by_the_process() {
     let f = Fixture::new();
     let caps = parse(f.run("capabilities", false, ""));
     assert_eq!(caps["readOnly"], true);
-    assert_eq!(caps["tools"].as_array().unwrap().len(), 2);
+    assert_eq!(caps["tools"].as_array().unwrap().len(), 3);
+    assert_eq!(caps["tools"][2]["name"], "continuity");
+    assert_eq!(caps["tools"][2]["annotations"]["readOnlyHint"], true);
     assert_eq!(caps["tools"][0]["name"], "findings");
     assert_eq!(caps["tools"][1]["name"], "identity");
     assert_eq!(caps["tools"][1]["annotations"]["readOnlyHint"], true);
@@ -148,7 +150,8 @@ fn mcp_lifecycle_scoped_tools_and_budget() {
     assert_eq!(lines[1]["error"]["code"], -32002);
     assert_eq!(lines[2]["result"]["serverInfo"]["name"], "compoto");
     assert_eq!(lines[3]["id"], "discovery");
-    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 2);
+    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 3);
+    assert_eq!(lines[3]["result"]["tools"][2]["name"], "continuity");
     assert_eq!(lines[3]["result"]["tools"][1]["name"], "identity");
     assert_eq!(lines[4]["error"]["message"], "tool_unavailable");
     assert_eq!(
@@ -212,6 +215,90 @@ fn identity_cli_and_mcp_do_not_cross_projects_or_accept_custom_evidence() {
     assert_eq!(
         conn.query_row(
             "SELECT COUNT(*) FROM findings WHERE triage_note IS NOT NULL",
+            [],
+            |r| r.get::<_, i64>(0)
+        )
+        .unwrap(),
+        0
+    );
+}
+
+#[test]
+fn continuity_is_read_only_project_bound_and_reusable_only_after_validation() {
+    let f = Fixture::new();
+    let conn = Connection::open(f.0.path().join("test.db")).unwrap();
+    conn.execute_batch("
+        ALTER TABLE scan_runs ADD COLUMN status TEXT DEFAULT 'completed';
+        ALTER TABLE scan_runs ADD COLUMN source TEXT DEFAULT 'scan';
+        ALTER TABLE scan_runs ADD COLUMN finding_count INTEGER DEFAULT 1;
+        ALTER TABLE scan_runs ADD COLUMN git_commit TEXT DEFAULT 'abc123';
+        INSERT INTO scan_runs(id,project_id,security_ir_version) VALUES ('third','one',2);
+        CREATE TABLE scanner_runs(scan_run_id TEXT, scanner_id TEXT, status TEXT);
+        INSERT INTO scanner_runs VALUES ('first','test','completed'),('second','private','completed'),('third','test','completed');
+        ALTER TABLE findings ADD COLUMN file_path TEXT DEFAULT 'private.rs';
+        ALTER TABLE findings ADD COLUMN candidate_json TEXT;
+        ALTER TABLE findings ADD COLUMN provenance_json TEXT;
+        ALTER TABLE findings ADD COLUMN start_line INTEGER DEFAULT 2;
+        ALTER TABLE findings ADD COLUMN end_line INTEGER DEFAULT 2;
+        ALTER TABLE findings ADD COLUMN start_column INTEGER DEFAULT 1;
+        ALTER TABLE findings ADD COLUMN end_column INTEGER DEFAULT 2;
+        ALTER TABLE findings ADD COLUMN code_flows_json TEXT DEFAULT '[]';
+        ALTER TABLE findings ADD COLUMN related_locations_json TEXT DEFAULT '[]';
+        ALTER TABLE findings ADD COLUMN fixes_json TEXT DEFAULT '[]';
+        ALTER TABLE findings ADD COLUMN taxa_json TEXT DEFAULT '[]';
+        UPDATE findings SET scan_run_id='third',severity='critical' WHERE id='3';
+        UPDATE findings SET candidate_json=json_object('id',id,'scanRunId',scan_run_id,
+            'scannerId',scanner_id,'ruleId',rule_id,'signature','sensitive'),
+            provenance_json=json_object('scanRunId',scan_run_id,'scannerId',scanner_id);
+    ").unwrap();
+    let args = json!({"baseScanRunId":"first","scanRunId":"third"});
+    let delta = parse(f.run("continuity", false, &args.to_string()));
+    assert!(delta["commit"].is_null());
+    assert_eq!(delta["verifiedByFullRecomputation"], true);
+    assert_eq!(delta["counts"], json!([0, 0, 0, 0, 1]));
+    assert_eq!(delta["baseCounts"], json!([0, 0, 0, 1, 0]));
+    assert_eq!(delta["canClose"], false);
+    assert_eq!(delta["scannerInvoked"], false);
+    for invalid in [
+        json!({"baseScanRunId":"first","scanRunId":"second"}),
+        json!({"baseScanRunId":"second","scanRunId":"third"}),
+        json!({"baseScanRunId":"first","scanRunId":"third","rules":[]}),
+        json!({"baseScanRunId":"first","scanRunId":"third","runScanner":true}),
+        json!({"baseScanRunId":"first","scanRunId":"third","projectId":"two"}),
+        json!({"baseScanRunId":"first","scanRunId":"first"}),
+    ] {
+        let out = f.run("continuity", true, &invalid.to_string());
+        assert!(!out.status.success());
+        assert!(out.stdout.is_empty());
+    }
+    let requests=[
+        json!({"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"continuity","arguments":args},"id":2}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"continuity","arguments":{"baseScanRunId":"third","scanRunId":"first"}},"id":3}),
+    ].into_iter().map(|v|format!("{v}\n")).collect::<String>();
+    let out = f.run("mcp", false, &requests);
+    assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    for token in ["private.rs", "sensitive", "hidden"] {
+        assert!(!stdout.contains(token));
+    }
+    let lines: Vec<Value> = stdout
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(lines[1]["result"]["structuredContent"], delta);
+    assert_eq!(
+        lines[2]["result"]["structuredContent"]["baseCache"],
+        "validated"
+    );
+    assert_eq!(
+        lines[2]["result"]["structuredContent"]["digest"],
+        delta["baseDigest"]
+    );
+    assert_eq!(
+        conn.query_row(
+            "SELECT count(*) FROM findings WHERE status<>'new' OR triage_note IS NOT NULL",
             [],
             |r| r.get::<_, i64>(0)
         )
