@@ -6,6 +6,18 @@ pub struct SecretRedactor;
 
 impl SecretRedactor {
     pub fn redact_text(input: &str) -> String {
+        static ANY: OnceLock<regex::RegexSet> = OnceLock::new();
+        let any = ANY.get_or_init(|| {
+            regex::RegexSet::new(patterns().iter().map(Regex::as_str))
+                .expect("same validated redaction expressions")
+        });
+        if !any.is_match(input) {
+            return input.to_owned();
+        }
+        Self::redact_matches(input)
+    }
+
+    fn redact_matches(input: &str) -> String {
         let mut output = input.to_string();
         for pattern in patterns() {
             output = pattern
@@ -104,6 +116,28 @@ fn mask(value: &str) -> String {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn no_match_fast_path_agrees_with_ordered_redaction() {
+        for s in [
+            "",
+            "普通文本",
+            "source.rs",
+            "AKIA1234567890ABCDEF",
+            "ghp_abcdefghijklmnopqrstuvwxy",
+            "bEaRer abcdefghijklmnopqrst",
+            "xoxb-abcdefghijklmnop",
+            "-----BEGIN PRIVATE KEY-----\ndummy\n-----END PRIVATE KEY-----",
+            "ſynthetic Key",
+            "AKIA1234567890ABCDEF and Bearer abcdefghijklmnop",
+            "xoxp-abcdefghijklmn, xoxa-123456789012",
+        ] {
+            assert_eq!(
+                SecretRedactor::redact_text(s),
+                SecretRedactor::redact_matches(s)
+            );
+        }
+    }
 
     #[test]
     fn redacts_obvious_aws_key() {

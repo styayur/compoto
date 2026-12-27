@@ -217,6 +217,11 @@ impl<'de> Visitor<'de> for Results<'_> {
     }
     fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<(), A::Error> {
         let mut index = 0usize;
+        let mut insert = self
+            .0
+            .db
+            .prepare("INSERT INTO results(run,idx,raw,native) VALUES(?1,?2,?3,?4)")
+            .map_err(A::Error::custom)?;
         loop {
             self.0.reset();
             let Some(value) = seq.next_element::<Value>()? else {
@@ -226,13 +231,10 @@ impl<'de> Visitor<'de> for Results<'_> {
                 return Err(A::Error::custom("SARIF result must be an object"));
             }
             let result: super::model::SarifResult =
-                serde_json::from_value(value.clone()).map_err(A::Error::custom)?;
+                serde::Deserialize::deserialize(&value).map_err(A::Error::custom)?;
             let native = super::normalize::native_fingerprint(&result);
             let redacted = SecretRedactor::redact_json(&value);
-            self.0
-                .db
-                .prepare_cached("INSERT INTO results(run,idx,raw,native) VALUES(?1,?2,?3,?4)")
-                .map_err(A::Error::custom)?
+            insert
                 .execute(params![
                     encode_index(self.1).map_err(A::Error::custom)?,
                     encode_index(index).map_err(A::Error::custom)?,

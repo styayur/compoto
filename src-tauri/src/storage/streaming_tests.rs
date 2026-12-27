@@ -307,3 +307,71 @@ fn deterministic_byte_mutations_never_publish_partial_imports() {
     }
     assert!(failures >= 40);
 }
+
+#[test]
+fn batch_boundaries_preserve_source_hashes_native_keys_and_artifact_indices() {
+    let dir = tempfile::tempdir().unwrap();
+    let (db, p) = setup(dir.path());
+    let report = dir.path().join("batched.sarif");
+    let src = dir.path().join("guard.ts");
+    std::fs::write(&src, "member && approved\n").unwrap();
+    let mut runs = vec![];
+    for n in 0..2 {
+        let results=(0..68).map(|i|{
+            let mut v=json!({"ruleId":format!("r{i}"),"message":{"text":format!("event-{n}-{i}")},
+                  "fingerprints":{"test":format!("fp-{n}-{i}")},
+                  "locations":[{"physicalLocation":{"artifactLocation":{"uri":"guard.ts"},"region":{"startLine":1}}}],
+                  "properties":{"private_key":"hidden_value"}});
+            if i==34{v["properties"]["padding"]=json!("a".repeat(70_000));}
+            v
+        }).collect::<Vec<_>>();
+        runs.push(json!({"tool":{"driver":{"name":format!("demo-{n}")}},"results":results}));
+    }
+    let document = json!({"version":"2.1.0","runs":runs});
+    std::fs::write(&report, serde_json::to_vec(&document).unwrap()).unwrap();
+    let mut previous_site = None;
+    for pass in 0..2 {
+        if pass == 1 {
+            std::fs::write(&src, "member || approved\n").unwrap();
+        }
+        let run = db.create_scan_run(&p.id, "sarif_import").unwrap();
+        let inline = crate::sarif::normalize_log(
+            &serde_json::from_value(document.clone()).unwrap(),
+            dir.path(),
+            &p.id,
+            &run.id,
+        )
+        .unwrap();
+        let total =
+            streaming::import(&db, &report, &p, &run, &CancellationToken::new(), &|_| {}).unwrap();
+        assert_eq!(total, 136);
+        let ids = db
+            .lock()
+            .unwrap()
+            .prepare("SELECT id FROM findings WHERE scan_run_id=?1 ORDER BY rowid")
+            .unwrap()
+            .query_map([&run.id], |r| r.get::<_, String>(0))
+            .unwrap()
+            .collect::<rusqlite::Result<Vec<_>>>()
+            .unwrap();
+        assert_eq!(ids.len(), inline.len());
+        for (i, id) in ids.iter().enumerate() {
+            let f = db.get_finding(id).unwrap();
+            let reference = f.raw_reference.unwrap();
+            assert_eq!(
+                (reference.run_index, reference.result_index),
+                (i / 68, i % 68)
+            );
+            assert_eq!(f.raw_sarif["message"]["text"], inline[i].message);
+            assert!(!f.raw_sarif.to_string().contains("hidden_value"));
+            assert_eq!(f.native_fingerprint, inline[i].native_fingerprint);
+            assert_eq!(f.fingerprints.site, inline[i].fingerprints.site);
+            assert_eq!(f.fingerprints.context, inline[i].fingerprints.context);
+            if i == 0 {
+                assert!(f.fingerprints.site.is_some());
+                assert_ne!(previous_site, f.fingerprints.site);
+                previous_site = f.fingerprints.site;
+            }
+        }
+    }
+}

@@ -732,6 +732,60 @@ fn page_totals_follow_local_and_external_writes_and_filter_changes() -> AppResul
     let page = db.finding_page(&scope, 0, 10)?;
     assert_eq!(page.total, 1);
     assert_eq!(page.items[0].id, f.id);
+    assert_eq!(db.finding_page(&scope, 0, 10)?.items[0].title, f.title);
+    let writer = external.transaction()?;
+    writer.execute(
+        "UPDATE findings SET title='uncommitted' WHERE id=?1",
+        [&f.id],
+    )?;
+    assert_eq!(db.finding_page(&scope, 0, 10)?.items[0].title, f.title);
+    writer.commit()?;
+    assert_eq!(
+        db.finding_page(&scope, 0, 10)?.items[0].title,
+        "uncommitted"
+    );
+    db.lock()?
+        .execute("UPDATE findings SET title='local' WHERE id=?1", [&f.id])?;
+    assert_eq!(db.finding_page(&scope, 0, 10)?.items[0].title, "local");
+    assert!(db
+        .last_page
+        .lock()
+        .unwrap()
+        .as_ref()
+        .unwrap()
+        .page
+        .is_some());
+    external.execute(
+        "UPDATE findings SET triage_note='do not retain' WHERE id=?1",
+        [&f.id],
+    )?;
+    assert_eq!(
+        db.finding_page(&scope, 0, 10)?.items[0]
+            .triage_note
+            .as_deref(),
+        Some("do not retain")
+    );
+    assert!(db
+        .last_page
+        .lock()
+        .unwrap()
+        .as_ref()
+        .unwrap()
+        .page
+        .is_none());
+    external.execute(
+        "UPDATE findings SET triage_note=NULL,title=?1 WHERE id=?2",
+        params!["a".repeat(262145), f.id],
+    )?;
+    assert_eq!(db.finding_page(&scope, 0, 10)?.items[0].title.len(), 262145);
+    assert!(db
+        .last_page
+        .lock()
+        .unwrap()
+        .as_ref()
+        .unwrap()
+        .page
+        .is_none());
     external.execute("UPDATE findings SET title='fresh' WHERE id=?1", [&f.id])?;
     assert_eq!(db.finding_page(&scope, 0, 1)?.items[0].title, "fresh");
     db.lock()?

@@ -70,6 +70,10 @@ The [CCB matrix](../benchmarks/ccb/RESULTS.md) times the graph separately from S
 
 ## Query and UI boundaries
 
+The v0.3.0 source also keeps up to one unfiltered summary page on a database connection. A hit requires the same project and run filter, offset and limit, a pinned SQLite read snapshot, unchanged local and external write counters and an age below 30 seconds. Entries with investigation notes or more than 256 KiB of estimated item storage are excluded. The entry is replaced lazily, so expiration limits reuse and does not promise memory erasure. Filtered searches bypass it. Raw findings, source files and search text never enter this cache.
+
+The streaming importer normalizes groups of at most 32 results or 64 KiB of redacted JSON at a time. One larger record stays isolated and retains the existing per-record cap. Consecutive observations in a group may share the same bounded workspace source read. Every batch keeps original run and result indices. Candidate matching still considers the full unmatched set. Temporary tables keep keys, and the matched candidate is decoded from the same stored row as its lifecycle. All durable writes remain within the cancellable transaction.
+
 All list filters (project/run, severity, scanner, category, status, rule, path, CWE, lifecycle and search) execute in SQLite using bound parameters. List pages default to 100 and are capped at 500. The compatibility list IPC is also capped at 500. Summaries omit flows/fixes/raw payloads. Counts and scanner choices use SQL aggregation; adjacent-finding navigation returns only IDs and count metadata. The virtualized UI renders one page and expires inactive page caches after 30 seconds.
 
 The debugger retains resizable Monaco/inspector panes. Trace paths select a single thread, show Step n/N, support Previous/Next and arrow/Home/End keys, and load cross-file source through the same guarded read API.
