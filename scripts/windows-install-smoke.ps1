@@ -95,6 +95,27 @@ if ($LASTEXITCODE) { throw 'Previous Compoto lost scan history.' }
 
 Invoke-InstallerCheck $installers[0].FullName @('/S', "/D=$product")
 if (-not (Test-Path -LiteralPath $oldExe)) { throw 'Legacy app was displaced.' }
+# The signed download can predate this packaging change. For a fresh
+# build, verify installed bytes against this exact checkout.
+$bundledNotices = @()
+if (-not $RequireSignedProduct) {
+    $config = Get-Content -Raw -LiteralPath 'src-tauri/tauri.conf.json' | ConvertFrom-Json
+    $entries = $config.bundle.resources.PSObject.Properties
+    foreach ($required in @('licenses/AGPL-3.0-only.txt', 'licenses/NOTICE.md', 'licenses/THIRD_PARTY_LICENSES.md',
+                            'licenses/tauri-plugin-opener/LICENSE_MIT', 'licenses/tauri-plugin-opener/LICENSE_APACHE-2.0',
+                            'licenses/tauri-plugin-opener/changes.md')) {
+        $entry = @($entries | Where-Object { $_.Value -ceq $required })
+        if ($entry.Count -ne 1) { throw "Missing or ambiguous notice mapping for $required" }
+        $source = Join-Path 'src-tauri' $entry[0].Name
+        $installed = Join-Path $product $required
+        $expected = (Get-FileHash -Algorithm SHA256 -LiteralPath $source).Hash
+        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $installed).Hash -cne $expected) {
+            throw "Installed notice differs from source for $required"
+        }
+        $bundledNotices += $installed
+        Write-Output "Verified $required $expected"
+    }
+}
 $installedCli = Join-Path $product 'compoto-cli.exe'
 if (-not (Test-Path -LiteralPath $installedCli)) { throw 'Packaged CLI missing.' }
 if ($RequireSignedProduct) {
@@ -130,6 +151,9 @@ if ((Test-Path -LiteralPath $exe) -or -not (Test-Path -LiteralPath $oldExe)) { t
 if ((Get-FileHash -LiteralPath $oldDb).Hash -ne $oldHash) { throw 'Legacy database changed.' }
 if (-not (Test-Path -LiteralPath "$new/dsw-backup.db")) { throw 'Uninstall removed backup.' }
 if (Test-Path -LiteralPath $installedCli) { throw 'Uninstall retained packaged CLI.' }
+foreach ($notice in $bundledNotices) {
+    if (Test-Path -LiteralPath $notice) { throw "Uninstall retained notice $notice" }
+}
 & $cli capabilities $newDb $root
 if ($LASTEXITCODE) { throw 'Uninstall lost migrated workspace.' }
 $restored = Join-Path $root 'restored'
