@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+Ship Windows notices with the opener backport, sign both products, and attest release subjects.
+
 ## 1.0.1 — 2026-10-01
 
 - Serialized scanner runs per project so concurrent starts cannot corrupt identity occurrence counts, latest findings, lifecycle transitions, or triage state.

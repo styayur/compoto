@@ -17,7 +17,7 @@ $target = gh api "$base/commits/refs/tags/$tag" --jq '.sha'
 if ($LASTEXITCODE -or $target -cne $Commit) { throw 'Tag commit mismatch.' }
 
 $installer = "Compoto_$($version)_x64-setup.exe"
-$expected = @($installer, 'compoto-cli.exe', 'DSW-self-signed.cer', 'SHA256SUMS.txt')
+$expected = @($installer, 'compoto-cli.exe', 'DSW-self-signed.cer', 'THIRD_PARTY_NOTICES.txt', 'LICENSE', 'SHA256SUMS.txt')
 if ($release.assets.Count -ne $expected.Count) { throw 'Unexpected asset count.' }
 $bundle = 'src-tauri/target/release/bundle/nsis'
 if (Test-Path -LiteralPath 'src-tauri/target/release') { throw 'Expected a clean checkout.' }
@@ -37,13 +37,16 @@ foreach ($name in $expected) {
 }
 $cert = 'docs/release/DSW-self-signed.cer'
 if ($digests['DSW-self-signed.cer'] -ne (Get-FileHash -LiteralPath $cert).Hash) { throw 'Publisher certificate changed.' }
+foreach ($name in @('THIRD_PARTY_NOTICES.txt', 'LICENSE')) {
+    if ($digests[$name] -ne (Get-FileHash -LiteralPath $name).Hash) { throw "Published text changed for $name" }
+}
 $lines = @(Get-Content -LiteralPath 'src-tauri/target/release/SHA256SUMS.txt')
-if ($lines.Count -ne 3) { throw 'Unexpected checksum manifest length.' }
-foreach ($name in $expected[0..2]) {
+if ($lines.Count -ne 5) { throw 'Unexpected checksum manifest length.' }
+foreach ($name in $expected[0..4]) {
     if ($lines -notcontains "$($digests[$name])  $name") { throw "Manifest mismatch for $name" }
 }
 ./scripts/verify-windows-signature.ps1 -Path (Join-Path $bundle $installer) -CertificatePath $cert
 ./scripts/verify-windows-signature.ps1 -Path 'src-tauri/target/release/compoto-cli.exe' -CertificatePath $cert
 Remove-Item -LiteralPath Env:GH_TOKEN -ErrorAction SilentlyContinue
-Write-Output "Verified published Latest $tag at $Commit and all four downloads."
+Write-Output "Verified published Latest $tag at $Commit and all six downloads."
 ./scripts/windows-install-smoke.ps1 -RequireSignedProduct
