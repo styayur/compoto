@@ -52,3 +52,18 @@ footer{flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--line);padding:26p
   .actions{gap:14px}dl{gap:8%}dt{font-size:22px}
   .example{padding:16px}.steps code{font-size:11px}
 }
+
+#rules{padding:22px;margin-top:28px}
+#rules h3{margin:20px 0 6px;line-height:1.25;font-size:22px;letter-spacing:-.03em}
+#rules small{display:block;line-height:1.5}
+.facts,.facts label,.decisions>div{display:flex;align-items:center}
+.facts{gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.facts label{border:1px solid var(--line);border-radius:8px;padding:9px 12px;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+.facts input{accent-color:var(--green);margin:0;width:16px;height:16px;cursor:pointer}
+.facts label:has(:checked){background:#e8f6ee;border-color:#37866c;color:#15543e}
+.decisions>div{gap:8px;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line)}
+.decisions code{letter-spacing:0}
+.decisions strong{font-size:14px;color:var(--green)}
+.decisions b:last-child{color:#92400e}
+.decisions p{min-height:5em;margin:4px 0 16px;padding:12px 14px;background:#f3f7f4;border-radius:8px;color:#143737}
+@media(max-width:440px){#rules{padding:16px}}

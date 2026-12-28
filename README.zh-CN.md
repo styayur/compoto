@@ -1,30 +1,34 @@
 # Compoto
 
-**Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
+**Local-first security computation and evidence reasoning.** · [项目官网](https://styayur.github.io/compoto/) · [English](README.md)
 
-[Windows x64 与 CLI](https://github.com/styayur/compoto/releases/latest) · [第三方声明](THIRD_PARTY_NOTICES.txt)
+用 Compoto 在本机调查 SARIF 发现，追踪代码路径，比较历史扫描，检查一条证据撤销后哪些结论仍有依据。桌面应用、命令行和 MCP 共用 Rust 内核。无需账户或云端服务。
 
-**v0.5.0 源码构建** 在修复验证、CLI 和 MCP 中加入可选的[布尔权限条件核对](docs/genesis.md#compare-local-authorization-conditions)，反例仅适用于输入模型。[CQB 结果](benchmarks/cqb/RESULTS.md)
+**[Compoto v0.5.0 · Equivalence](https://github.com/styayur/compoto/releases/tag/v0.5.0)** · [Windows x64 与 CLI](https://github.com/styayur/compoto/releases/latest) · [校验与签名](docs/release.md) · [第三方声明](THIRD_PARTY_NOTICES.txt)
 
-**[Compoto v0.4.0 · Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0)** 在发现详情、CLI 和 MCP 中加入[只读证据浏览](docs/genesis.md#inspect-evidence-for-one-finding)，可预览撤销证据的影响。[CEB 结果](benchmarks/ceb/RESULTS.md) · [Windows 实测](docs/research/evidentia-performance.md) · [发行核验](https://github.com/styayur/compoto/issues/89)
+在发现详情打开**修复验证**，载入合成示例并对比条件。将“成员即可访问”改成“成员且已获批”后，只有未获批的成员失去访问权限。[交互示例](https://styayur.github.io/compoto/#rules)演示了全部四种组合。结论仅适用于提供的布尔模型，无法据此确认实际修复。
 
-**[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** 在扫描对比、CLI 和 MCP 中加入[只读证据变更核对](docs/genesis.md#compare-recorded-evidence)。[CCB 结果](benchmarks/ccb/RESULTS.md) · [发行历史](https://github.com/styayur/compoto/releases) · [Windows 实测](docs/research/continuity-performance.md) · [发行核验](https://github.com/styayur/compoto/issues/81)
+[迁移、CLI 与 MCP](docs/genesis.md) · [架构](docs/architecture.md) · [演示教程](docs/demo-workspace.md) · [发行历史](https://github.com/styayur/compoto/releases) · [讨论](https://github.com/styayur/compoto/discussions)
 
-[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) 包含 opener 补丁、许可文本和构建来源证明。
+| 调查任务 | 使用范围 | 基准与验收 |
+|---|---|---|
+| [核对权限条件](docs/genesis.md#compare-local-authorization-conditions) | 最多 12 个布尔变量，超时保留未知 | [CQB](benchmarks/cqb/RESULTS.md) · [Windows](docs/research/equivalence-performance.md) · [核验](https://github.com/styayur/compoto/issues/92) |
+| [检查证据](docs/genesis.md#inspect-evidence-for-one-finding) | 追溯来源，预览撤销影响 | [CEB](benchmarks/ceb/RESULTS.md) · [Windows](docs/research/evidentia-performance.md) · [核验](https://github.com/styayur/compoto/issues/89) |
+| [比较扫描](docs/genesis.md#compare-recorded-evidence) | 对照已保存的记录，未检出仍需复核 | [CCB](benchmarks/ccb/RESULTS.md) · [Windows](docs/research/continuity-performance.md) · [核验](https://github.com/styayur/compoto/issues/81) |
+| [追踪身份](docs/identity.md) | 只读候选关联不转移风险接受状态 | [CIB](benchmarks/cib/RESULTS.md) · [Windows](docs/research/identity-performance.md) · [核验](https://github.com/styayur/compoto/issues/77) |
 
-**[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** 在发现详情、CLI 和 MCP 中提供[只读身份比较](docs/identity.md)。请先备份再升级。[查看 388 次 CIB 对比与局限](benchmarks/cib/RESULTS.md) · [发行核验](https://github.com/styayur/compoto/issues/77)
+**从 DSW 迁移**　Compoto 自 [Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0) 重新编号，和 [Developer Security Workspace v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) 独立安装。请在首次启动 Compoto 前备份并[显式迁移数据库](docs/genesis.md#explicit-windows-transfer)。从旧版 Compoto 升级前也请备份。
 
-**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** 接续 Developer Security Workspace（DSW）并重启版本编号。两款程序独立安装。首次启动 Compoto 前，请先备份并显式迁移 DSW 数据。下方截图来自旧版。[迁移与命令行](docs/genesis.md) · [性能基线](BASELINE.md) · [算法研究](ALGORITHM_RESEARCH.md) · [Genesis 核验](https://github.com/styayur/compoto/issues/74)
+[历史 Windows 界面](docs/assets/desktop-trace-v1.png) · [截图来源](docs/assets/README.md) · [Alpha 成熟度评估](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json)。截图来自 DSW 的内置合成工作区。GitHub 正式版已通过受控环境下的安装、升级和恢复验收，仍需长期实际使用验证。
 
-在 Windows 本地调查 SARIF 报告。跨文件追踪数据流，对比两次扫描，并在重新扫描后沿用分诊备注。
+<details>
+<summary>历史版本与研究</summary>
 
-[English](README.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [架构](docs/architecture.md) · [演示教程](docs/demo-workspace.md)
+[Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) · [Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0) · [Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0) · [基线](BASELINE.md) · [研究](ALGORITHM_RESEARCH.md) · [Genesis 实测](docs/research/genesis-performance.md) · [核验](https://github.com/styayur/compoto/issues/74)
 
-**Alpha。** 已完成受控环境下的升级和恢复验证，仍需真实用户的长期使用验证，见[成熟度依据](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json)。
+v0.2.1 包含 opener 补丁、许可文本和构建来源证明。
 
-![真实 Windows 原生应用中的 Finding Debugger，显示 Monaco 源码与 SARIF Trace](docs/assets/desktop-trace-v1.png)
-
-截图于 28-09-2026 从实际 Windows GNU 构建捕获，使用内置合成 Demo Workspace；证明界面和 Trace 交互，不证明外部扫描器执行或签名 MSVC 安装包验收。见[来源记录](docs/assets/README.md)。
+</details>
 
 ## 安装
 
@@ -66,12 +70,12 @@ Scanner / SARIF → normalize + redact → Security IR v1
                                     → SQLite → paginated inbox → Monaco / trace / triage
 ```
 
-React/TypeScript、Monaco、Tauri 2、Rust 与本地 SQLite，无 localhost 后端、数据库服务或 AI 匹配。源码读取限制在规范工作区；扫描器使用 executable + argv，限制日志、时间并支持取消。持久化及 UI 事件前脱敏；上下文指纹只保存哈希。DSW 无账号、遥测或云存储，外部扫描器可能有自己的联网、数据库和凭据验证行为，见[安全模型](docs/security-model.md)。
+React/TypeScript、Monaco、Tauri 2、Rust 与本地 SQLite，无 localhost 后端、数据库服务或 AI 匹配。源码读取限制在规范工作区；扫描器使用 executable + argv，限制日志、时间并支持取消。持久化及 UI 事件前脱敏；上下文指纹只保存哈希。Compoto 无账号、遥测或云存储，外部扫描器可能有自己的联网、数据库和凭据验证行为，见[安全模型](docs/security-model.md)。
 
 - SARIF 导入使用可取消的磁盘暂存；输入上限 1 GiB、单结果/值 2 MiB、元数据 8 MiB。扫描器机器输出上限 128 MiB，完整 Raw 查看上限 8 MiB。
 - 歧义重复项不匹配；v1 不跨不同规则或冲突符号匹配。
 - 扩展执行目前只支持已审查的 Gitleaks profile，任意命令/自定义转换器关闭。
-- 100k 合成导入的本地 debug 测量约 1.32 GiB 峰值，不等于低内存或独立机器验收。
+- [v0.5.0 的三轮实测](docs/research/equivalence-performance.md)在同一台 Windows x64 电脑上运行，每轮两次导入 10 万条合成结果并对比。总耗时中位数为 154.386 秒，峰值工作集中位数为 61.01 MiB。Rust 调试测试进程限额为 512 MiB，不含 WebView2 和扫描器。[历史 1.32 GiB 数据](docs/performance.md)来自早期整份文档导入器。
 - Windows 以外的应用打包、完整 CodeQL 分析及公有 CA 签名不在当前交付中。
 
 ## 源码开发与测试

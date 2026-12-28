@@ -1,36 +1,41 @@
 # Compoto
 
-**Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
+**Local-first security computation and evidence reasoning.** · [Website](https://styayur.github.io/compoto/) · [简体中文](README.zh-CN.md)
 
-[Windows x64 and CLI](https://github.com/styayur/compoto/releases/latest) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
+Investigate SARIF findings locally. Trace a code path, compare scans and see which conclusions still hold when you withdraw evidence. The desktop app, CLI and MCP share a Rust core. No account or cloud service is required.
 
-**Source builds for v0.5.0** add an optional [Boolean permission check](docs/genesis.md#compare-local-authorization-conditions) in Remediation verification, CLI and MCP. A counterexample describes the supplied model only. [CQB results](benchmarks/cqb/RESULTS.md)
+**[Compoto v0.5.0 · Equivalence](https://github.com/styayur/compoto/releases/tag/v0.5.0)** · [Windows x64 and CLI](https://github.com/styayur/compoto/releases/latest) · [Verify a download](docs/release.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
-**[Compoto v0.4.0 · Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0)** adds a [read-only evidence explorer](docs/genesis.md#inspect-evidence-for-one-finding) to findings, CLI and MCP. Preview how withdrawing a fact changes support. [CEB results](benchmarks/ceb/RESULTS.md) · [Windows measurements](docs/research/evidentia-performance.md) · [Release verification](https://github.com/styayur/compoto/issues/89)
+Open a finding, expand **Remediation verification**, load the synthetic example and compare conditions. Adding approval to a membership check changes one decision. An unapproved member loses access. [Try all four cases](https://styayur.github.io/compoto/#rules). The comparison applies only to the supplied Boolean model. A deployed repair needs separate evidence.
 
-**[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** adds [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases) · [Windows measurements](docs/research/continuity-performance.md) · [Release verification](https://github.com/styayur/compoto/issues/81)
+[Migration, CLI and MCP](docs/genesis.md) · [Architecture](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Release history](https://github.com/styayur/compoto/releases) · [Discussions](https://github.com/styayur/compoto/discussions)
 
-[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) includes the opener patch, license texts and build attestations.
+| Task | Scope | Measurements and verification |
+|---|---|---|
+| [Check permissions](docs/genesis.md#compare-local-authorization-conditions) | Up to 12 Boolean variables. Timeouts stay unknown. | [CQB](benchmarks/cqb/RESULTS.md) · [Windows](docs/research/equivalence-performance.md) · [Checks](https://github.com/styayur/compoto/issues/92) |
+| [Inspect evidence](docs/genesis.md#inspect-evidence-for-one-finding) | Trace sources and preview the effect of withdrawing a fact. | [CEB](benchmarks/ceb/RESULTS.md) · [Windows](docs/research/evidentia-performance.md) · [Checks](https://github.com/styayur/compoto/issues/89) |
+| [Compare scans](docs/genesis.md#compare-recorded-evidence) | Review recorded changes. A missing observation still needs investigation. | [CCB](benchmarks/ccb/RESULTS.md) · [Windows](docs/research/continuity-performance.md) · [Checks](https://github.com/styayur/compoto/issues/81) |
+| [Trace identity](docs/identity.md) | Read-only candidates never inherit accepted risk. | [CIB](benchmarks/cib/RESULTS.md) · [Windows](docs/research/identity-performance.md) · [Checks](https://github.com/styayur/compoto/issues/77) |
 
-**[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** adds [read-only comparisons](docs/identity.md) in the finding overview, CLI and MCP. Back up your workspace before upgrading. [388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md) · [Release verification](https://github.com/styayur/compoto/issues/77)
+**Moving from DSW**　Compoto restarts version numbering with [Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0) and installs separately from [Developer Security Workspace v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1). Back up DSW and [transfer the database](docs/genesis.md#explicit-windows-transfer) before the first Compoto launch. Back up existing Compoto data before upgrading.
 
-**[Compoto v0.1.0 · Genesis](https://github.com/styayur/compoto/releases/tag/v0.1.0)** starts a new product series after Developer Security Workspace (DSW) v1.0.1. Compoto installs separately. Back up DSW and transfer data before the first Compoto launch. The screenshot below shows DSW. [Migration and agent tools](docs/genesis.md) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Genesis verification](https://github.com/styayur/compoto/issues/74)
+[Historical Windows UI](docs/assets/desktop-trace-v1.png) · [Screenshot provenance](docs/assets/README.md) · [Alpha maturity assessment](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json). The screenshot shows DSW's bundled demo. The GitHub stable release passed controlled install, upgrade and recovery tests. Long-term field validation remains open.
 
-Investigate SARIF findings on Windows. Follow a trace across source files, compare two scans and keep triage notes when a finding reappears.
-
-[简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Architecture](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
-
-[Genesis measurements](docs/research/genesis-performance.md) · [Identity measurements](docs/research/identity-performance.md)
 [![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)
 [![license: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
-![Finding Debugger: native Monaco source and SARIF trace](docs/assets/desktop-trace-v1.png)
+<details>
+<summary>Earlier releases and studies</summary>
 
-[Windows demo capture and provenance](docs/assets/README.md) · [Alpha assessment](https://github.com/styayur/styayur/blob/main/portfolio/maturity.json). Long-term operation and upgrades between Compoto versions still need field validation.
+[Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) · [Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0) · [Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0) · [Baseline](BASELINE.md) · [Research](ALGORITHM_RESEARCH.md) · [Genesis measurements](docs/research/genesis-performance.md) · [Checks](https://github.com/styayur/compoto/issues/74)
+
+v0.2.1 includes the opener patch, license texts and build attestations.
+
+</details>
 
 ## Install
 
-Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Compoto uses a self-signed Authenticode certificate. It provides no public CA trust or SmartScreen exemption. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
+Download the Windows x64 NSIS installer and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/styayur/compoto/releases). Windows 10/11 and WebView2 are required. Compoto uses a self-signed Authenticode certificate. It carries no public CA trust, trusted timestamp or SmartScreen exemption. The public certificate and checksums accompany the release. Do not automatically trust the certificate as a root. See [signature verification](docs/release.md).
 
 ## First investigation
 
@@ -70,8 +75,8 @@ Compoto has no account, telemetry, analytics or cloud storage. External scanners
 - SARIF import streams through disk-backed staging with cancellation: 1 GiB input, 2 MiB per result/value, 8 MiB metadata. Scanner machine output remains capped at 128 MiB; full Raw inspection at 8 MiB.
 - Duplicate ambiguous findings remain unmatched; v1 does not match across different rules or conflicting symbols.
 - Extension execution currently supports the reviewed Gitleaks profile only; arbitrary native commands/custom converters are disabled.
-- Full CodeQL database analysis is not bundled. Self-signed Authenticode is available for v1.x releases; public-CA trust and timestamping are not provided.
-- 100k synthetic imports pass locally (about 1.32 GiB peak in a debug test); low-memory and independent machine validation remain separate from that synthetic measurement.
+- Packaging is limited to Windows x64. Full CodeQL database analysis requires a separate installation.
+- On one Windows x64 PC, two 100,000-result imports and a comparison took 154.386 seconds at the median. The median peak working set was 61.01 MiB. [Three v0.5.0 trials](docs/research/equivalence-performance.md) used a 512 MiB limit on the Rust debug test process, excluding WebView2 and scanners. The [earlier 1.32 GiB result](docs/performance.md) measured a whole-document importer.
 
 ## Development
 
