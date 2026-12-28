@@ -1,6 +1,6 @@
 # Changelog
 
-## Compoto 0.3.0 · Continuity source changes
+## Compoto 0.3.0 · Continuity
 
 - Compare recorded evidence in two completed scans through one local read-only core. See the [operator guide](docs/genesis.md#compare-recorded-evidence) for limits and interpretation.
 - Retain schema 2, explicit DSW migration and all existing scanner modes. The previous public installer is checked before upgrade.

@@ -50,7 +50,7 @@ Use the CLI executable as an MCP stdio server with arguments `["mcp", "<database
 
 ## Compare recorded evidence
 
-Continuity is available in the v0.3.0 source. [Identity v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) lacks this command. Check `capabilities` first. [Architecture](architecture.md) · [Release history](https://github.com/styayur/compoto/releases)
+[Continuity v0.3.0](https://github.com/styayur/compoto/releases/tag/v0.3.0) adds this command. [Identity v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) lacks this command. Check `capabilities` first. [Architecture](architecture.md) · [Release history](https://github.com/styayur/compoto/releases)
 
 In **Scan comparison** select **Check recorded evidence**, or use two distinct saved run IDs from this workspace. The same arguments work with `tools/call` and the tool name `continuity`. No write grant is needed.
 
@@ -66,7 +66,7 @@ In **Scan comparison** select **Check recorded evidence**, or use two distinct s
 
 ### 对比已有证据
 
-v0.3.0 源码加入此功能，v0.2.1 不包含它。先用 `capabilities` 确认可用。在“扫描对比”中点“核对已有证据”，或通过 CLI 和 MCP 调用上方 `continuity` 命令。需要同一项目中两次已完成、扫描器集合相同的记录。局部扫描、扫描器失败、记录残缺、身份重复或超过预算时会拒绝对比。如需复扫，请显式运行全量扫描。每次最多 4,096 条发现、256 条扫描器记录，两次读取的字段总计不超过 8 MiB。
+v0.3.0 加入此功能，v0.2.1 不包含它。先用 `capabilities` 确认可用。在“扫描对比”中点“核对已有证据”，或通过 CLI 和 MCP 调用上方 `continuity` 命令。需要同一项目中两次已完成、扫描器集合相同的记录。局部扫描、扫描器失败、记录残缺、身份重复或超过预算时会拒绝对比。如需复扫，请显式运行全量扫描。每次最多 4,096 条发现、256 条扫描器记录，两次读取的字段总计不超过 8 MiB。
 
 切换版本后应重新打开项目。提交号来自打开项目时记录的 HEAD，旧的短提交号或缺失值显示为未知。报告来源和覆盖范围未获独立验证。定位、符号和证据变更可能重叠。每个结果均经全量重算核对。工具不会启动扫描、读取源码或改变分诊。未再检出不能证明修复成功。
 
