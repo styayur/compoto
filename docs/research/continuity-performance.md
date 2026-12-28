@@ -1,5 +1,22 @@
 # Continuity · 100,000 observations on Windows x64
 
+## Comparison with v0.2.1
+
+[Identity v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) became the previous Stable release during the Windows endurance study. Its opener dependency, license resources and provenance checks are included in the integration. The table below uses fresh builds of the patch and the merged code. Earlier observations against v0.2.0 are retained below. Do not pool those samples with this comparison.
+
+| Revision | Individual seconds | Median seconds | Median peak working set, bytes | Repeated p95, ms | First six reads, ms | Raw data |
+|---|---|---|---|---|---|---|
+| [d8a2ee6](https://github.com/styayur/compoto/commit/d8a2ee694c43f29f46ed70fee8a45a93717219aa) | 213.665, 270.608, 207.444 | 213.665 | 63,115,264 | 1.468 | 20, 21, 20, 22, 22, 21 | [Baseline](identity-0.2.1-d8a2ee694c.json) |
+| [affb247](https://github.com/styayur/compoto/commit/affb247610a05b5c286bdef636e94e027e7f7048) | 172.799, 170.319, 196.679 | 172.799 | 63,426,560 | 0.275 | 21, 21, 22, 20, 27, 21 | [Within limits](continuity-affb247610.json) |
+
+The most recent measured build returned 100,000 existing observations after every double import. The largest page payload was 55,764 bytes. The same 512 MiB job limit and frozen protocol apply to both sides. Timings include background load and do not isolate the effect of individual changes.
+
+### 本次正式对照
+
+长测期间发布了 v0.2.1。上表使用该补丁及合并后的源码重新构建，维持原有样例、资源限制和统计口径。末行耗时中位数 172.799 秒，峰值工作集中位数 63,426,560 字节，重复分页 p95 为 0.275 毫秒。首读单列。下方 v0.2.0 对照保留为历史记录，未混入新样本。
+
+## Earlier comparison with v0.2.0
+
 Compare with [Identity v0.2.0](https://github.com/styayur/compoto/releases/tag/v0.2.0) under the [pre-registered limits](../../RESEARCH_BACKLOG.md). On the same PC, use the [original Windows benchmark](../../scripts/benchmark-low-memory.py), unoptimized Rust test profile and the same synthetic 100,000-result file. Each fresh database receives two imports. Each difference contains exactly 100,000 Existing. The hard process cap is 512 MiB. The median wall time includes import, paging and comparison. Use nearest-rank p95 for 60 subsequent unfiltered 100-row reads over three trials. First reads are separate. Neither the UI nor external scanners are included.
 
 | Revision | Individual seconds | Median seconds | Median peak working set, bytes | Repeated p95, ms | First six reads, ms | Raw data |

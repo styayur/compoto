@@ -1,0 +1,176 @@
+{
+  "build": {
+    "revision": "d8a2ee694c43f29f46ed70fee8a45a93717219aa",
+    "testExeSha256": "9EF7A97AC3C38AAA115E3DC27072F7052F3A130247CAD3DF6BF8151B949E6602",
+    "startedUtc": "2026-12-28T04:26:06.6556084Z",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.15.2",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+    "buildCommand": "cargo test --locked --lib --manifest-path src-tauri/Cargo.toml --no-run --message-format=json"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "48e618331587650dd1f6c63b5e744d26e472bdf0e87896d8f489bb62f98853e5",
+        "limit": 536870912,
+        "wallSeconds": 213.665,
+        "peakWorkingSet": 71688192,
+        "peakCommit": 50704384,
+        "jobPeak": 50704384,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          20,
+          21
+        ],
+        "pageSamplesUs": [
+          1075,
+          1635,
+          1037,
+          911,
+          1033,
+          875,
+          788,
+          1057,
+          780,
+          728,
+          1075,
+          875,
+          1206,
+          885,
+          740,
+          1061,
+          911,
+          970,
+          1008,
+          774
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "c75e3d8de6be5cda55025879e15321cec6279ebb481167b81eff89c5c0b7dfea",
+        "limit": 536870912,
+        "wallSeconds": 270.608,
+        "peakWorkingSet": 63115264,
+        "peakCommit": 51429376,
+        "jobPeak": 51429376,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          20,
+          22
+        ],
+        "pageSamplesUs": [
+          1194,
+          1069,
+          1060,
+          1468,
+          1234,
+          1077,
+          732,
+          1085,
+          748,
+          715,
+          1051,
+          1083,
+          946,
+          1069,
+          881,
+          854,
+          1175,
+          1156,
+          1585,
+          909
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "1f329a9af38c1fb371e9a3bb5c5f22199bb60be37a7d5ff732e544ec183e7a06",
+        "limit": 536870912,
+        "wallSeconds": 207.444,
+        "peakWorkingSet": 62885888,
+        "peakCommit": 51249152,
+        "jobPeak": 51249152,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          22,
+          21
+        ],
+        "pageSamplesUs": [
+          1626,
+          916,
+          803,
+          1073,
+          878,
+          1324,
+          1050,
+          1001,
+          1264,
+          853,
+          1065,
+          775,
+          1090,
+          744,
+          801,
+          1202,
+          824,
+          783,
+          997,
+          879
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 213.665,
+    "workingSet": 63115264,
+    "p95us": 1468,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 472.551,
+    "workingSet": 64028672,
+    "p95us": 3564
+  },
+  "ratios": {
+    "seconds": 0.45215225446565555,
+    "workingSet": 0.9857343909928352,
+    "p95us": 0.4118967452300786
+  },
+  "withinLimits": true
+}
