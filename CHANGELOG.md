@@ -1,6 +1,6 @@
 # Changelog
 
-## Compoto 0.5.0 · Equivalence source changes
+## Compoto 0.5.0 · Equivalence
 
 - Compare pure Boolean authorization conditions with a bounded optional evaluator. Review counterexamples, regression cases and differences outside the target. Preserve unknown results on timeout.
 - See the [operator guide](docs/genesis.md#compare-local-authorization-conditions) and [study](benchmarks/cqb/RESULTS.md) for limits. The installation ID and database schema are unchanged.
