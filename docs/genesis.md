@@ -72,7 +72,7 @@ v0.3.0 加入此功能，v0.2.1 不包含它。先用 `capabilities` 确认可�
 
 ## Inspect evidence for one finding
 
-The v0.4.0 source adds **Evidence explorer** in the finding overview and the read-only `evidence` CLI and MCP tool. Check `capabilities` on an installed build. Use IDs from the selected project.
+[Evidentia v0.4.0](https://github.com/styayur/compoto/releases/tag/v0.4.0) adds **Evidence explorer** in the finding overview and the read-only `evidence` CLI and MCP tool. Check `capabilities` on an installed build. Use IDs from the selected project.
 
 ```powershell
 '{"findingId":"<saved-id>"}' | & $cli evidence $db $root
@@ -91,7 +91,7 @@ The model records positive reproductions and pairs of target coverage and negati
 
 ### 核对单条发现的证据
 
-v0.4.0 源码在发现概览中加入“证据浏览”，CLI 和 MCP 通过只读 `evidence` 工具提供同一能力。先传入当前项目的 `findingId`，可选填另一次扫描的 `scanRunId`。规则、位置、符号、路径步骤、调用、调查记录是否存在及版本来自已保存记录。结果元数据摘要仅涵盖已脱敏的属性，不能验证来源。完全相同的重复记录在撤销选项中只出现一次。
+v0.4.0 在发现概览中加入“证据浏览”，CLI 和 MCP 通过只读 `evidence` 工具提供同一能力。先传入当前项目的 `findingId`，可选填另一次扫描的 `scanRunId`。规则、位置、符号、路径步骤、调用、调查记录是否存在及版本来自已保存记录。结果元数据摘要仅涵盖已脱敏的属性，不能验证来源。完全相同的重复记录在撤销选项中只出现一次。
 
 可选的 `facts` 必须与返回的 `claim` 范围、对象、版本和摘要相符。时间为 UTC Unix 秒。只有有效、完整且满足全部前置条件的记录才能参与推理。`withdraw` 仅在本次请求中模拟撤销，并按剩余证据重新核算。供应链材料放在 `documents` 中，独立展示。最多 32 条事实、16 次撤销、8 份材料、128 个路径步骤。结果不证明生产环境安全，来源名称也不能证明独立性。不会自动改动分诊。
 
