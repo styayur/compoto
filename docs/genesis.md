@@ -95,6 +95,28 @@ v0.4.0 在发现概览中加入“证据浏览”，CLI 和 MCP 通过只读 `ev
 
 可选的 `facts` 必须与返回的 `claim` 范围、对象、版本和摘要相符。时间为 UTC Unix 秒。只有有效、完整且满足全部前置条件的记录才能参与推理。`withdraw` 仅在本次请求中模拟撤销，并按剩余证据重新核算。供应链材料放在 `documents` 中，独立展示。最多 32 条事实、16 次撤销、8 份材料、128 个路径步骤。结果不证明生产环境安全，来源名称也不能证明独立性。不会自动改动分诊。
 
+## Compare local authorization conditions
+
+The v0.5.0 source adds the optional `equivalence` analyzer. Check the installed CLI's `capabilities` or MCP `tools/list`. Build the headless CLI with `--no-default-features` to omit the analyzer. Use **Remediation verification** on a finding to inspect the same local calculation. No source file, code, database write or scanner execution is requested by the expression language.
+
+```powershell
+'{"before":["var","member"],"after":["and",["var","member"],["var","approved"]],"forbidden":["not",["var","approved"]],"checks":[{"values":{"member":true,"approved":true},"expected":true}]}' | & $cli equivalence $db $root
+```
+
+This example removes one forbidden authorization and retains the assignment in the regression check. Only use a faithful transcription of a guard you are authorized to examine. Use opaque Boolean variable names without credentials or personal information. Equality here concerns the supplied model alone.
+
+- Use JSON booleans, `["var","name"]`, `["not",expression]`, `["and",left,right]` or `["or",left,right]`. Each nonempty name has up to 48 ASCII letters, digits or underscores. Variables are independent, immutable, two-valued inputs. Every branch is validated. Evaluation short-circuits. No strings as expressions, arithmetic, overflow, implicit conversions, side effects or calls. There are no host-language rewrites or implicit external constraints.
+- Supply `before`, `after` and optionally `forbidden`, a predicate denoting environments in which granting access is undesirable. Optional `checks` use complete Boolean assignments and expected decisions. The comparison covers every assignment, including all target cases. A change outside the target is reported separately. No target conclusion is possible without a forbidden predicate. Even a complete result never closes a finding.
+- Optional `context` takes exactly `findingId` and `scanRunId` to inspect historical identity, affected observations and a recorded rescan in the same project. A matching report does not establish a binding to the supplied expressions. If the context is inconsistent or exceeds a budget, the combined request fails. No scanner, shell, solver or project code runs.
+- At most 12 variables, 512 AST nodes across all expressions, depth 32, one million node visits and 250 ms of cooperative computation. `steps` and `deadlineMs` can reduce those limits. Up to 32 regression checks are accepted. CLI and MCP requests are capped at 16 KiB including the envelope. The research executable has a separate 64 KiB ceiling. Timeout, unsupported semantics, missing evidence or exhaustion give no positive proof.
+- Use unique field names in each JSON object. Parsed JSON is the source, so compare its digests with the model you intended. The JSON result records the analyzer, rules, model, budgets, input digests, both expressions' truth tables and any distinguishing assignment. Digests cover serialized JSON projections, not the original source files. Save stdout or copy the details for review. The [benchmark and negative results](../benchmarks/cqb/RESULTS.md) compare the same bounded language with structural matching and an optional offline solver.
+
+### 局部权限条件核对
+
+v0.5.0 源码中的可选 `equivalence` 工具和“修复验证”只接受布尔常量、不可变变量、非、短路与和短路或。示例把授权条件从“成员”收紧为“成员且获批”。禁止场景下的授权减少一项，示例回归用例仍满足。分析覆盖全部赋值，只能说明所给模型的差异。禁止场景外的变化单独记录。
+
+最多 12 个变量、512 个节点、深度 32、100 万次节点求值和 250 毫秒。可附带 32 个回归检查和一个已保存的扫描上下文。调用、算术、整数溢出、类型转换和副作用均不支持。超时、预算耗尽或证据不足会返回未知。表达式与实际源码的对应、目标范围、复扫覆盖和测试来源仍需人工核实。同一 JSON 对象内字段名应唯一，输入按解析后的结构计算。保存 JSON 可复查规则、输入摘要、真值表和反例。分析不会写入处置结果。
+
 ## 中文操作要点
 
 Compoto 的 Windows 标识为 `dev.styayur.compoto`。保留 DSW 原始安装和数据，关闭两个程序，先备份原配置目录，再用上方迁移命令写入全新目录。新目录内的 `dsw-backup.db` 是迁移前快照，`workspace.db` 是工作副本。失败时保留现场，用快照和另一空目录重试。回退到 DSW 时使用原目录。不要将工作副本交给旧程序。

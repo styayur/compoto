@@ -35,7 +35,7 @@ fn run(args: &[String]) -> Result<Option<Value>, &'static str> {
                 .map_err(|_| "transport_failed")?;
             Ok(None)
         }
-        "findings" | "identity" | "continuity" | "evidence" | "add_note" => {
+        "findings" | "identity" | "continuity" | "evidence" | "equivalence" | "add_note" => {
             let mut bytes = Vec::new();
             io::stdin()
                 .take(16_385)
@@ -61,7 +61,7 @@ fn main() -> ExitCode {
         args.first().map(String::as_str),
         Some("--help" | "-h") | None
     ) {
-        println!("Compoto {}\ncompoto-cli capabilities|findings|identity|continuity|evidence|add_note|mcp DATABASE WORKSPACE [--allow-note]\ncompoto-cli migrate-dsw SOURCE_DB FRESH_DIRECTORY --allow-write\nSupply findings, identity, continuity, evidence and add_note arguments as JSON on stdin. MCP uses stdio.",env!("CARGO_PKG_VERSION"));
+        println!("Compoto {}\ncompoto-cli capabilities|findings|identity|continuity|evidence{}|add_note|mcp DATABASE WORKSPACE [--allow-note]\ncompoto-cli migrate-dsw SOURCE_DB FRESH_DIRECTORY --allow-write\nSupply findings, identity, continuity, evidence and add_note arguments as JSON on stdin. MCP uses stdio.{}",env!("CARGO_PKG_VERSION"),if cfg!(feature="equivalence"){"|equivalence"}else{""},if cfg!(feature="equivalence"){" Equivalence accepts a bounded pair of Boolean trees on stdin."}else{""});
         return ExitCode::SUCCESS;
     }
     match run(&args) {

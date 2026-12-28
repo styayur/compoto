@@ -74,6 +74,12 @@ The read-only [evidence tool](genesis.md#inspect-evidence-for-one-finding) build
 
 Support and refutation are checked separately. Expiry, scope, revision, completeness and withdrawn prerequisites can remove eligibility. A negative needs target coverage and a negative regression from distinct declared producers. These labels cannot authenticate independence. External [supply-chain documents](../benchmarks/ceb/SUPPLY.md) remain advisory. A matching package cannot establish function reachability. See [CEB results](../benchmarks/ceb/RESULTS.md).
 
+## Local authorization models in v0.5.0
+
+The optional [equivalence analyzer](genesis.md#compare-local-authorization-conditions) evaluates two explicit JSON expressions over a shared ordered set of Boolean variables. Only complete truth tables can establish equality. Distinguishing assignments, differences in the forbidden region, changes elsewhere and regression outcomes are separate records. A budget for node visits and a cooperative deadline bound the analysis. Unsupported expressions and exhausted budgets provide no positive result.
+
+A request may also inspect an existing finding and a recorded scan under the same workspace scope. The caller must establish the connection between expressions and real code. The analyzer cannot execute the expressions as host code or update triage. Disable default features for a headless build without the analyzer. The [CQB study](../benchmarks/cqb/RESULTS.md) compares complete evaluation with structural matching and an optional research solver.
+
 ## Query and UI boundaries
 
 The v0.3.0 source also keeps up to one unfiltered summary page on a database connection. A hit requires the same project and run filter, offset and limit, a pinned SQLite read snapshot, unchanged local and external write counters and an age below 30 seconds. Entries with investigation notes or more than 256 KiB of estimated item storage are excluded. The entry is replaced lazily, so expiration limits reuse and does not promise memory erasure. Filtered searches bypass it. Raw findings, source files and search text never enter this cache.

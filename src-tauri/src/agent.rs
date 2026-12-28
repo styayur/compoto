@@ -128,6 +128,22 @@ impl Session {
                     "properties":{"format":{"enum":["spdx23","cyclonedx16","osv","epss","slsa1"]},"source":{"type":"string"},"payload":{"type":"object"}}}}
             }}
         }));
+        #[cfg(feature="equivalence")]
+        tools.push(json!({
+            "name":"equivalence","description":"Compare two pure Boolean trees under explicit limits. Use JSON booleans or arrays [var,name], [not,x], [and,x,y], [or,x,y] with quoted operators. No source reads or scanner runs. No disposition authority.",
+            "annotations":{"readOnlyHint":true},
+            "inputSchema":{"type":"object","additionalProperties":false,"required":["before","after"],"properties":{
+                "before":{"type":["boolean","array"]},"after":{"type":["boolean","array"]},
+                "forbidden":{"type":["boolean","array"]},"steps":{"type":"integer","minimum":0,"maximum":1000000},
+                "deadlineMs":{"type":"integer","minimum":0,"maximum":250},
+                "checks":{"type":"array","maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["values","expected"],
+                    "properties":{"values":{"type":"object","additionalProperties":{"type":"boolean"}},"expected":{"type":"boolean"}}}},
+                "context":{"type":"object","additionalProperties":false,"required":["findingId","scanRunId"],"properties":{
+                    "findingId":{"type":"string","minLength":1,"maxLength":128},
+                    "scanRunId":{"type":"string","minLength":1,"maxLength":128}
+                }}
+            }}
+        }));
         if self.allow_note {
             tools.push(json!({
                 "name":"add_note", "description":"Set the first note on one finding identity. Existing notes are protected.",
@@ -254,6 +270,8 @@ impl Session {
                     crate::continuity::inspect(&self.db, &self.project, a, &mut self.continuity)
                 }),
             "evidence" => crate::evidence::inspect(&self.db, &self.project, args),
+            #[cfg(feature = "equivalence")]
+            "equivalence" => crate::equivalence::inspect(&self.db, &self.project, args),
             "add_note" if self.allow_note => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| self.note(a)),

@@ -79,6 +79,45 @@ describe("investigation workflow", () => {
     expect(inspect).toHaveBeenLastCalledWith("p", { findingId: "f", facts: [{ id: "u1" }], withdraw: ["u1"] });
     expect(triage).not.toHaveBeenCalled();
   });
+  it("reports a modeled counterexample and removes it after a timeout", async () => {
+    vi.spyOn(api, "getFinding").mockResolvedValue(finding);
+    vi.spyOn(api, "findingNavigation").mockResolvedValue({ total: 1, position: 1 });
+    vi.spyOn(api, "readSource").mockResolvedValue({ path: row.filePath, absolutePath: "/workspace/src/a.ts", content: "query(input)", language: "typescript", size: 12, truncated: false });
+    const triage = vi.spyOn(api, "updateTriage");
+    vi.spyOn(api, "guardComparisonAvailable").mockResolvedValue(true);
+    const compare = vi.spyOn(api, "compareGuards").mockResolvedValueOnce({
+      assignments: 4, history: null, canClose: false,
+      result: { status: "not_equivalent", differences: 1, forbiddenGrants: [1, 0], counterexample: { member: true, approved: false } },
+      review: { status: "removed_in_model", failed: 0, regressionChecks: [{}] },
+    }).mockResolvedValueOnce({ assignments: 0, history: null, canClose: false, result: { status: "unknown", reason: "timeout" } });
+    const user = userEvent.setup();
+    mount("/workspace/p/findings/f");
+    await user.click(await screen.findByText("Remediation verification"));
+    await user.click(await screen.findByRole("button", { name: "Load synthetic example" }));
+    expect(compare).not.toHaveBeenCalled();
+    const go = screen.getByRole("button", { name: "Compare conditions" });
+    await user.click(go);
+    expect(await screen.findByText("Behavior differs under this model")).toBeVisible();
+    expect(screen.getByText("Counterexample")).toBeVisible();
+    expect(screen.getByText("1 → 0")).toBeVisible();
+    expect(compare).toHaveBeenCalledWith("p", expect.objectContaining({ before: ["var", "member"] }));
+    await user.click(go);
+    expect(await screen.findByText("timeout")).toBeVisible();
+    expect(screen.getByText("Time ran out before the check finished.")).toBeVisible();
+    render(<LanguageSwitch />);
+    await user.click(screen.getByRole("button", { name: "简体中文" }));
+    try {
+      expect(screen.getByText("未知")).toBeVisible();
+      expect(screen.getByText("计算超时，未完成验证。")).toBeVisible();
+      expect(screen.getByText("研判")).toBeInTheDocument();
+      expect(screen.queryByText("反例")).not.toBeInTheDocument();
+      expect(compare).toHaveBeenCalledTimes(2);
+    } finally {
+      await user.click(screen.getByRole("button", { name: "English" }));
+    }
+    expect(screen.queryByText("Counterexample")).not.toBeInTheDocument();
+    expect(triage).not.toHaveBeenCalled();
+  });
   it("only compares on request and never changes risk when following candidates", async () => {
     vi.spyOn(api, "getFinding").mockResolvedValue(finding);
     vi.spyOn(api, "findingNavigation").mockResolvedValue({ total: 1, position: 1 });

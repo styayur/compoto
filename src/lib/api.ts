@@ -64,6 +64,21 @@ export const api = {
       };
       canClose: false;
     }>("inspect_evidence", { projectId, request }),
+  guardComparisonAvailable: () => invoke<boolean>("guard_comparison_available"),
+  compareGuards: (projectId: string, request: Record<string, unknown>) =>
+    invoke<{
+      assignments: number;
+      result: {
+        status: "equivalent" | "not_equivalent" | "unknown";
+        reason?: string;
+        differences?: number;
+        counterexample?: Record<string, unknown>;
+        forbiddenGrants?: number[];
+      };
+      review?: { status: string; failed: number; regressionChecks: unknown[] } | null;
+      history: Record<string, unknown> | null;
+      canClose: false;
+    }>("compare_guards", { projectId, request }),
   getFinding: (findingId: string) => invoke<Finding>("get_finding", { findingId }),
   updateTriage: (findingId: string, status: string, note?: string) => invoke<Finding>("update_triage", { update: { findingId, status, note } }),
   dashboard: (projectId: string) => invoke<DashboardSummary>("dashboard", { projectId }),

@@ -1,6 +1,6 @@
 [package]
 name = "compoto"
-version = "0.4.0"
+version = "0.5.0"
 default-run = "compoto"
 description = "Local-first security computation and evidence reasoning"
 authors = ["Developer Security Workspace contributors"]
@@ -25,7 +25,8 @@ path = "src/cli.rs"
 tauri-build = { version = "2", features = [], optional = true }
 
 [features]
-default = []
+default = ["equivalence"]
+equivalence = []
 desktop = ["dep:tauri-build", "dep:tracing-subscriber", "dep:tauri", "dep:tauri-plugin-dialog", "dep:tauri-plugin-opener"]
 
 [dependencies]

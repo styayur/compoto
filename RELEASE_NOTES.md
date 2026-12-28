@@ -1,3 +1,17 @@
+# Compoto v0.5.0 · Equivalence
+
+Use **Remediation verification** on a finding or the read-only `equivalence` tool through the CLI or MCP. Compare two pure Boolean permission checks. Inspect a distinguishing assignment, changes outside the target, regression results and the recorded scan context. The headless CLI can omit this module with `--no-default-features`.
+
+Only Boolean constants, immutable variables, negation and short-circuit conjunction and disjunction are supported. The limits include 12 variables, 512 nodes, depth 32, one million node visits and a 250 ms cooperative deadline. A timeout, an unsupported operation or incomplete evidence cannot prove equivalence. Results describe a user-supplied model. They cannot prove that the deployed code is safe or that a finding may be closed.
+
+[Operator guide](https://github.com/styayur/compoto/blob/v0.5.0/docs/genesis.md#compare-local-authorization-conditions) · [CQB benchmark](https://github.com/styayur/compoto/blob/v0.5.0/benchmarks/cqb/RESULTS.md) · [Architecture](https://github.com/styayur/compoto/blob/v0.5.0/docs/architecture.md)
+
+Back up the database before upgrading Evidentia v0.4.0. Compoto keeps the installation ID and schema 2. DSW requires explicit migration. Verify the checksums, GitHub provenance and pinned self-signed Authenticode certificate. The certificate has no public CA trust or timestamp. Keep LICENSE and THIRD_PARTY_NOTICES.txt with the CLI. [Corresponding source](https://github.com/styayur/compoto/tree/v0.5.0) · [Release verification](https://github.com/styayur/compoto/blob/v0.5.0/docs/release.md)
+
+## 中文
+
+在发现详情打开“修复验证”，或用 CLI 和 MCP 的只读 `equivalence` 工具比较两个布尔权限条件。可核对反例、目标外的行为变化、回归检查及历史扫描。仅支持布尔常量、不可变变量、非、短路与和短路或。最多 12 个变量。资源不足、超时或语义不支持时保留未知。结论仅适用于输入的模型，不能证明运行中的代码已修复。 升级前请备份数据库，核验校验和、构建来源和自签名证书。该证书无公开 CA 信任和时间戳。请随独立 CLI 保留许可证与第三方声明。
+
 # Compoto v0.4.0 · Evidentia
 
 Open **Evidence explorer** on a finding or use the read-only `evidence` tool through the CLI and MCP. Inspect recorded origins and call steps. Withdraw a fact in the preview to check which conclusions lose support. The saved investigation stays unchanged.
