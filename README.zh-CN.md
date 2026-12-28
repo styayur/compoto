@@ -4,9 +4,9 @@
 
 [Windows x64 与 CLI](https://github.com/styayur/compoto/releases/latest) · [第三方声明](THIRD_PARTY_NOTICES.txt)
 
-[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) 包含 opener 补丁、许可文本和构建来源证明。
+**[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** 在扫描对比、CLI 和 MCP 中加入[只读证据变更核对](docs/genesis.md#compare-recorded-evidence)。[CCB 结果](benchmarks/ccb/RESULTS.md) · [发行历史](https://github.com/styayur/compoto/releases) · [Windows 实测](docs/research/continuity-performance.md) · [发行核验](https://github.com/styayur/compoto/issues/81)
 
-**v0.3.0 源码构建** 在扫描对比、CLI 和 MCP 中加入[只读证据变更核对](docs/genesis.md#compare-recorded-evidence)。[CCB 结果](benchmarks/ccb/RESULTS.md) · [发行历史](https://github.com/styayur/compoto/releases)
+[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) 包含 opener 补丁、许可文本和构建来源证明。
 
 **[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** 在发现详情、CLI 和 MCP 中提供[只读身份比较](docs/identity.md)。请先备份再升级。[查看 388 次 CIB 对比与局限](benchmarks/cib/RESULTS.md) · [发行核验](https://github.com/styayur/compoto/issues/77)
 

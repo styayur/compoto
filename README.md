@@ -4,9 +4,9 @@
 
 [Windows x64 and CLI](https://github.com/styayur/compoto/releases/latest) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
-[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) includes the opener patch, license texts and build attestations.
+**[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** adds [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases) · [Windows measurements](docs/research/continuity-performance.md) · [Release verification](https://github.com/styayur/compoto/issues/81)
 
-**Source builds for v0.3.0** add [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases)
+[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) includes the opener patch, license texts and build attestations.
 
 **[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** adds [read-only comparisons](docs/identity.md) in the finding overview, CLI and MCP. Back up your workspace before upgrading. [388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md) · [Release verification](https://github.com/styayur/compoto/issues/77)
 
