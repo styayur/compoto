@@ -1,3 +1,13 @@
+# Compoto v0.2.1
+
+This patch updates the desktop opener dependency path for RUSTSEC-2026-0724 and includes license texts, attribution and change notices under `licenses/`. Windows users should back up their existing workspaces before upgrading from v0.2.0. No schema change. The publisher remains self-signed with no public CA trust or timestamp.
+
+[Corresponding source, patches and build configuration](https://github.com/styayur/compoto/tree/v0.2.1) · [Build and signature checks](https://github.com/styayur/compoto/blob/v0.2.1/docs/release.md) · [Notices](https://github.com/styayur/compoto/blob/v0.2.1/THIRD_PARTY_NOTICES.txt). Keep LICENSE and THIRD_PARTY_NOTICES.txt with the standalone CLI. Verify SHA256SUMS.txt and GitHub provenance before use.
+
+此补丁更新桌面 opener 依赖链，安装目录下的 licenses 包含原始许可、署名和补丁说明。请先备份，再从 v0.2.0 升级。数据库结构不变。签名沿用自签名证书，无公开 CA 信任和时间戳。单独使用 CLI 时请保留随附的许可和第三方声明。
+
+## Previous releases
+
 # Compoto v0.2.0 · Identity
 
 Open **Identity history** in a finding overview or call the new read-only CLI and MCP tool `identity` with a recorded finding and scan run in the selected workspace. A candidate can explain a move, a rename or simple formatting changes. Comparing observations cannot transfer notes, accepted risk or closure. Only an identical stored occurrence is verified.

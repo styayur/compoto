@@ -1,6 +1,6 @@
 # Third-Party Licenses
 
-This inventory is provided for the Preview release foundation. Build artifacts also include transitive dependencies whose license metadata is available from their packages.
+The tables summarize selected dependencies. See [the Windows notice collection](THIRD_PARTY_NOTICES.txt) for versioned source links, the Monaco change and full upstream terms, including the Lucide and Feather notices. The Windows build also carries the opener patch record and its two licenses.
 
 ## JavaScript and frontend
 
@@ -11,7 +11,7 @@ This inventory is provided for the Preview release foundation. Build artifacts a
 | TypeScript | Apache-2.0 | Type system |
 | Tailwind CSS | MIT | Styling |
 | Radix UI primitives | MIT | Accessible UI primitives |
-| Lucide | ISC | Icons |
+| Lucide | ISC and retained upstream terms | Icons |
 | Monaco Editor | MIT | Source and JSON viewer |
 | TanStack Query | MIT | Server-state synchronization |
 | TanStack Virtual | MIT | Virtualized lists |
