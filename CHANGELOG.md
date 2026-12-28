@@ -5,6 +5,10 @@
 - Compare recorded evidence in two completed scans through one local read-only core. See the [operator guide](docs/genesis.md#compare-recorded-evidence) for limits and interpretation.
 - Retain schema 2, explicit DSW migration and all existing scanner modes. The previous public installer is checked before upgrade.
 
+## 0.2.1
+
+Ship Windows notices with the opener backport, sign both products, and attest release subjects.
+
 ## Compoto 0.2.0 · Identity
 
 - Added [read-only candidate history](docs/identity.md) on desktop, CLI and MCP, optimized repeated page queries and retained the [performance comparisons](docs/research/identity-performance.md).

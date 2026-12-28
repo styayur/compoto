@@ -2,6 +2,10 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
+[Windows x64 与 CLI](https://github.com/styayur/compoto/releases/latest) · [第三方声明](THIRD_PARTY_NOTICES.txt)
+
+[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) 包含 opener 补丁、许可文本和构建来源证明。
+
 **v0.3.0 源码构建** 在扫描对比、CLI 和 MCP 中加入[只读证据变更核对](docs/genesis.md#compare-recorded-evidence)。[CCB 结果](benchmarks/ccb/RESULTS.md) · [发行历史](https://github.com/styayur/compoto/releases)
 
 **[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** 在发现详情、CLI 和 MCP 中提供[只读身份比较](docs/identity.md)。请先备份再升级。[查看 388 次 CIB 对比与局限](benchmarks/cib/RESULTS.md) · [发行核验](https://github.com/styayur/compoto/issues/77)
@@ -22,7 +26,7 @@
 
 从 [Releases](https://github.com/styayur/compoto/releases) 下载 Windows x64 NSIS 安装器、校验和及公开证书。需要 Windows 10/11 和 WebView2。Compoto 使用自签名 Authenticode，不提供公有 CA 信任、时间戳或消除 SmartScreen 的保证；不要自动导入根证书。按[签名与校验说明](docs/release.md)核验下载。
 
-[下载 Windows x64 安装器与独立 CLI](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [Genesis 性能实测](docs/research/genesis-performance.md) · [Identity 性能实测](docs/research/identity-performance.md)
+[Genesis 性能实测](docs/research/genesis-performance.md) · [Identity 性能实测](docs/research/identity-performance.md)
 
 ## 第一次调查
 

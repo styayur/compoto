@@ -12,3 +12,11 @@ security/glib-regression/LICENSE-APACHE-2.0 -text
 /benchmarks/cib/results/** text eol=lf
 /benchmarks/ccb/results/** text eol=lf
 /src-tauri/src/continuity/graph.rs text eol=lf
+
+# Hash installed resources against the source blobs across platforms.
+/LICENSE -text
+/NOTICE.md -text
+/THIRD_PARTY_LICENSES.md text eol=lf
+/THIRD_PARTY_NOTICES.txt text eol=lf
+/vendor/tauri-plugin-opener/LICENSE* text eol=lf
+/pnpm-lock.yaml text eol=lf

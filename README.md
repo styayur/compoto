@@ -2,6 +2,10 @@
 
 **Local-first security computation and evidence reasoning.** · [Compoto](https://styayur.github.io/compoto/)
 
+[Windows x64 and CLI](https://github.com/styayur/compoto/releases/latest) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
+
+[v0.2.1](https://github.com/styayur/compoto/releases/tag/v0.2.1) includes the opener patch, license texts and build attestations.
+
 **Source builds for v0.3.0** add [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases)
 
 **[Compoto v0.2.0 · Identity](https://github.com/styayur/compoto/releases/tag/v0.2.0)** adds [read-only comparisons](docs/identity.md) in the finding overview, CLI and MCP. Back up your workspace before upgrading. [388 CIB comparisons and limitations](benchmarks/cib/RESULTS.md) · [Release verification](https://github.com/styayur/compoto/issues/77)
@@ -12,7 +16,7 @@ Investigate SARIF findings on Windows. Follow a trace across source files, compa
 
 [简体中文](README.zh-CN.md) · [DSW v1.0.1](https://github.com/styayur/compoto/releases/tag/v1.0.1) · [Architecture](docs/architecture.md) · [Demo](docs/demo-workspace.md) · [Discussions](https://github.com/styayur/compoto/discussions)
 
-[Windows x64 and CLI](https://github.com/styayur/compoto/releases/tag/v0.2.0) · [Genesis measurements](docs/research/genesis-performance.md) · [Identity measurements](docs/research/identity-performance.md)
+[Genesis measurements](docs/research/genesis-performance.md) · [Identity measurements](docs/research/identity-performance.md)
 [![build](https://github.com/styayur/compoto/actions/workflows/ci.yml/badge.svg)](https://github.com/styayur/compoto/actions/workflows/ci.yml)
 [![license: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 

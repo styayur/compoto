@@ -36,6 +36,15 @@
     "targets": [
       "nsis"
     ],
+    "resources": {
+      "../LICENSE": "licenses/AGPL-3.0-only.txt",
+      "../THIRD_PARTY_NOTICES.txt": "licenses/THIRD_PARTY_NOTICES.txt",
+      "../NOTICE.md": "licenses/NOTICE.md",
+      "../THIRD_PARTY_LICENSES.md": "licenses/THIRD_PARTY_LICENSES.md",
+      "../vendor/tauri-plugin-opener/LICENSE_MIT": "licenses/tauri-plugin-opener/LICENSE_MIT",
+      "../vendor/tauri-plugin-opener/LICENSE_APACHE-2.0": "licenses/tauri-plugin-opener/LICENSE_APACHE-2.0",
+      "../security/opener-backport.md": "licenses/tauri-plugin-opener/changes.md"
+    },
     "category": "DeveloperTool",
     "shortDescription": "Local-first security computation and evidence reasoning",
     "longDescription": "Compoto is a local-first desktop client for scanning, exploring, tracing, and triaging security findings.",
