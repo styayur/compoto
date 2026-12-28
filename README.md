@@ -4,7 +4,7 @@
 
 [Windows x64 and CLI](https://github.com/styayur/compoto/releases/latest) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
 
-**Source builds for v0.4.0** add a [read-only evidence explorer](docs/genesis.md#inspect-evidence-for-one-finding) to findings, CLI and MCP. Preview how withdrawing a fact changes support. [CEB results](benchmarks/ceb/RESULTS.md)
+**[Compoto v0.4.0 · Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0)** adds a [read-only evidence explorer](docs/genesis.md#inspect-evidence-for-one-finding) to findings, CLI and MCP. Preview how withdrawing a fact changes support. [CEB results](benchmarks/ceb/RESULTS.md) · [Windows measurements](docs/research/evidentia-performance.md) · [Release verification](https://github.com/styayur/compoto/issues/89)
 
 **[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** adds [read-only evidence changes](docs/genesis.md#compare-recorded-evidence) in Scan comparison, CLI and MCP. [CCB results](benchmarks/ccb/RESULTS.md) · [Release history](https://github.com/styayur/compoto/releases) · [Windows measurements](docs/research/continuity-performance.md) · [Release verification](https://github.com/styayur/compoto/issues/81)
 
