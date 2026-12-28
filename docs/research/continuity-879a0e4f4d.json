@@ -1,0 +1,176 @@
+{
+  "build": {
+    "revision": "879a0e4f4ddc35cdbfb41c82884f4c8659fdd17f",
+    "testExeSha256": "DB239BFA6B0C1579ECA1A232D6C24C56CF727BC925E471B55D214EA5EA5ECB2A",
+    "startedUtc": "2026-12-27T03:34:21.8761228Z",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.15.2",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+    "buildCommand": "cargo test --locked --lib --manifest-path src-tauri/Cargo.toml --no-run --message-format=json"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "50abc62185bcdaf2846d9b8369f088a0ea11d08aeec7253b81f35caa2ab63713",
+        "limit": 536870912,
+        "wallSeconds": 477.179,
+        "peakWorkingSet": 72495104,
+        "peakCommit": 51634176,
+        "jobPeak": 51634176,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          81,
+          37
+        ],
+        "pageSamplesUs": [
+          730,
+          1705,
+          1231,
+          448,
+          331,
+          301,
+          497,
+          574,
+          333,
+          403,
+          373,
+          290,
+          274,
+          191,
+          299,
+          268,
+          287,
+          254,
+          270,
+          188
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "094db2e1b1f6a06f86c0ac75e8e8768ad67f88a5c044014ebabbf2ff23609b01",
+        "limit": 536870912,
+        "wallSeconds": 352.296,
+        "peakWorkingSet": 63262720,
+        "peakCommit": 51027968,
+        "jobPeak": 51027968,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          41,
+          50
+        ],
+        "pageSamplesUs": [
+          339,
+          383,
+          259,
+          255,
+          371,
+          674,
+          532,
+          396,
+          796,
+          346,
+          487,
+          2517,
+          283,
+          380,
+          429,
+          448,
+          533,
+          537,
+          389,
+          334
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "809531aaab1b628c4a76a10805d323a23f796eb415a42737224a13d538e59399",
+        "limit": 536870912,
+        "wallSeconds": 281.661,
+        "peakWorkingSet": 63119360,
+        "peakCommit": 50991104,
+        "jobPeak": 50991104,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          20,
+          41
+        ],
+        "pageSamplesUs": [
+          284,
+          90,
+          118,
+          95,
+          106,
+          131,
+          140,
+          111,
+          105,
+          119,
+          306,
+          308,
+          292,
+          395,
+          223,
+          221,
+          224,
+          142,
+          308,
+          270
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 352.296,
+    "workingSet": 63262720,
+    "p95us": 796,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 472.551,
+    "workingSet": 64028672,
+    "p95us": 3564
+  },
+  "ratios": {
+    "seconds": 0.7455195312252011,
+    "workingSet": 0.9880373592630501,
+    "p95us": 0.22334455667789002
+  },
+  "withinLimits": true
+}
