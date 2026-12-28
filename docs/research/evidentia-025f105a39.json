@@ -1,0 +1,176 @@
+{
+  "build": {
+    "revision": "025f105a39a41c610d057a7e65be4e71e6924c80",
+    "testExeSha256": "E523A734E00D35DA20F7801B28D6E9D6549DA55B09876C71A61293B6CB8E2A0D",
+    "startedUtc": "2026-12-28T06:25:18.3378918Z",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.15.2",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+    "buildCommand": "cargo test --locked --lib --manifest-path src-tauri/Cargo.toml --no-run --message-format=json"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "0d902569cca020e0a23a4ec96d4774b659ca604c26788ca15c91c009c0d3642d",
+        "limit": 536870912,
+        "wallSeconds": 159.79,
+        "peakWorkingSet": 72585216,
+        "peakCommit": 51318784,
+        "jobPeak": 51318784,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          21,
+          20
+        ],
+        "pageSamplesUs": [
+          181,
+          86,
+          91,
+          169,
+          79,
+          53,
+          51,
+          449,
+          93,
+          52,
+          134,
+          272,
+          151,
+          71,
+          211,
+          139,
+          89,
+          67,
+          120,
+          113
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "fa8a4777d96918766cbbd322eadb3155118fc79b100668f859bdb99125215cdd",
+        "limit": 536870912,
+        "wallSeconds": 156.827,
+        "peakWorkingSet": 63520768,
+        "peakCommit": 51290112,
+        "jobPeak": 51290112,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          22,
+          20
+        ],
+        "pageSamplesUs": [
+          166,
+          431,
+          76,
+          55,
+          154,
+          107,
+          53,
+          107,
+          505,
+          151,
+          178,
+          62,
+          69,
+          57,
+          89,
+          87,
+          53,
+          49,
+          69,
+          150
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "f35d2af7ddac3f97b865c2f6687a8d6630f7b0972350a649cdad94c70dbb42b5",
+        "limit": 536870912,
+        "wallSeconds": 155.011,
+        "peakWorkingSet": 63873024,
+        "peakCommit": 51847168,
+        "jobPeak": 51847168,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          22,
+          20
+        ],
+        "pageSamplesUs": [
+          136,
+          165,
+          84,
+          65,
+          54,
+          109,
+          95,
+          58,
+          53,
+          86,
+          146,
+          174,
+          135,
+          63,
+          57,
+          265,
+          87,
+          85,
+          68,
+          198
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 156.827,
+    "workingSet": 63873024,
+    "p95us": 272,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 172.799,
+    "workingSet": 63426560,
+    "p95us": 275
+  },
+  "ratios": {
+    "seconds": 0.9075689095423005,
+    "workingSet": 1.0070390700678076,
+    "p95us": 0.9890909090909091
+  },
+  "withinLimits": true
+}

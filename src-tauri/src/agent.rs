@@ -108,6 +108,26 @@ impl Session {
             "scanRunId":{"type":"string","minLength":1,"maxLength":128}
           }}
         }));
+        tools.push(json!({
+            "name":"evidence","description":"Read a saved occurrence, check local evidence and simulate withdrawals. Claims and document metadata are unverified. Never change triage.",
+            "annotations":{"readOnlyHint":true},
+            "inputSchema":{"type":"object","additionalProperties":false,"required":["findingId"],"properties":{
+                "findingId":{"type":"string","minLength":1,"maxLength":128},
+                "scanRunId":{"type":"string","minLength":1,"maxLength":128},
+                "facts":{"type":"array","maxItems":32,"items":{"type":"object","additionalProperties":false,
+                    "required":["id"],"properties":{
+                        "id":{"type":"string","pattern":"^u[0-9]{1,6}$"},"subject":{"type":"string"},
+                        "revision":{"type":"string"},"digest":{"type":"string"},"scope":{"type":"string"},
+                        "producer":{"type":"string","pattern":"^p[0-9]{1,6}$"},
+                        "kind":{"enum":["reproduced","target_covered","negative_regression","test","review","proposed_fix","reachability"]},
+                        "seen":{"type":"integer","minimum":0},"until":{"type":"integer","minimum":0},
+                        "complete":{"type":"boolean"},"requires":{"type":"array","maxItems":31,"items":{"type":"string"}}
+                    }}},
+                "withdraw":{"type":"array","maxItems":16,"items":{"type":"string"}},
+                "documents":{"type":"array","maxItems":8,"items":{"type":"object","required":["format","source","payload"],
+                    "properties":{"format":{"enum":["spdx23","cyclonedx16","osv","epss","slsa1"]},"source":{"type":"string"},"payload":{"type":"object"}}}}
+            }}
+        }));
         if self.allow_note {
             tools.push(json!({
                 "name":"add_note", "description":"Set the first note on one finding identity. Existing notes are protected.",
@@ -233,6 +253,7 @@ impl Session {
                 .and_then(|a| {
                     crate::continuity::inspect(&self.db, &self.project, a, &mut self.continuity)
                 }),
+            "evidence" => crate::evidence::inspect(&self.db, &self.project, args),
             "add_note" if self.allow_note => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| self.note(a)),

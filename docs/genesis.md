@@ -70,6 +70,31 @@ v0.3.0 加入此功能，v0.2.1 不包含它。先用 `capabilities` 确认可�
 
 切换版本后应重新打开项目。提交号来自打开项目时记录的 HEAD，旧的短提交号或缺失值显示为未知。报告来源和覆盖范围未获独立验证。定位、符号和证据变更可能重叠。每个结果均经全量重算核对。工具不会启动扫描、读取源码或改变分诊。未再检出不能证明修复成功。
 
+## Inspect evidence for one finding
+
+The v0.4.0 source adds **Evidence explorer** in the finding overview and the read-only `evidence` CLI and MCP tool. Check `capabilities` on an installed build. Use IDs from the selected project.
+
+```powershell
+'{"findingId":"<saved-id>"}' | & $cli evidence $db $root
+```
+
+The response includes digests of the recorded scanner rule, location and symbols, ordered thread steps, explicit calls, revision metadata and whether investigation notes exist. The optional result metadata digest covers redacted result properties only. Identical duplicate facts appear once in the withdrawal controls. Raw notes, paths, messages and source stay private. A step in a report cannot establish execution at runtime. To inspect another saved scan of the same project, add `scanRunId`. A missing observation or incomplete scan cannot establish a repair.
+
+The optional `facts` array lets you test a local claim. Use the `subject`, `revision`, `digest` and `scope` returned in `claim` only after independently checking that the evidence refers to that occurrence. Never copy them onto unrelated inputs. The digest describes saved observation data. A recorded workspace commit or run reference cannot authenticate source. For a known result you may also supply these fields on each fact.
+
+- Use a distinct `id` such as `u1` and a producer label such as `p1`. Each label takes one to six digits after its prefix. Set `seen` and `until` to UTC Unix seconds. The local clock must fall in [seen, until). Set `complete` only for complete evidence.
+- Use `kind` values `reproduced`, `target_covered`, `negative_regression`, `test`, `review`, `proposed_fix` or `reachability`. Optional `requires` lists prerequisite fact IDs. Each supplied fact also depends on the recorded observation. Incomplete, mismatched, expired and withdrawn evidence cannot support a conclusion.
+- Include `withdraw` with a list of fact IDs to compare the state before and after withdrawing them. This local calculation never edits history. Include the same withdrawals on subsequent calls if still applicable. A new request starts from its own inputs.
+- Pass up to eight explicitly supplied [supply-chain JSON projections](../benchmarks/ceb/SUPPLY.md) as `documents`. These claims remain separate from test evidence. They cannot establish installation, reachability or a verified build.
+
+The model records positive reproductions and pairs of target coverage and negative regression from different declared producers. Conflicting evidence remains contradictory. A verified local negative describes only the supplied model. Producer independence and local claims are unverified. Missing support remains unknown. No result changes triage. Use up to 32 facts, 16 withdrawals and 128 trace steps. The 16 KiB request limit includes metadata. Keep the original reports separately.
+
+### 核对单条发现的证据
+
+v0.4.0 源码在发现概览中加入“证据浏览”，CLI 和 MCP 通过只读 `evidence` 工具提供同一能力。先传入当前项目的 `findingId`，可选填另一次扫描的 `scanRunId`。规则、位置、符号、路径步骤、调用、调查记录是否存在及版本来自已保存记录。结果元数据摘要仅涵盖已脱敏的属性，不能验证来源。完全相同的重复记录在撤销选项中只出现一次。
+
+可选的 `facts` 必须与返回的 `claim` 范围、对象、版本和摘要相符。时间为 UTC Unix 秒。只有有效、完整且满足全部前置条件的记录才能参与推理。`withdraw` 仅在本次请求中模拟撤销，并按剩余证据重新核算。供应链材料放在 `documents` 中，独立展示。最多 32 条事实、16 次撤销、8 份材料、128 个路径步骤。结果不证明生产环境安全，来源名称也不能证明独立性。不会自动改动分诊。
+
 ## 中文操作要点
 
 Compoto 的 Windows 标识为 `dev.styayur.compoto`。保留 DSW 原始安装和数据，关闭两个程序，先备份原配置目录，再用上方迁移命令写入全新目录。新目录内的 `dsw-backup.db` 是迁移前快照，`workspace.db` 是工作副本。失败时保留现场，用快照和另一空目录重试。回退到 DSW 时使用原目录。不要将工作副本交给旧程序。

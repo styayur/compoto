@@ -71,7 +71,9 @@ fn scope_paging_and_first_note_are_enforced_by_the_process() {
     let f = Fixture::new();
     let caps = parse(f.run("capabilities", false, ""));
     assert_eq!(caps["readOnly"], true);
-    assert_eq!(caps["tools"].as_array().unwrap().len(), 3);
+    assert_eq!(caps["tools"].as_array().unwrap().len(), 4);
+    assert_eq!(caps["tools"][3]["name"], "evidence");
+    assert_eq!(caps["tools"][3]["annotations"]["readOnlyHint"], true);
     assert_eq!(caps["tools"][2]["name"], "continuity");
     assert_eq!(caps["tools"][2]["annotations"]["readOnlyHint"], true);
     assert_eq!(caps["tools"][0]["name"], "findings");
@@ -150,7 +152,8 @@ fn mcp_lifecycle_scoped_tools_and_budget() {
     assert_eq!(lines[1]["error"]["code"], -32002);
     assert_eq!(lines[2]["result"]["serverInfo"]["name"], "compoto");
     assert_eq!(lines[3]["id"], "discovery");
-    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 3);
+    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 4);
+    assert_eq!(lines[3]["result"]["tools"][3]["name"], "evidence");
     assert_eq!(lines[3]["result"]["tools"][2]["name"], "continuity");
     assert_eq!(lines[3]["result"]["tools"][1]["name"], "identity");
     assert_eq!(lines[4]["error"]["message"], "tool_unavailable");
@@ -223,8 +226,7 @@ fn identity_cli_and_mcp_do_not_cross_projects_or_accept_custom_evidence() {
     );
 }
 
-#[test]
-fn continuity_is_read_only_project_bound_and_reusable_only_after_validation() {
+fn recorded_runs() -> (Fixture, Connection) {
     let f = Fixture::new();
     let conn = Connection::open(f.0.path().join("test.db")).unwrap();
     conn.execute_batch("
@@ -251,6 +253,12 @@ fn continuity_is_read_only_project_bound_and_reusable_only_after_validation() {
             'scannerId',scanner_id,'ruleId',rule_id,'signature','sensitive'),
             provenance_json=json_object('scanRunId',scan_run_id,'scannerId',scanner_id);
     ").unwrap();
+    (f, conn)
+}
+
+#[test]
+fn continuity_is_read_only_project_bound_and_reusable_only_after_validation() {
+    let (f, conn) = recorded_runs();
     let args = json!({"baseScanRunId":"first","scanRunId":"third"});
     let delta = parse(f.run("continuity", false, &args.to_string()));
     assert!(delta["commit"].is_null());
@@ -296,6 +304,78 @@ fn continuity_is_read_only_project_bound_and_reusable_only_after_validation() {
         lines[2]["result"]["structuredContent"]["digest"],
         delta["baseDigest"]
     );
+    assert_eq!(
+        conn.query_row(
+            "SELECT count(*) FROM findings WHERE status<>'new' OR triage_note IS NOT NULL",
+            [],
+            |r| r.get::<_, i64>(0)
+        )
+        .unwrap(),
+        0
+    );
+}
+
+#[test]
+fn evidence_tools_accept_scoped_records_and_keep_user_assertions_separate() {
+    let (f, conn) = recorded_runs();
+    let body = json!({"findingId":"1","scanRunId":"third","documents":[{
+        "source":"local","format":"spdx23","payload":{"spdxVersion":"SPDX-2.3","packages":[{
+          "SPDXID":"SPDXRef-x","name":"sensitive_package","versionInfo":"1"}]}}]});
+    let answer = parse(f.run("evidence", false, &body.to_string()));
+    assert_eq!(answer["rescan"]["state"], "observed_again");
+    assert_eq!(answer["supply"]["edges"][0]["relation"], "component_listed");
+    assert_eq!(answer["supply"]["reachable"], "unknown");
+    assert_eq!(answer["proofs"]["after"]["state"], "unknown");
+    assert_eq!(answer["canClose"], false);
+    let mut extra = answer["claim"].clone();
+    extra.as_object_mut().unwrap().remove("now");
+    extra.as_object_mut().unwrap().extend(
+        json!({"id":"u1","producer":"p42","kind":"reproduced",
+        "complete":true,"seen":0,"until":4102444800_u64})
+        .as_object()
+        .unwrap()
+        .clone(),
+    );
+    let mut check = body.clone();
+    check["facts"] = json!([extra]);
+    check["withdraw"] = json!(["u1"]);
+    let requests=[
+        json!({"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"evidence","arguments":check},"id":2}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"evidence","arguments":{"findingId":"2"}},"id":3}),
+    ].into_iter().map(|v|format!("{v}\n")).collect::<String>();
+    let out = f.run("mcp", false, &requests);
+    assert!(out.status.success());
+    let stdout = String::from_utf8(out.stdout).unwrap();
+    for token in ["private.rs", "sensitive", "hidden"] {
+        assert!(!stdout.contains(token));
+    }
+    let lines: Vec<Value> = stdout
+        .lines()
+        .map(|s| serde_json::from_str(s).unwrap())
+        .collect();
+    let proof = &lines[1]["result"]["structuredContent"]["proofs"];
+    assert_eq!(proof["before"]["state"], "observed");
+    assert_eq!(proof["after"]["state"], "unknown");
+    assert_eq!(proof["recomputed"], true);
+    assert_eq!(lines[2]["result"]["isError"], true);
+    for bad in [
+        json!({"findingId":"1","scanRunId":"second"}),
+        json!({"findingId":"2"}),
+        json!({"findingId":"1","now":0}),
+        json!({"findingId":"1","facts":[{"id":"u1","kind":"verified"}]}),
+        json!({"findingId":"1","projectId":"two"}),
+        json!({"findingId":"1","documents":[{"source":"x","format":"shell","payload":{}}]}),
+        json!({"findingId":"1","close":true}),
+        json!({"findingId":"1","path":"private.rs"}),
+        json!({"findingId":"1","withdraw":["u1"]}),
+        json!({"findingId":"1","facts":vec![json!({"id":"u1"});33]}),
+    ] {
+        let out = f.run("evidence", true, &bad.to_string());
+        assert!(!out.status.success());
+        assert!(out.stdout.is_empty());
+    }
     assert_eq!(
         conn.query_row(
             "SELECT count(*) FROM findings WHERE status<>'new' OR triage_note IS NOT NULL",

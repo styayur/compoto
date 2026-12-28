@@ -52,6 +52,18 @@ export const api = {
       canClose: false;
       scannerInvoked: false;
     }>("inspect_continuity", { projectId, baseScanRunId, scanRunId }),
+  inspectEvidence: (projectId: string, request: Record<string, unknown>) =>
+    invoke<{
+      record: { recordedComplete: boolean; commit: string | null; line: number; symbolCount: number; trace: unknown[]; callSteps: number; hasInvestigationNote: boolean };
+      rescan: { state: "observed_again" | "not_observed" | "unknown" } | null;
+      supply: { edges: unknown[] } | null;
+      proofs: {
+        before: { state: "unknown" | "observed" | "verified_local_negative" | "contradicted" };
+        after: { state: "unknown" | "observed" | "verified_local_negative" | "contradicted" };
+        nodes: { id: string; kind: string | null; stale: boolean }[];
+      };
+      canClose: false;
+    }>("inspect_evidence", { projectId, request }),
   getFinding: (findingId: string) => invoke<Finding>("get_finding", { findingId }),
   updateTriage: (findingId: string, status: string, note?: string) => invoke<Finding>("update_triage", { update: { findingId, status, note } }),
   dashboard: (projectId: string) => invoke<DashboardSummary>("dashboard", { projectId }),

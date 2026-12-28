@@ -8,6 +8,7 @@ import { api } from "../lib/api";
 import { FindingsPage } from "./FindingsPage";
 import { FindingDetailPage } from "./FindingDetailPage";
 import { ScanDiffPage } from "./ScanDiffPage";
+import { LanguageSwitch } from "../lib/locale";
 import type { Finding, FindingListItem, Project, ScanDiff } from "../types/domain";
 
 vi.mock("../lib/monaco", () => ({}));
@@ -38,6 +39,45 @@ describe("investigation workflow", () => {
     await user.click(screen.getByRole("button", { name: "Confirm" }));
     await waitFor(() => expect(triage).toHaveBeenCalledWith("f", "confirmed", ""));
     expect(api.findingPage).toHaveBeenCalledWith(expect.objectContaining({ projectId: "p" }), 0, 100);
+  });
+  it("shows withdrawals in the local graph without granting write authority", async () => {
+    vi.spyOn(api, "getFinding").mockResolvedValue(finding);
+    vi.spyOn(api, "findingNavigation").mockResolvedValue({ total: 1, position: 1 });
+    vi.spyOn(api, "readSource").mockResolvedValue({ path: row.filePath, absolutePath: "/workspace/src/a.ts", content: "query(input)", language: "typescript", size: 12, truncated: false });
+    const triage = vi.spyOn(api, "updateTriage");
+    const report: Awaited<ReturnType<typeof api.inspectEvidence>> = {
+      record: { recordedComplete: true, commit: null, line: 3, symbolCount: 1, trace: [], callSteps: 0, hasInvestigationNote: true },
+      rescan: null, supply: null, canClose: false,
+      proofs: { before: { state: "observed" }, after: { state: "observed" }, nodes: [{ id: "u1", kind: "reproduced", stale: false }] },
+    };
+    const inspect = vi.spyOn(api, "inspectEvidence").mockResolvedValueOnce(report)
+      .mockResolvedValueOnce({ ...report, proofs: { ...report.proofs, after: { state: "unknown" } } });
+    const user = userEvent.setup();
+    mount("/workspace/p/findings/f");
+    await user.click(await screen.findByText("Evidence explorer"));
+    expect(inspect).not.toHaveBeenCalled();
+    await user.click(screen.getByText("Add local evidence or a rescan"));
+    const input = screen.getByLabelText(/Optional JSON/);
+    expect(input).toBeVisible();
+    // jsdom puts the resize separator at the default pointer coordinates (0, 0).
+    const focusInput = () => user.pointer({ target: input, coords: { clientX: 750, clientY: 240 }, keys: "[MouseLeft]" });
+    await focusInput();
+    expect(input).toHaveFocus();
+    await user.paste('{"findingId":"wrong"}');
+    expect(input).toHaveValue('{"findingId":"wrong"}');
+    const go = screen.getByRole("button", { name: "Inspect observation" });
+    await user.click(go);
+    expect(await screen.findByRole("alert")).toHaveTextContent("No conclusion");
+    expect(inspect).not.toHaveBeenCalled();
+    await user.clear(input);
+    await focusInput();
+    await user.paste('{"facts":[{"id":"u1"}]}');
+    expect(input).toHaveValue('{"facts":[{"id":"u1"}]}');
+    await user.click(go);
+    await user.click(await screen.findByRole("checkbox", { name: /u1/ }));
+    expect(await screen.findByText("Insufficient evidence")).toBeVisible();
+    expect(inspect).toHaveBeenLastCalledWith("p", { findingId: "f", facts: [{ id: "u1" }], withdraw: ["u1"] });
+    expect(triage).not.toHaveBeenCalled();
   });
   it("only compares on request and never changes risk when following candidates", async () => {
     vi.spyOn(api, "getFinding").mockResolvedValue(finding);
@@ -92,6 +132,26 @@ describe("investigation workflow", () => {
     expect(screen.queryByText(/matches a full recomputation/)).not.toBeInTheDocument();
     expect(triage).not.toHaveBeenCalled();
   });
+  it("distinguishes an absent report from a verified repair in both languages", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "scanDiff").mockResolvedValue({
+      currentRunId: "s", previousRunId: "old", new: [], fixed: [], existing: [], changed: [], reopened: [],
+      newCount: 0, fixedCount: 0, existingCount: 0, changedCount: 0, reopenedCount: 0, offset: 0, limit: 100,
+    });
+    mount("/workspace/p/scans/s/diff");
+    render(<LanguageSwitch />);
+    await user.click(await screen.findByRole("button", { name: /no longer reported/ }));
+    expect(screen.getByText("0 / 0")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "简体中文" }));
+    try {
+      expect(screen.getByRole("button", { name: /未再检出/, pressed: true })).toBeInTheDocument();
+      expect(screen.getByText("没有未再检出的发现")).toBeInTheDocument();
+      expect(screen.queryByText("已修复")).not.toBeInTheDocument();
+    } finally {
+      await user.click(screen.getByRole("button", { name: "English" }));
+    }
+  });
+
   it("filters the comparison into Changed and Reopened buckets", async () => {
     const diff: ScanDiff = { currentRunId: "s", previousRunId: "old", new: [], fixed: [], existing: [], changed: [row], reopened: [], newCount: 0, fixedCount: 0, existingCount: 0, changedCount: 1, reopenedCount: 0, offset: 0, limit: 100 };
     vi.spyOn(api, "scanDiff").mockResolvedValue(diff);
