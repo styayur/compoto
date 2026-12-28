@@ -60,7 +60,19 @@ Schema 1 is the original Preview schema. Schema 2 adds provenance/fingerprint/li
 
 New artifacts store run metadata once and each redacted result once in `scan_artifact_results`; findings store the artifact/run/result reference. Legacy embedded raw results remain readable. Migration also redacts existing raw artifact payloads; malformed stored artifact JSON aborts migration rather than discarding data. Raw result detail resolves only its referenced row. Full-run inspection is bounded at 8 MiB; large results remain individually inspectable.
 
+## Recorded evidence changes in v0.3.0
+
+The [operator guide](genesis.md#compare-recorded-evidence) documents the CLI, MCP and desktop scope. One read transaction obtains two complete sets of observations. The project and both run IDs constrain every lookup. Compare only the same set of completed scanners. This does not certify identical rules or source coverage. A changed scanner version or rule descriptor invalidates the corresponding descendants. A different set of rule or identity keys, or a changed identity-to-rule assignment, forces a full rebuild.
+
+The standalone [graph](../src-tauri/src/continuity/graph.rs) propagates changes along ordered rule → file anchor → symbol anchor → recorded evidence edges. Ordinals follow sorted keys. Domain-separated BLAKE3 digests bind normalized fields to their encoding version. Within one comparison, interning checks canonical bytes on every digest hit. A single scope-bound cached graph keeps derived facts only. Both a reused base and the final answer must agree with a separate full traversal and all five bucket counts. Expired versions are discarded. Invalid saved results are rebuilt from SQLite. No new tables or database writes are required.
+
+The [CCB matrix](../benchmarks/ccb/RESULTS.md) times the graph separately from SQLite and validation. Wide changes can cost more than rebuilding. The [operator study](../benchmarks/ccb/counts/RESULTS.md) kept direct count updates. Timely and Differential are confined to that independent benchmark. External providers keep the documented explicit scan modes. Continuity cannot invoke one or give an incremental guarantee about its output.
+
 ## Query and UI boundaries
+
+The v0.3.0 source also keeps up to one unfiltered summary page on a database connection. A hit requires the same project and run filter, offset and limit, a pinned SQLite read snapshot, unchanged local and external write counters and an age below 30 seconds. Entries with investigation notes or more than 256 KiB of estimated item storage are excluded. The entry is replaced lazily, so expiration limits reuse and does not promise memory erasure. Filtered searches bypass it. Raw findings, source files and search text never enter this cache.
+
+The streaming importer normalizes groups of at most 32 results or 64 KiB of redacted JSON at a time. One larger record stays isolated and retains the existing per-record cap. Consecutive observations in a group may share the same bounded workspace source read. Every batch keeps original run and result indices. Candidate matching still considers the full unmatched set. Temporary tables keep keys, and the matched candidate is decoded from the same stored row as its lifecycle. All durable writes remain within the cancellable transaction.
 
 All list filters (project/run, severity, scanner, category, status, rule, path, CWE, lifecycle and search) execute in SQLite using bound parameters. List pages default to 100 and are capped at 500. The compatibility list IPC is also capped at 500. Summaries omit flows/fixes/raw payloads. Counts and scanner choices use SQL aggregation; adjacent-finding navigation returns only IDs and count metadata. The virtualized UI renders one page and expires inactive page caches after 30 seconds.
 

@@ -10,6 +10,8 @@ security/glib-regression/LICENSE-APACHE-2.0 -text
 # Reproducible CIB records use canonical bytes on Windows as well.
 /benchmarks/cib/*.json* text eol=lf
 /benchmarks/cib/results/** text eol=lf
+/benchmarks/ccb/results/** text eol=lf
+/src-tauri/src/continuity/graph.rs text eol=lf
 
 # Hash installed resources against the source blobs across platforms.
 /LICENSE -text

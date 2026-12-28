@@ -27,6 +27,31 @@ export const api = {
       algorithm: string;
       version: string;
     }>("inspect_identity", { projectId, findingId, scanRunId }),
+  inspectContinuity: (projectId: string, baseScanRunId: string, scanRunId: string) =>
+    invoke<{
+      version: string;
+      baseCommit: string | null;
+      commit: string | null;
+      baseDigest: string;
+      digest: string;
+      mode: "incremental" | "full_rebuild";
+      baseCache: "cold" | "validated" | "recovered";
+      counts: number[];
+      baseCounts: number[];
+      added: number;
+      noLongerObserved: number;
+      affectedShared: number;
+      fileAnchorsChanged: number;
+      symbolAnchorsChanged: number;
+      evidenceChanged: number;
+      rulesChanged: number;
+      recomputed: number;
+      reused: number;
+      deduplicated: number;
+      verifiedByFullRecomputation: true;
+      canClose: false;
+      scannerInvoked: false;
+    }>("inspect_continuity", { projectId, baseScanRunId, scanRunId }),
   getFinding: (findingId: string) => invoke<Finding>("get_finding", { findingId }),
   updateTriage: (findingId: string, status: string, note?: string) => invoke<Finding>("update_triage", { update: { findingId, status, note } }),
   dashboard: (projectId: string) => invoke<DashboardSummary>("dashboard", { projectId }),

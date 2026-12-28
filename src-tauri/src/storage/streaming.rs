@@ -60,34 +60,59 @@ fn normalize(
         let mut statement =
             tx.prepare("SELECT idx,raw,native FROM results WHERE run=?1 ORDER BY idx")?;
         let mut rows = statement.query([encode_index(ri)?])?;
-        while let Some(row) = rows.next()? {
-            check_cancel(cancel)?;
-            let index = read_index(row, 0)?;
-            let raw: String = row.get(1)?;
-            log.runs[0].results = vec![serde_json::from_str(&raw)?];
-            let mut findings = crate::sarif::normalize::normalize_staged(
+        let mut insert =
+            tx.prepare("INSERT INTO normalized(id,finding,candidate) VALUES(?1,?2,?3)")?;
+        // Bounded batches amortize scanner metadata and consecutive source reads.
+        // A single oversized result is still processed in isolation. Preserve
+        // the report's exact indices even across batch and run boundaries.
+        let mut pending = rows.next()?;
+        while pending.is_some() {
+            let mut batch_bytes = 0usize;
+            let mut origins = Vec::new();
+            log.runs[0].results.clear();
+            while let Some(row) = pending {
+                check_cancel(cancel)?;
+                let raw = row
+                    .get_ref(1)?
+                    .as_str()
+                    .map_err(|_| AppError::Sarif("Invalid staged JSON".into()))?;
+                if !origins.is_empty()
+                    && (origins.len() >= 32 || raw.len().saturating_add(batch_bytes) > 64 * 1024)
+                {
+                    break;
+                }
+                batch_bytes += raw.len();
+                origins.push((read_index(row, 0)?, row.get::<_, Option<String>>(2)?));
+                log.runs[0].results.push(serde_json::from_str(raw)?);
+                pending = rows.next()?;
+            }
+            let findings = crate::sarif::normalize::normalize_staged(
                 &log,
                 Path::new(&project.path),
                 &project.id,
                 &run.id,
             )?;
-            let f = &mut findings[0];
-            f.native_fingerprint = row.get(2)?;
-            f.fingerprints.native = f.native_fingerprint.clone();
-            if let Some(reference) = &mut f.raw_reference {
-                reference.run_index = ri;
-                reference.result_index = index;
+            if findings.len() != origins.len() {
+                return Err(AppError::Sarif("Incomplete normalized results".into()));
             }
-            let candidate = Candidate::from_finding(f);
-            tx.prepare_cached("INSERT INTO normalized(id,finding,candidate) VALUES(?1,?2,?3)")?
-                .execute(params![
+            for (mut f, (index, native)) in findings.into_iter().zip(origins) {
+                check_cancel(cancel)?;
+                f.native_fingerprint = native;
+                f.fingerprints.native = f.native_fingerprint.clone();
+                if let Some(reference) = &mut f.raw_reference {
+                    reference.run_index = ri;
+                    reference.result_index = index;
+                }
+                let candidate = Candidate::from_finding(&f);
+                insert.execute(params![
                     f.id,
-                    serde_json::to_string(f)?,
+                    serde_json::to_string(&f)?,
                     serde_json::to_string(&candidate)?
                 ])?;
-            total += 1;
-            if total.is_multiple_of(256) {
-                progress(total);
+                total += 1;
+                if total.is_multiple_of(256) {
+                    progress(total);
+                }
             }
         }
     }
@@ -135,14 +160,9 @@ fn commit(
             if table == "import_current" && previous_count == 0 {
                 continue;
             }
-            // Current rows are read from the stage at commit. Copy only the
-            // grouping keys into the temporary table, not the full JSON.
-            let payload = if table == "import_previous" {
-                "candidate,"
-            } else {
-                ""
-            };
-            let sql=format!("CREATE TEMP TABLE {table} AS SELECT id,{payload}
+            // The previous ID is unique in import_matches. Fetch its typed
+            // candidate with the lifecycle instead of duplicating the JSON.
+            let sql=format!("CREATE TEMP TABLE {table} AS SELECT id,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.native'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.native')) END AS native,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.exact'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.exact')) END AS exact,
                 CASE WHEN COALESCE(json_extract(candidate,'$.fingerprints.context'),'')<>'' THEN json_array(json_extract(candidate,'$.scannerId'),json_extract(candidate,'$.ruleId'),json_extract(candidate,'$.fingerprints.context')) END AS context,
@@ -152,9 +172,6 @@ fn commit(
                 tx.execute(&sql, [&project.id])?;
             } else {
                 tx.execute(&sql, [])?;
-            }
-            if table == "import_previous" {
-                tx.execute_batch("CREATE UNIQUE INDEX import_previous_id ON import_previous(id);")?;
             }
         }
         // Each accepted pair consumes one unique key on both sides. Once
@@ -195,7 +212,8 @@ fn commit(
             return Err(AppError::Sarif("Incomplete staged results".into()));
         }
         let mut count = 0usize;
-        let mut statement=tx.prepare("SELECT n.finding,n.candidate,m.previous_id,m.method,p.candidate FROM import_stage.normalized n LEFT JOIN import_matches m ON m.current_id=n.id LEFT JOIN import_previous p ON p.id=m.previous_id ORDER BY n.seq")?;
+        let mut prior=tx.prepare("SELECT id,first_seen,last_seen,occurrence_count,fixed_at,reopened_at,state,status,note,candidate_json FROM finding_identities WHERE id=?1 AND project_id=?2")?;
+        let mut statement=tx.prepare("SELECT n.finding,n.candidate,m.previous_id,m.method FROM import_stage.normalized n LEFT JOIN import_matches m ON m.current_id=n.id ORDER BY n.seq")?;
         let mut rows = statement.query([])?;
         while let Some(row) = rows.next()? {
             check_cancel(cancel)?;
@@ -203,10 +221,23 @@ fn commit(
             let candidate: Candidate = serde_json::from_str(&row.get::<_, String>(1)?)?;
             let identity: Option<String> = row.get(2)?;
             let previous = if let Some(id) = identity {
-                let old: Candidate = serde_json::from_str(&row.get::<_, String>(4)?)?;
-                Some(tx.prepare_cached("SELECT id,first_seen,last_seen,occurrence_count,fixed_at,reopened_at,state,status,note FROM finding_identities WHERE id=?1")?.query_row([id],|r|Ok((old,
-                    FindingLifecycle {identity_id:r.get(0)?,first_seen:r.get(1)?,last_seen:r.get(2)?,occurrence_count:read_index(r, 3)?,fixed_at:r.get(4)?,reopened_at:r.get(5)?,state:parse_enum(&r.get::<_,String>(6)?),matched_by:None},
-                    parse_enum(&r.get::<_,String>(7)?),r.get(8)?)))?)
+                Some(prior.query_row(params![id, project.id], |r| {
+                    Ok((
+                        decode::<Candidate>(r.get(9)?)?,
+                        FindingLifecycle {
+                            identity_id: r.get(0)?,
+                            first_seen: r.get(1)?,
+                            last_seen: r.get(2)?,
+                            occurrence_count: read_index(r, 3)?,
+                            fixed_at: r.get(4)?,
+                            reopened_at: r.get(5)?,
+                            state: parse_enum(&r.get::<_, String>(6)?),
+                            matched_by: None,
+                        },
+                        parse_enum(&r.get::<_, String>(7)?),
+                        r.get(8)?,
+                    ))
+                })?)
             } else {
                 None
             };
@@ -248,6 +279,7 @@ fn commit(
         }
         drop(rows);
         drop(statement);
+        drop(prior);
         for header in staged.header["runs"].as_array().into_iter().flatten() {
             let driver = &header["tool"]["driver"];
             let name = driver["name"]

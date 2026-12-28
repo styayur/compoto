@@ -19,6 +19,7 @@ pub struct Session {
     db: Connection,
     project: String,
     allow_note: bool,
+    continuity: crate::continuity::Cache,
 }
 
 #[derive(Deserialize)]
@@ -78,6 +79,7 @@ impl Session {
             db,
             project,
             allow_note,
+            continuity: crate::continuity::Cache::default(),
         })
     }
 
@@ -95,6 +97,14 @@ impl Session {
           "annotations":{"readOnlyHint":true},
           "inputSchema":{"type":"object","additionalProperties":false,"required":["findingId","scanRunId"],"properties":{
             "findingId":{"type":"string","minLength":1,"maxLength":128},
+            "scanRunId":{"type":"string","minLength":1,"maxLength":128}
+          }}
+        }));
+        tools.push(json!({
+          "name":"continuity","description":"Compare recorded evidence in two completed workspace runs. No source reads, scanner runs or changes to triage.",
+          "annotations":{"readOnlyHint":true},
+          "inputSchema":{"type":"object","additionalProperties":false,"required":["baseScanRunId","scanRunId"],"properties":{
+            "baseScanRunId":{"type":"string","minLength":1,"maxLength":128},
             "scanRunId":{"type":"string","minLength":1,"maxLength":128}
           }}
         }));
@@ -218,6 +228,11 @@ impl Session {
             "identity" => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| crate::identity::inspect(&self.db, &self.project, a)),
+            "continuity" => serde_json::from_value(args)
+                .map_err(|_| INVALID)
+                .and_then(|a| {
+                    crate::continuity::inspect(&self.db, &self.project, a, &mut self.continuity)
+                }),
             "add_note" if self.allow_note => serde_json::from_value(args)
                 .map_err(|_| INVALID)
                 .and_then(|a| self.note(a)),

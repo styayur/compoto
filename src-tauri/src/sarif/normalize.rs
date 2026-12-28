@@ -216,7 +216,11 @@ fn normalize_inner(
             finding.workspace_fingerprint = fingerprints.workspace;
             finding.fingerprints = crate::fingerprint::structured(&finding);
             if !sources.contains_key(&finding.location.file_path) {
-                if sources.len() >= 16 {
+                // The bounded streaming batch only shares a contiguous file's
+                // source snapshot. Avoid accumulating multiple large files.
+                if !sources.is_empty() && matches!(storage, RawStorage::Artifact)
+                    || sources.len() >= 16
+                {
                     sources.clear();
                 }
                 let project = crate::security_ir::Project {

@@ -1,0 +1,324 @@
+{
+  "mode": "matrix",
+  "sizes": {
+    "1000": {
+      "samples": 600,
+      "snapshotChecks": 6,
+      "activeMs": 779,
+      "allEqual": true,
+      "singleFasterP95": true,
+      "cells": {
+        "cold": {
+          "count": 100,
+          "graphNs": [
+            448200,
+            1678200,
+            2125000
+          ],
+          "oracleNs": [
+            201800,
+            636800,
+            1416500
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 6397952,
+          "diskBytes": 33024
+        },
+        "one": {
+          "count": 100,
+          "graphNs": [
+            2600,
+            7500,
+            12700
+          ],
+          "oracleNs": [
+            183900,
+            894000,
+            1749600
+          ],
+          "reuse": 0.99677,
+          "peakWorkingSet": 6418432,
+          "diskBytes": 33024
+        },
+        "percent": {
+          "count": 100,
+          "graphNs": [
+            19200,
+            33200,
+            185500
+          ],
+          "oracleNs": [
+            189700,
+            643800,
+            1843600
+          ],
+          "reuse": 0.96649,
+          "peakWorkingSet": 6418432,
+          "diskBytes": 33024
+        },
+        "quarter": {
+          "count": 100,
+          "graphNs": [
+            247300,
+            601800,
+            1396300
+          ],
+          "oracleNs": [
+            200700,
+            393700,
+            583400
+          ],
+          "reuse": 0.33477,
+          "peakWorkingSet": 6434816,
+          "diskBytes": 33024
+        },
+        "full": {
+          "count": 100,
+          "graphNs": [
+            359700,
+            645700,
+            1048700
+          ],
+          "oracleNs": [
+            193900,
+            337800,
+            575300
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 6541312,
+          "diskBytes": 33024
+        },
+        "rule": {
+          "count": 100,
+          "graphNs": [
+            257400,
+            693700,
+            2204700
+          ],
+          "oracleNs": [
+            182600,
+            419300,
+            809700
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 6541312,
+          "diskBytes": 33024
+        }
+      },
+      "sha256": "d5d6885e72f08594a9c8a4814042de1042a15655e149cb1270d14ce96e1c17f0"
+    },
+    "10000": {
+      "samples": 600,
+      "snapshotChecks": 6,
+      "activeMs": 6283,
+      "allEqual": true,
+      "singleFasterP95": true,
+      "cells": {
+        "cold": {
+          "count": 100,
+          "graphNs": [
+            5004900,
+            11600800,
+            23932400
+          ],
+          "oracleNs": [
+            2335200,
+            8001000,
+            14595600
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 14217216,
+          "diskBytes": 330024
+        },
+        "one": {
+          "count": 100,
+          "graphNs": [
+            5500,
+            10300,
+            14900
+          ],
+          "oracleNs": [
+            2263400,
+            5214500,
+            6677800
+          ],
+          "reuse": 0.99967,
+          "peakWorkingSet": 14225408,
+          "diskBytes": 330024
+        },
+        "percent": {
+          "count": 100,
+          "graphNs": [
+            184600,
+            446700,
+            1059200
+          ],
+          "oracleNs": [
+            2370900,
+            6179600,
+            12257600
+          ],
+          "reuse": 0.966234,
+          "peakWorkingSet": 14249984,
+          "diskBytes": 330024
+        },
+        "quarter": {
+          "count": 100,
+          "graphNs": [
+            4599000,
+            9098100,
+            11167400
+          ],
+          "oracleNs": [
+            3414300,
+            7927500,
+            11716500
+          ],
+          "reuse": 0.341232,
+          "peakWorkingSet": 14573568,
+          "diskBytes": 330024
+        },
+        "full": {
+          "count": 100,
+          "graphNs": [
+            8992200,
+            23652500,
+            27378400
+          ],
+          "oracleNs": [
+            4381900,
+            12974100,
+            16984000
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 15572992,
+          "diskBytes": 330024
+        },
+        "rule": {
+          "count": 100,
+          "graphNs": [
+            5431500,
+            13522400,
+            16134500
+          ],
+          "oracleNs": [
+            3782000,
+            7479200,
+            9893600
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 15572992,
+          "diskBytes": 330024
+        }
+      },
+      "sha256": "051374574993cbc547cb5d9725bd5a8f28b1476bc611e03b6a959d366e8b8544"
+    },
+    "100000": {
+      "samples": 600,
+      "snapshotChecks": 6,
+      "activeMs": 64868,
+      "allEqual": true,
+      "singleFasterP95": true,
+      "cells": {
+        "cold": {
+          "count": 100,
+          "graphNs": [
+            83446300,
+            135687500,
+            158983000
+          ],
+          "oracleNs": [
+            39456600,
+            53364100,
+            65537400
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 91242496,
+          "diskBytes": 3300024
+        },
+        "one": {
+          "count": 100,
+          "graphNs": [
+            6800,
+            18200,
+            37400
+          ],
+          "oracleNs": [
+            40435000,
+            57070300,
+            75784300
+          ],
+          "reuse": 0.999967,
+          "peakWorkingSet": 91308032,
+          "diskBytes": 3300024
+        },
+        "percent": {
+          "count": 100,
+          "graphNs": [
+            3422900,
+            6993600,
+            10899800
+          ],
+          "oracleNs": [
+            39961300,
+            68196600,
+            76734200
+          ],
+          "reuse": 0.9662508,
+          "peakWorkingSet": 91381760,
+          "diskBytes": 3300024
+        },
+        "quarter": {
+          "count": 100,
+          "graphNs": [
+            58470900,
+            103464500,
+            136978400
+          ],
+          "oracleNs": [
+            39681500,
+            65466100,
+            77185700
+          ],
+          "reuse": 0.3749976,
+          "peakWorkingSet": 94457856,
+          "diskBytes": 3300024
+        },
+        "full": {
+          "count": 100,
+          "graphNs": [
+            105700800,
+            169707500,
+            182341800
+          ],
+          "oracleNs": [
+            40640000,
+            67281400,
+            141471600
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 104292352,
+          "diskBytes": 3300024
+        },
+        "rule": {
+          "count": 100,
+          "graphNs": [
+            57695500,
+            101739600,
+            126679300
+          ],
+          "oracleNs": [
+            38836100,
+            66923000,
+            90420400
+          ],
+          "reuse": 0.0,
+          "peakWorkingSet": 104292352,
+          "diskBytes": 3300024
+        }
+      },
+      "sha256": "8d094203241b0a001b8c00c9aa0f63f494419a3868d66274a79760457cc6f6ee"
+    }
+  },
+  "gatesMeasured": true
+}

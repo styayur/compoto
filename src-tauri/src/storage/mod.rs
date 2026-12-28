@@ -18,18 +18,51 @@ use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 use uuid::Uuid;
 
-// Keep at most one total per connection. Findings and arbitrary search text
-// never enter this cache. Other connections can also edit the WAL database.
-struct ScanTotal {
+// Cache one recent, bounded summary page per connection. No raw payload,
+// source, investigation note or search term is retained in this entry.
+struct ScanPage {
     scope: FindingFilters,
     local_changes: u64,
     data_version: i64,
     count: usize,
+    page: Option<(std::time::Instant, FindingPage)>,
+}
+
+impl ScanPage {
+    fn remember(&mut self, page: &FindingPage) {
+        self.page = None;
+        // Bound the clone before allocating it. Include both string bytes
+        // and Vec storage. Outline-only items have no nested finding payload.
+        let mut bytes = page.items.len() * std::mem::size_of::<FindingListItem>();
+        for item in &page.items {
+            if item.triage_note.is_some() {
+                return;
+            }
+            bytes += item.id.len()
+                + item.scan_run_id.len()
+                + item.identity_id.len()
+                + item.scanner_id.len()
+                + item.scanner_name.len()
+                + item.rule_id.len()
+                + item.title.len()
+                + item.message.len()
+                + item.file_path.len()
+                + item.workspace_fingerprint.len()
+                + item.cwe.len() * std::mem::size_of::<String>()
+                + item.cwe.iter().map(String::len).sum::<usize>();
+            if bytes > 256 * 1024 {
+                return;
+            }
+        }
+        self.page = Some((std::time::Instant::now(), page.clone()));
+    }
 }
 
 pub struct Database {
     connection: Mutex<Connection>,
-    last_total: Mutex<Option<ScanTotal>>,
+    last_page: Mutex<Option<ScanPage>>,
+    #[cfg(any(feature = "desktop", test))]
+    continuity_cache: Mutex<crate::continuity::Cache>,
 }
 
 impl Database {
@@ -43,7 +76,9 @@ impl Database {
         migrations::migrate(&mut connection)?;
         Ok(Self {
             connection: Mutex::new(connection),
-            last_total: Mutex::new(None),
+            last_page: Mutex::new(None),
+            #[cfg(any(feature = "desktop", test))]
+            continuity_cache: Mutex::default(),
         })
     }
 
@@ -305,55 +340,78 @@ impl Database {
     ) -> AppResult<FindingPage> {
         let mut connection = self.lock()?;
         let limit = limit.clamp(1, 500);
-        // Pin both results to one read snapshot. Never serve cached rows.
         let tx = connection.transaction()?;
-        let items = query::list(&tx, filters, Some(limit), offset)?;
-        let total = self.page_total(&tx, filters)?;
-        tx.commit()?;
-        Ok(FindingPage {
-            items,
-            total,
-            offset,
-            limit,
-        })
-    }
-
-    fn page_total(&self, db: &Connection, filters: &FindingFilters) -> AppResult<usize> {
-        if !filters.scan_run_id.as_ref().is_some_and(|s| s.len() <= 128)
-            || filters.project_id.as_ref().is_some_and(|s| s.len() > 128)
-        {
-            return query::count(db, filters);
-        }
         let scope = FindingFilters {
             project_id: filters.project_id.clone(),
             scan_run_id: filters.scan_run_id.clone(),
             ..Default::default()
         };
-        if &scope != filters {
-            return query::count(db, filters);
-        }
         let mut memo = self
-            .last_total
+            .last_page
             .lock()
             .map_err(|_| AppError::Database(rusqlite::Error::InvalidQuery))?;
-        let local_changes = db.total_changes();
-        let data_version: i64 = db.query_row("PRAGMA main.data_version", [], |r| r.get(0))?;
-        if let Some(entry) = memo.as_ref() {
-            if entry.scope == scope
-                && entry.local_changes == local_changes
-                && entry.data_version == data_version
+        if &scope != filters
+            || !filters.scan_run_id.as_ref().is_some_and(|s| s.len() <= 128)
+            || filters.project_id.as_ref().is_some_and(|s| s.len() > 128)
+        {
+            *memo = None;
+            let items = query::list(&tx, filters, Some(limit), offset)?;
+            let total = query::count(&tx, filters)?;
+            tx.commit()?;
+            return Ok(FindingPage {
+                items,
+                total,
+                offset,
+                limit,
+            });
+        }
+
+        // A deferred transaction needs an actual main-database read before
+        // sampling the external writer cookie. Pin a snapshot even on a hit.
+        tx.prepare_cached("SELECT 1 FROM main.sqlite_schema LIMIT 1")?
+            .query_row([], |_| Ok(()))?;
+        let local_changes = tx.total_changes();
+        let data_version: i64 = tx
+            .prepare_cached("PRAGMA main.data_version")?
+            .query_row([], |r| r.get(0))?;
+        let mut current = match memo.take() {
+            Some(entry)
+                if entry.scope == scope
+                    && entry.local_changes == local_changes
+                    && entry.data_version == data_version =>
             {
-                return Ok(entry.count);
+                entry
+            }
+            _ => ScanPage {
+                scope,
+                local_changes,
+                data_version,
+                count: query::count(&tx, filters)?,
+                page: None,
+            },
+        };
+        if let Some((stamp, page)) = &current.page {
+            if page.offset == offset
+                && page.limit == limit
+                && stamp.elapsed() < std::time::Duration::from_secs(30)
+            {
+                tx.commit()?;
+                let hit = page.clone();
+                *memo = Some(current);
+                return Ok(hit);
             }
         }
-        let count = query::count(db, filters)?;
-        *memo = Some(ScanTotal {
-            scope,
-            local_changes,
-            data_version,
-            count,
-        });
-        Ok(count)
+        let items = query::list(&tx, filters, Some(limit), offset)?;
+        tx.commit()?;
+        let page = FindingPage {
+            items,
+            total: current.count,
+            offset,
+            limit,
+        };
+        current.remember(&page);
+        *memo = Some(current);
+        Ok(page)
     }
     pub fn finding_scanners(&self, project: &str) -> AppResult<Vec<String>> {
         let connection = self.lock()?;
@@ -382,6 +440,29 @@ impl Database {
         project: &str,
         request: crate::identity::Request,
     ) -> AppResult<serde_json::Value> {
+        self.inspect_bounded(|db| crate::identity::inspect(db, project, request))
+    }
+
+    #[cfg(any(feature = "desktop", test))]
+    pub(crate) fn inspect_continuity(
+        &self,
+        project: &str,
+        request: crate::continuity::Request,
+    ) -> AppResult<serde_json::Value> {
+        self.inspect_bounded(|db| {
+            let mut cache = self
+                .continuity_cache
+                .lock()
+                .map_err(|_| "cache_unavailable")?;
+            crate::continuity::inspect(db, project, request, &mut cache)
+        })
+    }
+
+    #[cfg(any(feature = "desktop", test))]
+    fn inspect_bounded(
+        &self,
+        inspect: impl FnOnce(&Connection) -> Result<serde_json::Value, &'static str>,
+    ) -> AppResult<serde_json::Value> {
         let mut db = self.lock()?;
         let start = std::time::Instant::now();
         let mut remaining = 2000usize;
@@ -392,7 +473,7 @@ impl Database {
                 remaining == 0 || start.elapsed() >= std::time::Duration::from_secs(2)
             }),
         )?;
-        let result = crate::identity::inspect(&db, project, request);
+        let result = inspect(&db);
         db.progress_handler(0, None::<fn() -> bool>)?;
         result.map_err(|message| AppError::InvalidInput(message.into()))
     }

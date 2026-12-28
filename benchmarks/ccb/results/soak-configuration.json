@@ -1,0 +1,30 @@
+{
+  "commit": "5636831ac345a2f7fbe6c0916955f4aaf32a0392",
+  "startedUtc": "2026-12-27T02:39:15.4211026Z",
+  "exeSha256": "99CD1F5D309DF7EF34D4D6F60B1A618FE334141947917A669ED1F56A81A72EEB",
+  "rustc": [
+    "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "binary: rustc",
+    "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "commit-date: 2026-11-25",
+    "host: x86_64-pc-windows-gnu",
+    "release: 1.100.1",
+    "LLVM version: 23.1.5"
+  ],
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "platform": "Microsoft Windows NT 10.0.26300.0",
+  "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "profile": "dev opt-level=2 debug=0",
+  "commands": [
+    "cargo build --locked --manifest-path src-tauri/Cargo.toml --example ccb",
+    "ccb.exe soak NEW_DIRECTORY",
+    "ccb.exe matrix NEW_DIRECTORY"
+  ],
+  "run": 2,
+  "exitCode": 0,
+  "exitTime": "2026-12-28T04:15:29.4718218Z",
+  "stdout": "mode=soak n=10000 revisions=17264 active_ms=86401324 peak=15208448",
+  "graphBlob": "81081333e892b564b2454194a23717fad724b58b",
+  "sha256": "49816e942b5f36b79898b57c84ec9839e72f2781de500b47221218b7d61e40b9",
+  "interruptedSha256": "41466c093e7d431d58fb0d918f7b32cbc93a4d1521c0d5e7b717ca76e043f3f4"
+}

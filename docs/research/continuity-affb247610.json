@@ -1,0 +1,176 @@
+{
+  "build": {
+    "revision": "affb247610a05b5c286bdef636e94e027e7f7048",
+    "testExeSha256": "8C127800DADCF15685A72FBF76A7EE17457671FA4C96DA78E6D1D6D8944757F2",
+    "startedUtc": "2026-12-28T04:38:38.3636800Z",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.15.2",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+    "buildCommand": "cargo test --locked --lib --manifest-path src-tauri/Cargo.toml --no-run --message-format=json"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "c127ebe2dca3c08aae6f0fd3d279955668de9a74b003fd2f06970ddb71c1b25e",
+        "limit": 536870912,
+        "wallSeconds": 172.799,
+        "peakWorkingSet": 72450048,
+        "peakCommit": 51675136,
+        "jobPeak": 51675136,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          21,
+          21
+        ],
+        "pageSamplesUs": [
+          148,
+          222,
+          62,
+          51,
+          83,
+          233,
+          57,
+          77,
+          66,
+          160,
+          275,
+          80,
+          130,
+          63,
+          176,
+          95,
+          63,
+          203,
+          107,
+          79
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "90f79d72a16179a97a044148746367e956a720532fcf5b92cff0fb8e3c4a215a",
+        "limit": 536870912,
+        "wallSeconds": 170.319,
+        "peakWorkingSet": 63426560,
+        "peakCommit": 51335168,
+        "jobPeak": 51335168,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          22,
+          20
+        ],
+        "pageSamplesUs": [
+          142,
+          203,
+          169,
+          70,
+          56,
+          63,
+          177,
+          95,
+          61,
+          55,
+          155,
+          252,
+          117,
+          53,
+          96,
+          240,
+          53,
+          51,
+          57,
+          411
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "e4f20594d425d2157c6cffdd24fd4216ae5a2a40ab0d427aa98e61ef5a043109",
+        "limit": 536870912,
+        "wallSeconds": 196.679,
+        "peakWorkingSet": 63377408,
+        "peakCommit": 51351552,
+        "jobPeak": 51351552,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          27,
+          21
+        ],
+        "pageSamplesUs": [
+          296,
+          269,
+          164,
+          194,
+          338,
+          253,
+          239,
+          241,
+          201,
+          224,
+          209,
+          72,
+          140,
+          157,
+          116,
+          78,
+          132,
+          206,
+          97,
+          67
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 172.799,
+    "workingSet": 63426560,
+    "p95us": 275,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 213.665,
+    "workingSet": 63115264,
+    "p95us": 1468
+  },
+  "ratios": {
+    "seconds": 0.808737977675333,
+    "workingSet": 1.0049321824907522,
+    "p95us": 0.18732970027247955
+  },
+  "withinLimits": true
+}
