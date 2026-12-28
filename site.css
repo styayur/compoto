@@ -34,6 +34,9 @@ h2,dt{font-size:32px}
 button:hover,.steps [aria-pressed=true]{background:#e8f6ee;border-color:#37866c;color:#15543e}
 .detail{border-left:2px solid #37866c;padding-left:16px;min-height:74px}
 .split{align-items:start;border-top:1px solid var(--line);grid-template-columns:.7fr 1fr;padding:56px 0}
+.study{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.study h3{margin:0;font-size:21px;letter-spacing:-.02em}
+.study p{margin:10px 0}
 dl{gap:12%;margin:28px 0}
 dt{margin-bottom:8px}
 dd{margin:0;font-size:14px}

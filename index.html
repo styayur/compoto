@@ -18,12 +18,12 @@
 <main>
   <section class="hero">
     <div>
-      <p class="kicker"><i></i> <span>Identity · v0.2.1</span><span lang="zh">Identity · v0.2.1</span></p>
+      <p class="kicker"><i></i> <span>Continuity · v0.3.0</span><span lang="zh">Continuity · v0.3.0</span></p>
       <h1><span>Follow the<br>evidence.</span><span lang="zh">沿着证据，<br>追溯发现。</span></h1>
       <p class="tag"><span>Local-first security computation and evidence reasoning.</span><span lang="zh">本地优先的安全计算与证据推理。</span></p>
       <p><span>Review a SARIF report, step through a code path and compare scans on your own machine. No Compoto account, telemetry or hosted database.</span><span lang="zh">在自己的电脑上查看 SARIF 报告，逐步追踪代码路径，对比历史扫描。无需 Compoto 账号，无遥测，无云端数据库。</span></p>
       <div class="actions">
-        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v0.2.1"><span>Download v0.2.1</span><span lang="zh">下载 v0.2.1</span> ↓</a>
+        <a class="primary" href="https://github.com/styayur/compoto/releases/tag/v0.3.0"><span>Download v0.3.0</span><span lang="zh">下载 v0.3.0</span> ↓</a>
         <a href="https://github.com/styayur/compoto/blob/main/docs/demo-workspace.md"><span>Demo guide</span><span lang="zh">演示指南</span> →</a>
       </div>
       <small><span>Windows x64 · Self-signed certificate</span><span lang="zh">Windows x64 · 自签名证书</span></small>
@@ -47,6 +47,13 @@
   <section class="split" id="bench">
     <div><p class="kicker">01 / <span>Benchmark</span><span lang="zh">基准</span></p><h2><span>What was measured</span><span lang="zh">已有测量结果</span></h2></div>
     <div>
+      <article class="study" id="ccb">
+        <h3>Continuity</h3>
+        <p><span>See which evidence changed between two saved scans. Compoto checks each result by recalculating it in full.</span><span lang="zh">对比两次已保存的扫描，查看哪些证据发生了变化。每次都用全量重算核对结果。</span></p>
+        <p><span>During a 24-hour Windows test, all 17,264 updates matched a full calculation. The graph was faster for single changes and slower for large edits. Scanners still run in full.</span><span lang="zh">Windows 长测累计 24 小时，17,264 次更新均与全量结果一致。单项变更时增量图更快，大范围修改时更慢。外部扫描器仍需全量运行。</span></p>
+        <a href="https://github.com/styayur/compoto/blob/v0.3.0/benchmarks/ccb/RESULTS.md"><span>CCB results</span><span lang="zh">CCB 实验结果</span> ↗</a> ·
+        <a href="https://github.com/styayur/compoto/blob/v0.3.0/docs/research/continuity-performance.md"><span>Windows measurements</span><span lang="zh">Windows 实测</span> ↗</a>
+      </article>
       <p><span>Genesis · Three Windows x64 runs, each with two imports of 100,000 synthetic findings and a comparison. Median total time was 514.04 seconds, compared to 590.97 seconds for DSW v1.0.1.</span><span lang="zh">Genesis · 在 Windows x64 上测量三轮，每轮导入两次 10 万条合成发现并比较。Genesis 总耗时中位数为 514.04 秒，DSW v1.0.1 为 590.97 秒。</span></p>
       <dl><div><dt>60.8 MiB</dt><dd><span>Median peak memory</span><span lang="zh">峰值工作集中位数</span></dd></div><div><dt>31.68 ms</dt><dd><span>Page latency p95</span><span lang="zh">分页延迟 p95</span></dd></div></dl>
       <p><span>Rust debug builds with a 512 MiB process limit. WebView2 excluded. Background builds affected timing.</span><span lang="zh">Rust 调试构建，进程上限 512 MiB，不含 WebView2。后台构建影响计时。</span></p>
@@ -64,15 +71,15 @@
       <p><span>Compoto installs separately from DSW. Verify the downloads, back up DSW and migrate the database before first launch. The self-signed certificate has no public CA trust.</span><span lang="zh">Compoto 和 DSW 独立安装。请核验下载文件，备份 DSW，在首次启动前迁移数据库。自签名证书不具备公共 CA 信任。</span></p>
       <a href="https://github.com/styayur/compoto/blob/main/docs/genesis.md"><span>Migration, CLI and MCP guide</span><span lang="zh">迁移、CLI 与 MCP 指南</span> ↗</a>
       <p><span>External scanners run with their own permissions and may use the network. Review scan coverage before interpreting a missing finding.</span><span lang="zh">外部扫描器使用自身权限，可能联网。解释未检出结果前，请检查扫描覆盖范围。</span></p>
-      <a href="https://github.com/styayur/compoto/blob/d8a2ee694c43f29f46ed70fee8a45a93717219aa/docs/release.md"><span>Release verification</span><span lang="zh">发行核验指南</span> ↗</a> · <a href="installer-notices.txt"><span>Installer notices</span><span lang="zh">安装器声明</span></a>
+      <a href="https://github.com/styayur/compoto/blob/6944141bce6334b667dc26051157f254a13857d5/docs/release.md"><span>Release verification</span><span lang="zh">发行核验指南</span> ↗</a> · <a href="installer-notices.txt"><span>Installer notices</span><span lang="zh">安装器声明</span></a>
     </div>
   </section>
 </main>
 <footer>
-  <a href="https://github.com/styayur/compoto/tree/site-0.2.1"><span>Site</span><span lang="zh">站点</span> 0.2.1</a>
-  <a href="https://github.com/styayur/compoto/tree/d8a2ee694c43f29f46ed70fee8a45a93717219aa"><span>Source</span><span lang="zh">源码</span> <code>d8a2ee69</code></a>
-  <a href="https://github.com/styayur/compoto/blob/d8a2ee694c43f29f46ed70fee8a45a93717219aa/LICENSE">AGPL-3.0-only</a>
-  <a href="https://github.com/styayur/compoto/blob/d8a2ee694c43f29f46ed70fee8a45a93717219aa/THIRD_PARTY_NOTICES.txt"><span>Third-party notices</span><span lang="zh">第三方声明</span></a>
+  <a href="https://github.com/styayur/compoto/tree/site-0.3.0"><span>Site</span><span lang="zh">站点</span> 0.3.0</a>
+  <a href="https://github.com/styayur/compoto/tree/6944141bce6334b667dc26051157f254a13857d5"><span>Source</span><span lang="zh">源码</span> <code>6944141b</code></a>
+  <a href="https://github.com/styayur/compoto/blob/6944141bce6334b667dc26051157f254a13857d5/LICENSE">AGPL-3.0-only</a>
+  <a href="https://github.com/styayur/compoto/blob/6944141bce6334b667dc26051157f254a13857d5/THIRD_PARTY_NOTICES.txt"><span>Third-party notices</span><span lang="zh">第三方声明</span></a>
   <a href="https://github.com/styayur/compoto/security/policy"><span>Security policy</span><span lang="zh">安全政策</span> ↗</a>
 </footer>
 </body>
