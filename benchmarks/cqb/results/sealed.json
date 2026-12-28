@@ -1,0 +1,15 @@
+{
+  "commit": "15c2b696609518663b0c27257598d481c7fc0f9c",
+  "inputSha256": "b8bedeb59ee69ac0d222c28ad181e9ad31c4a844c7d52bbff6e16e0a74545e6a",
+  "outputSha256": "150bf91f8530f1b44941beb728c8aa662672b8ae9f9b6f606decb910d20438eb",
+  "streamSha256": "b0ae894fb74c8496d8ac0474d6622ed7422e4dc0e0cda08cc1267df92e85b8dd",
+  "returncode": 0,
+  "exeSha256": "6f6180310d6b1897353c83e4dfc76f09616400abaef61ffbf3078e1f5b0ed9da",
+  "elapsedNs": 508324700,
+  "profile": "dev opt-level=2 debug=0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "python": "3.15.2",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+}

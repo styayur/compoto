@@ -25,3 +25,4 @@ security/glib-regression/LICENSE-APACHE-2.0 -text
 /benchmarks/ceb/results/** text eol=lf
 /src-tauri/src/evidence/graph.rs text eol=lf
 /src-tauri/src/evidence/supply.rs text eol=lf
+/src-tauri/src/equivalence/boolean.rs text eol=lf

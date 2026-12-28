@@ -4,6 +4,8 @@
 
 [Windows x64 与 CLI](https://github.com/styayur/compoto/releases/latest) · [第三方声明](THIRD_PARTY_NOTICES.txt)
 
+**v0.5.0 源码构建** 在修复验证、CLI 和 MCP 中加入可选的[布尔权限条件核对](docs/genesis.md#compare-local-authorization-conditions)，反例仅适用于输入模型。[CQB 结果](benchmarks/cqb/RESULTS.md)
+
 **[Compoto v0.4.0 · Evidentia](https://github.com/styayur/compoto/releases/tag/v0.4.0)** 在发现详情、CLI 和 MCP 中加入[只读证据浏览](docs/genesis.md#inspect-evidence-for-one-finding)，可预览撤销证据的影响。[CEB 结果](benchmarks/ceb/RESULTS.md) · [Windows 实测](docs/research/evidentia-performance.md) · [发行核验](https://github.com/styayur/compoto/issues/89)
 
 **[Compoto v0.3.0 · Continuity](https://github.com/styayur/compoto/releases/tag/v0.3.0)** 在扫描对比、CLI 和 MCP 中加入[只读证据变更核对](docs/genesis.md#compare-recorded-evidence)。[CCB 结果](benchmarks/ccb/RESULTS.md) · [发行历史](https://github.com/styayur/compoto/releases) · [Windows 实测](docs/research/continuity-performance.md) · [发行核验](https://github.com/styayur/compoto/issues/81)

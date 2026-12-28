@@ -1,0 +1,176 @@
+{
+  "build": {
+    "revision": "c654afbeb03c6013d39b6260ce1f4235f14bd603",
+    "testExeSha256": "FA0E41AA71F784F1F5A6190C4EDD59E565B3B1FC76BA7D8DE8CED37CE13115A6",
+    "startedUtc": "2026-12-28T08:03:54.6475787Z",
+    "rust": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ],
+    "inputSha256": "957E705EDE451B3411EA35473A4DF3D4EC6C6DBFCAB9120148FE1F9DF2041175",
+    "trialCommand": "python scripts/benchmark-low-memory.py TEST_EXE 100k.sarif NEW_TRIAL_DIR 512",
+    "repeatedQueries": true,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "python": "Python 3.15.2",
+    "platform": "Microsoft Windows NT 10.0.26300.0",
+    "cpu": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+    "buildCommand": "cargo test --locked --lib --manifest-path src-tauri/Cargo.toml --no-run --message-format=json"
+  },
+  "candidate": {
+    "rows": [
+      {
+        "trial": 1,
+        "logSha256": "59af112819248f1615cd2c8ccec176d4380d4139969d0b7256fa3dcd5e449b2d",
+        "limit": 536870912,
+        "wallSeconds": 158.355,
+        "peakWorkingSet": 72679424,
+        "peakCommit": 51601408,
+        "jobPeak": 51601408,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          24,
+          20
+        ],
+        "pageSamplesUs": [
+          95,
+          128,
+          57,
+          51,
+          52,
+          77,
+          103,
+          53,
+          51,
+          51,
+          92,
+          55,
+          159,
+          54,
+          50,
+          48,
+          234,
+          98,
+          73,
+          57
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 2,
+        "logSha256": "06dea92732f94b4bea8621d314cadcb2ac746fa7fac438e87a382858019e5a52",
+        "limit": 536870912,
+        "wallSeconds": 154.108,
+        "peakWorkingSet": 63410176,
+        "peakCommit": 50884608,
+        "jobPeak": 50884608,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          19,
+          20
+        ],
+        "pageSamplesUs": [
+          175,
+          57,
+          69,
+          161,
+          54,
+          53,
+          54,
+          119,
+          75,
+          53,
+          226,
+          67,
+          68,
+          58,
+          153,
+          54,
+          54,
+          57,
+          171,
+          74
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      },
+      {
+        "trial": 3,
+        "logSha256": "cb986f8e21c1e9e39b1b9e90eedb2468cc0bbdf17065792b57f044c7a436cfb1",
+        "limit": 536870912,
+        "wallSeconds": 154.386,
+        "peakWorkingSet": 63971328,
+        "peakCommit": 51372032,
+        "jobPeak": 51372032,
+        "passRows": [
+          100000,
+          100000
+        ],
+        "existing": 100000,
+        "firstPageMs": [
+          22,
+          21
+        ],
+        "pageSamplesUs": [
+          820,
+          105,
+          60,
+          128,
+          127,
+          62,
+          56,
+          52,
+          130,
+          82,
+          102,
+          131,
+          76,
+          50,
+          48,
+          165,
+          84,
+          51,
+          49,
+          85
+        ],
+        "payloadBytes": [
+          54764,
+          55764
+        ]
+      }
+    ],
+    "observations": 60,
+    "seconds": 154.386,
+    "workingSet": 63971328,
+    "p95us": 175,
+    "maxPayload": 55764
+  },
+  "baseline": {
+    "seconds": 156.827,
+    "workingSet": 63873024,
+    "p95us": 272
+  },
+  "ratios": {
+    "seconds": 0.9844350781434319,
+    "workingSet": 1.0015390534821085,
+    "p95us": 0.6433823529411765
+  },
+  "withinLimits": true
+}

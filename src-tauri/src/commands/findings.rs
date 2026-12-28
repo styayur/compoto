@@ -73,6 +73,31 @@ pub async fn inspect_evidence(
 }
 
 #[tauri::command]
+pub fn guard_comparison_available() -> bool {
+    cfg!(feature = "equivalence")
+}
+
+#[tauri::command]
+pub async fn compare_guards(
+    state: State<'_, AppState>,
+    project_id: String,
+    request: serde_json::Value,
+) -> AppResult<serde_json::Value> {
+    #[cfg(feature = "equivalence")]
+    {
+        let state = state.inner().clone();
+        blocking(move || state.database.compare_guards(&project_id, request)).await
+    }
+    #[cfg(not(feature = "equivalence"))]
+    {
+        let _ = (state, project_id, request);
+        Err(crate::error::AppError::InvalidInput(
+            "tool_unavailable".into(),
+        ))
+    }
+}
+
+#[tauri::command]
 pub async fn update_triage(state: State<'_, AppState>, update: TriageUpdate) -> AppResult<Finding> {
     let state = state.inner().clone();
     blocking(move || {

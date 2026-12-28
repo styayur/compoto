@@ -1,6 +1,6 @@
 .identity-history {
   margin-block: 12px;
-  border: 1px solid var(--border, #dce3e8);
+  border: 1px solid hsl(var(--line));
   border-radius: 8px;
   font-size: 13px;
   line-height: 1.55;
@@ -11,19 +11,19 @@
   cursor: pointer;
   font-weight: 550;
 }
-.identity-history summary svg { vertical-align: -3px; margin-inline: 5px 7px; }
+.identity-history summary svg { display: inline-block; color: hsl(var(--muted)); vertical-align: -3px; margin-inline: 5px 7px; }
 .identity-history .identity-body { padding: 0 12px 10px; }
 .identity-body select {
   display: block;
   color: inherit;
-  background: var(--surface, transparent);
+  background: hsl(var(--panel));
   font: inherit;
   width: 100%;
   margin-block: 5px 12px;
   padding: 6px;
   border-radius: 5px;
-  border: 1px solid var(--border, #dce3e8);
+  border: 1px solid hsl(var(--line));
 }
 .identity-body ul { margin: 5px 0 8px; padding-inline-start: 18px; }
-.identity-body p { margin: 5px 0; color: var(--muted, inherit); }
+.identity-body p { margin: 5px 0; color: hsl(var(--muted)); }
 .identity-body a { text-decoration: underline; text-underline-offset: 3px; }

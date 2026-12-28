@@ -1,0 +1,224 @@
+{
+  "cases": 426,
+  "summary": {
+    "not_equivalent": 237,
+    "assignments": 10550,
+    "structural": 3,
+    "replayed": 237,
+    "scopedGuards": 73,
+    "forbiddenReplayed": 61,
+    "equivalent": 168,
+    "unknown": 21,
+    "unsound": 0
+  },
+  "rejections": {
+    "unsupported_semantics": 12,
+    "insufficient_evidence": 1,
+    "budget_exceeded": 6,
+    "timeout": 2
+  },
+  "groups": {
+    "targeted": {
+      "not_equivalent": 1
+    },
+    "cosmetic": {
+      "equivalent": 1
+    },
+    "overrestrict": {
+      "not_equivalent": 1
+    },
+    "unrelated": {
+      "not_equivalent": 1
+    },
+    "identical": {
+      "equivalent": 1
+    },
+    "demorgan_error": {
+      "not_equivalent": 1
+    },
+    "short_circuit": {
+      "equivalent": 2
+    },
+    "nested": {
+      "equivalent": 1
+    },
+    "contradiction": {
+      "equivalent": 1
+    },
+    "constant": {
+      "not_equivalent": 1,
+      "equivalent": 1
+    },
+    "empty_variable": {
+      "unknown": 1
+    },
+    "unbound_syntax": {
+      "unknown": 1
+    },
+    "long_identifier": {
+      "unknown": 1
+    },
+    "exact_limit": {
+      "equivalent": 1
+    },
+    "type": {
+      "unknown": 1
+    },
+    "overflow": {
+      "unknown": 1
+    },
+    "integer_min": {
+      "unknown": 1
+    },
+    "unknown_syntax": {
+      "unknown": 1
+    },
+    "effect": {
+      "unknown": 3
+    },
+    "missing": {
+      "unknown": 1
+    },
+    "malformed": {
+      "unknown": 1
+    },
+    "extra_argument": {
+      "unknown": 1
+    },
+    "no_steps": {
+      "unknown": 1
+    },
+    "partial_witness": {
+      "unknown": 1
+    },
+    "timeout": {
+      "unknown": 2
+    },
+    "steps_exact": {
+      "equivalent": 1
+    },
+    "max_depth": {
+      "equivalent": 1
+    },
+    "depth_over": {
+      "unknown": 1
+    },
+    "node_limit": {
+      "not_equivalent": 1
+    },
+    "node_over": {
+      "unknown": 1
+    },
+    "all_bits": {
+      "equivalent": 1
+    },
+    "var_over": {
+      "unknown": 1
+    },
+    "too_expensive": {
+      "unknown": 1
+    },
+    "history_repair": {
+      "not_equivalent": 1
+    },
+    "history_cosmetic": {
+      "equivalent": 1
+    },
+    "history_partial": {
+      "not_equivalent": 1
+    },
+    "history_refactor": {
+      "equivalent": 1
+    },
+    "commute": {
+      "equivalent": 64
+    },
+    "distribute": {
+      "equivalent": 64
+    },
+    "mutation": {
+      "not_equivalent": 179,
+      "equivalent": 13
+    },
+    "generated_guard": {
+      "not_equivalent": 50,
+      "equivalent": 14
+    }
+  },
+  "targetExamples": {
+    "targeted": {
+      "grants": [
+        3,
+        0
+      ],
+      "outside": 0,
+      "assignments": 8,
+      "status": "not_equivalent"
+    },
+    "cosmetic": {
+      "grants": [
+        3,
+        3
+      ],
+      "outside": 0,
+      "assignments": 8,
+      "status": "equivalent"
+    },
+    "overrestrict": {
+      "grants": [
+        3,
+        0
+      ],
+      "outside": 3,
+      "assignments": 8,
+      "status": "not_equivalent"
+    },
+    "unrelated": {
+      "grants": [
+        6,
+        3
+      ],
+      "outside": 3,
+      "assignments": 16,
+      "status": "not_equivalent"
+    },
+    "history_repair": {
+      "grants": [
+        15,
+        0
+      ],
+      "outside": 0,
+      "assignments": 16,
+      "status": "not_equivalent"
+    },
+    "history_cosmetic": {
+      "grants": [
+        15,
+        15
+      ],
+      "outside": 0,
+      "assignments": 16,
+      "status": "equivalent"
+    },
+    "history_partial": {
+      "grants": [
+        15,
+        1
+      ],
+      "outside": 0,
+      "assignments": 16,
+      "status": "not_equivalent"
+    },
+    "history_refactor": {
+      "grants": [
+        0,
+        0
+      ],
+      "outside": 0,
+      "assignments": 16,
+      "status": "equivalent"
+    }
+  },
+  "mismatches": [],
+  "seal": "b5ae1e6ecf28cd2e08034054de7492ce962fc757f6fcf83fcd8e702b0c11e45c"
+}

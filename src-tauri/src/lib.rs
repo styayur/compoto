@@ -6,6 +6,8 @@
 #[cfg(feature = "desktop")]
 mod commands;
 mod continuity;
+#[cfg(feature = "equivalence")]
+mod equivalence;
 mod error;
 mod evidence;
 mod extensions;
@@ -62,6 +64,8 @@ pub fn run() {
             commands::findings::get_finding,
             commands::findings::inspect_identity,
             commands::findings::inspect_evidence,
+            commands::findings::compare_guards,
+            commands::findings::guard_comparison_available,
             commands::findings::inspect_continuity,
             commands::findings::update_triage,
             commands::findings::dashboard,

@@ -468,6 +468,16 @@ impl Database {
     }
 
     #[cfg(any(feature = "desktop", test))]
+    #[cfg(feature = "equivalence")]
+    pub(crate) fn compare_guards(
+        &self,
+        project: &str,
+        request: serde_json::Value,
+    ) -> AppResult<serde_json::Value> {
+        self.inspect_bounded(|db| crate::equivalence::inspect(db, project, request))
+    }
+
+    #[cfg(any(feature = "desktop", test))]
     fn inspect_bounded(
         &self,
         inspect: impl FnOnce(&Connection) -> Result<serde_json::Value, &'static str>,

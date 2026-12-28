@@ -71,7 +71,14 @@ fn scope_paging_and_first_note_are_enforced_by_the_process() {
     let f = Fixture::new();
     let caps = parse(f.run("capabilities", false, ""));
     assert_eq!(caps["readOnly"], true);
-    assert_eq!(caps["tools"].as_array().unwrap().len(), 4);
+    assert_eq!(
+        caps["tools"].as_array().unwrap().len(),
+        if cfg!(feature = "equivalence") { 5 } else { 4 }
+    );
+    if cfg!(feature = "equivalence") {
+        assert_eq!(caps["tools"][4]["name"], "equivalence");
+        assert_eq!(caps["tools"][4]["annotations"]["readOnlyHint"], true);
+    }
     assert_eq!(caps["tools"][3]["name"], "evidence");
     assert_eq!(caps["tools"][3]["annotations"]["readOnlyHint"], true);
     assert_eq!(caps["tools"][2]["name"], "continuity");
@@ -152,7 +159,10 @@ fn mcp_lifecycle_scoped_tools_and_budget() {
     assert_eq!(lines[1]["error"]["code"], -32002);
     assert_eq!(lines[2]["result"]["serverInfo"]["name"], "compoto");
     assert_eq!(lines[3]["id"], "discovery");
-    assert_eq!(lines[3]["result"]["tools"].as_array().unwrap().len(), 4);
+    assert_eq!(
+        lines[3]["result"]["tools"].as_array().unwrap().len(),
+        if cfg!(feature = "equivalence") { 5 } else { 4 }
+    );
     assert_eq!(lines[3]["result"]["tools"][3]["name"], "evidence");
     assert_eq!(lines[3]["result"]["tools"][2]["name"], "continuity");
     assert_eq!(lines[3]["result"]["tools"][1]["name"], "identity");
@@ -385,4 +395,76 @@ fn evidence_tools_accept_scoped_records_and_keep_user_assertions_separate() {
         .unwrap(),
         0
     );
+}
+
+#[cfg(feature = "equivalence")]
+#[test]
+fn guard_comparison_scopes_history_and_never_runs_repairs() {
+    let (f, conn) = recorded_runs();
+    let args = json!({"before":true,"after":["var","approved"],"forbidden":["not",["var","approved"]],
+        "context":{"findingId":"1","scanRunId":"third"}});
+    let out = parse(f.run("equivalence", false, &args.to_string()));
+    assert_eq!(out["review"]["status"], "removed_in_model");
+    assert_eq!(out["history"]["rescan"]["state"], "observed_again");
+    assert_eq!(out["history"]["actualRepairVerified"], false);
+    assert_eq!(
+        out["history"]["affected"]["verifiedByFullRecomputation"],
+        true
+    );
+    assert_eq!(out["history"]["identity"]["inheritDisposition"], false);
+    let requests=[
+        json!({"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
+        json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"equivalence","arguments":args},"id":2}),
+        json!({"jsonrpc":"2.0","method":"tools/call","params":{"name":"equivalence","arguments":{"before":true,"after":true,"deadlineMs":0}},"id":3})
+    ].into_iter().map(|v|format!("{v}\n")).collect::<String>();
+    let transport = f.run("mcp", false, &requests);
+    assert!(transport.status.success());
+    let stdout = String::from_utf8(transport.stdout).unwrap();
+    assert!(!stdout.contains("sensitive") && !stdout.contains("private"));
+    let lines: Vec<Value> = stdout
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(
+        lines[1]["result"]["structuredContent"]["result"],
+        out["result"]
+    );
+    assert_eq!(
+        lines[2]["result"]["structuredContent"]["result"]["reason"],
+        "timeout"
+    );
+    for mut invalid in [
+        json!({"findingId":"2","scanRunId":"third"}),
+        json!({"findingId":"1","scanRunId":"second"}),
+        json!({"findingId":"1","scanRunId":"third","path":"elsewhere"}),
+    ] {
+        let mut bad = args.clone();
+        bad["context"] = invalid.take();
+        assert!(!f
+            .run("equivalence", true, &bad.to_string())
+            .status
+            .success());
+    }
+    assert_eq!(
+        conn.query_row(
+            "SELECT count(*) FROM findings WHERE status<>'new' OR triage_note IS NOT NULL",
+            [],
+            |r| r.get::<_, i64>(0)
+        )
+        .unwrap(),
+        0
+    );
+}
+
+#[cfg(not(feature = "equivalence"))]
+#[test]
+fn omitted_analyzer_has_no_tool_or_cli_authority() {
+    let f = Fixture::new();
+    assert!(!parse(f.run("capabilities", false, ""))
+        .to_string()
+        .contains("equivalence"));
+    let out = f.run("equivalence", false, r#"{"before":true,"after":true}"#);
+    assert!(!out.status.success() && out.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("unknown_tool"));
 }

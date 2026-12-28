@@ -72,8 +72,8 @@ if ($LASTEXITCODE) { throw 'Could not register synthetic scan history.' }
 $oldHash = (Get-FileHash -LiteralPath $oldDb).Hash
 
 # Migrate once with the previous public Compoto, then upgrade in place.
-$priorVersion = '0.3.0'
-$priorDigest = '00AE63555E1B8769B0D47119BAFFEE19170A8AF02314BC376740AABEEFFF4468'
+$priorVersion = '0.4.0'
+$priorDigest = '667228C85F26F8BB323C5767C1AACFA872ACE044FB6D949502F55E45B428F490'
 $priorInstaller = Join-Path $root 'prior-compoto.exe'
 $priorName = "Compoto_${priorVersion}_x64-setup.exe"
 Invoke-WebRequest -Uri "https://github.com/styayur/compoto/releases/download/v$priorVersion/$priorName" -OutFile $priorInstaller
@@ -122,7 +122,7 @@ if ($RequireSignedProduct) {
 Get-FileHash -Algorithm SHA256 -LiteralPath @($installers[0].FullName, $installedCli, $cli) | Format-List
 $expectedVersion = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
 $after = & $installedCli capabilities $newDb $root | ConvertFrom-Json
-if ($LASTEXITCODE -or $after.version -cne $expectedVersion -or $after.tools.name -notcontains 'identity' -or $after.tools.name -notcontains 'continuity' -or $after.tools.name -notcontains 'evidence') {
+if ($LASTEXITCODE -or $after.version -cne $expectedVersion -or $after.tools.name -notcontains 'identity' -or $after.tools.name -notcontains 'continuity' -or $after.tools.name -notcontains 'evidence' -or $after.tools.name -notcontains 'equivalence') {
     throw 'Compoto upgrade did not install the expected CLI.'
 }
 if ((Get-FileHash -LiteralPath "$new/dsw-backup.db").Hash -ne $priorBackupHash) { throw 'Upgrade changed backup.' }
