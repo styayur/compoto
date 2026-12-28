@@ -166,7 +166,7 @@ jobs:
           Copy-Item src-tauri/target/release/bundle/nsis/*.exe release-out
           Copy-Item compoto-cli.exe,docs/release/DSW-self-signed.cer,SHA256SUMS.txt,RELEASE_NOTES.md,THIRD_PARTY_NOTICES.txt,LICENSE release-out
           $env:SOURCE_SHA | Set-Content release-out/source-sha.txt -Encoding utf8 -NoNewline
-      - uses: styayur/portfolio-governance/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/build-receipt@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           directory: release-out
           inputs: |
@@ -225,7 +225,7 @@ jobs:
         run: |
           mkdir subjects
           mv release-out/*.exe release-out/DSW-self-signed.cer release-out/LICENSE release-out/THIRD_PARTY_NOTICES.txt release-out/SHA256SUMS.txt subjects/
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: preflight
           directory: subjects
@@ -253,7 +253,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --latest --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
             --generate-notes --notes-file ../release-out/RELEASE_NOTES.md \
             ./*.exe SHA256SUMS.txt DSW-self-signed.cer THIRD_PARTY_NOTICES.txt LICENSE
-      - uses: styayur/portfolio-governance/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
+      - uses: styayur/pfgav/actions/release-trust@78607e42d125af76dce2f88b5925d9794cb28e0a
         with:
           phase: published
           directory: subjects
