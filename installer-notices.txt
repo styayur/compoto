@@ -1,7 +1,7 @@
-Compoto 0.3.0 Windows installer notices
+Compoto 0.4.0 Windows installer notices
 
 The Compoto application sources, lockfiles, changes and application notices
-are available at https://github.com/styayur/compoto/tree/v0.3.0 .
+are available at https://github.com/styayur/compoto/tree/v0.4.0 .
 
 NSIS 3.13 supplies the Windows installer, including System, nsDialogs,
 StartMenu, NSISdl and the wizard bitmap. The upstream COPYING file includes
