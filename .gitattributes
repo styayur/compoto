@@ -20,3 +20,8 @@ security/glib-regression/LICENSE-APACHE-2.0 -text
 /THIRD_PARTY_NOTICES.txt text eol=lf
 /vendor/tauri-plugin-opener/LICENSE* text eol=lf
 /pnpm-lock.yaml text eol=lf
+
+/benchmarks/ceb/*.json text eol=lf
+/benchmarks/ceb/results/** text eol=lf
+/src-tauri/src/evidence/graph.rs text eol=lf
+/src-tauri/src/evidence/supply.rs text eol=lf

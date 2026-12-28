@@ -68,6 +68,12 @@ The standalone [graph](../src-tauri/src/continuity/graph.rs) propagates changes 
 
 The [CCB matrix](../benchmarks/ccb/RESULTS.md) times the graph separately from SQLite and validation. Wide changes can cost more than rebuilding. The [operator study](../benchmarks/ccb/counts/RESULTS.md) kept direct count updates. Timely and Differential are confined to that independent benchmark. External providers keep the documented explicit scan modes. Continuity cannot invoke one or give an incremental guarantee about its output.
 
+## Evidence and withdrawal in v0.4.0
+
+The read-only [evidence tool](genesis.md#inspect-evidence-for-one-finding) builds a graph for one saved occurrence in the selected project. It uses digests of the recorded metadata and bounded path steps. Extra facts depend on the recorded observation. An AND group requires all prerequisites and separate paths provide alternative support. Withdrawal invalidates dependent paths. A second view shows the remaining support without changing stored facts or dispositions.
+
+Support and refutation are checked separately. Expiry, scope, revision, completeness and withdrawn prerequisites can remove eligibility. A negative needs target coverage and a negative regression from distinct declared producers. These labels cannot authenticate independence. External [supply-chain documents](../benchmarks/ceb/SUPPLY.md) remain advisory. A matching package cannot establish function reachability. See [CEB results](../benchmarks/ceb/RESULTS.md).
+
 ## Query and UI boundaries
 
 The v0.3.0 source also keeps up to one unfiltered summary page on a database connection. A hit requires the same project and run filter, offset and limit, a pinned SQLite read snapshot, unchanged local and external write counters and an age below 30 seconds. Entries with investigation notes or more than 256 KiB of estimated item storage are excluded. The entry is replaced lazily, so expiration limits reuse and does not promise memory erasure. Filtered searches bypass it. Raw findings, source files and search text never enter this cache.

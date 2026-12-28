@@ -1,5 +1,10 @@
 # Changelog
 
+## Compoto 0.4.0 · Evidentia source changes
+
+- Inspect a finding, preview evidence withdrawal and keep contradictory or missing support visible. Local supply-chain projections remain separate from verification.
+- See the [operator guide](docs/genesis.md#inspect-evidence-for-one-finding) and [study](benchmarks/ceb/RESULTS.md) for limits. The installation ID and database schema are unchanged.
+
 ## Compoto 0.3.0 · Continuity
 
 - Compare recorded evidence in two completed scans through one local read-only core. See the [operator guide](docs/genesis.md#compare-recorded-evidence) for limits and interpretation.

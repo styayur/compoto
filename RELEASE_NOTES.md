@@ -1,3 +1,17 @@
+# Compoto v0.4.0 · Evidentia
+
+Open **Evidence explorer** on a finding or use the read-only `evidence` tool through the CLI and MCP. Inspect recorded origins and call steps. Withdraw a fact in the preview to check which conclusions lose support. The saved investigation stays unchanged.
+
+Expired or incomplete facts cannot support a conclusion. Conflicts remain visible. A local negative only concerns the supplied claim. The tool cannot authenticate the producer, independently confirm a repair or close a finding. Optional supply-chain documents are local projections.
+
+[Operator guide](https://github.com/styayur/compoto/blob/v0.4.0/docs/genesis.md#inspect-evidence-for-one-finding) · [CEB benchmark](https://github.com/styayur/compoto/blob/v0.4.0/benchmarks/ceb/RESULTS.md) · [Architecture](https://github.com/styayur/compoto/blob/v0.4.0/docs/architecture.md)
+
+Back up the database before upgrading Continuity v0.3.0. Compoto keeps the installation ID and schema 2. DSW requires explicit migration. Verify the checksums, GitHub provenance and pinned self-signed Authenticode certificate. The certificate has no public CA trust or timestamp. Keep LICENSE and THIRD_PARTY_NOTICES.txt with the CLI. [Corresponding source](https://github.com/styayur/compoto/tree/v0.4.0) · [Release verification](https://github.com/styayur/compoto/blob/v0.4.0/docs/release.md)
+
+## 中文
+
+在发现详情打开“证据浏览”，或用 CLI 和 MCP 的只读 `evidence` 工具查看来源和调用步骤。可预览撤销事实后的结论，不改动历史。过期或缺失的证据不能证明安全。供应链材料仅按本机输入解析，来源和独立性仍需核实。 升级前请备份数据库，核验校验和、构建来源和自签名证书。该证书无公开 CA 信任和时间戳。请随独立 CLI 保留许可证与第三方声明。
+
 # Compoto v0.3.0 · Continuity
 
 In **Scan comparison**, choose **Check recorded evidence**. The read-only `continuity` tool exposes the same comparison through the CLI and MCP. It compares recorded rule, file, symbol and evidence changes for shared findings and counts new and missing observations. A separate full computation must match before it returns a result.

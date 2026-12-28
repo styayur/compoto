@@ -7,6 +7,7 @@
 mod commands;
 mod continuity;
 mod error;
+mod evidence;
 mod extensions;
 mod fingerprint;
 mod identity;
@@ -60,6 +61,7 @@ pub fn run() {
             commands::findings::finding_scanners,
             commands::findings::get_finding,
             commands::findings::inspect_identity,
+            commands::findings::inspect_evidence,
             commands::findings::inspect_continuity,
             commands::findings::update_triage,
             commands::findings::dashboard,
