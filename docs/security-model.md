@@ -20,7 +20,7 @@ The redactor is heuristic and is not a guarantee that arbitrary unlabelled secre
 
 ## Declarative extensions
 
-Runtime v1 executes only the reviewed Gitleaks offline/read-only argument profile; other valid manifests remain metadata. No JavaScript/eval runtime, arbitrary executable path from a manifest, shell interpreter or environment interpolation is accepted. `{workspace}` and `{output}` expand as complete argv elements; the output path is an application-created temporary file. Other recognized placeholders are reserved and cannot execute through the v1 profile.
+Runtime v1 executes only the reviewed Gitleaks offline/read-only argument profile; other valid manifests remain metadata. No JavaScript/eval runtime, arbitrary executable path from a manifest, shell interpreter or environment interpolation is accepted. The approved profile passes `{workspace}`, `{config}` and `{output}` as separate arguments. The application supplies the temporary configuration and output paths. Other recognized placeholders are reserved and cannot execute through the v1 profile.
 
 The UI shows the executable's resolved path, arguments, capabilities, workspace/network declarations, output, license and untrusted status. An explicit checkbox approves the manifest plus installed binary digest for the selected workspace. Changes invalidate approval. The launch path revalidates the manifest and digest. Gitleaks runs from a temporary directory with configuration environment overrides removed.
 
