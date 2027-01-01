@@ -5,7 +5,7 @@
 ## Validation
 
 - [ ] `pnpm typecheck`, `pnpm test`, and `pnpm build` pass when frontend/domain code changes.
-- [ ] `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, and Rust tests pass for Rust changes.
+- [ ] For Rust changes, I ran `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings`, and `cargo test --locked` in `src-tauri/` and all passed.
 - [ ] New scanner/provider behavior includes contract or regression tests.
 - [ ] UI changes include screenshots or an explicit reason they are not applicable.
 - [ ] Persistence or protocol changes include migration/compatibility details.
