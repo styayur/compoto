@@ -1,7 +1,7 @@
 {
   "entries": 316,
   "pnpm-lock.yaml": "c90bccfecb9d2a090bb372506dfd51113f5ea427044f257698c83e5d29fa0072",
-  "src-tauri/Cargo.lock": "30ab559de458ff86381ccae69b407f482a36686702a6be8cbb3e054daf1cb56d",
+  "src-tauri/Cargo.lock": "57aee68993ca95f14bdc57ca7fb2ea0bf07f6b92be3d53280464d9fd34dff8f3",
   "THIRD_PARTY_NOTICES.txt": "406dce5d7bcec31f10d32eeca08961815e59eb51ad8b3a0bad72bba38b6d253f",
   "patches/monaco-editor@0.58.0.patch": "af3e0b58974e3ecdad54e279b76f51c26c27b8400ba8a4a49ac74d13755a365a",
   "vendor/tauri-plugin-opener/Cargo.toml": "36db2918bb4bd12b46ddedaaa0266a1df14d7af320a90adeedf8e917635e1333"
