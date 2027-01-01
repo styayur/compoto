@@ -3,8 +3,8 @@
 ## Development setup
 
 1. Install Node.js 22+, pnpm, Rust stable, and the platform C++ build tools required by Tauri.
-2. Run pnpm install.
-3. Run pnpm tauri dev.
+2. Use the pnpm version pinned in `package.json` and run `pnpm install --frozen-lockfile`.
+3. Run `pnpm tauri dev`.
 
 ## Quality gate
 
@@ -12,6 +12,7 @@ Before opening a pull request:
 
 ~~~powershell
 pnpm typecheck
+pnpm lint
 pnpm test
 pnpm build
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
