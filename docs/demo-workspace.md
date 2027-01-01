@@ -1,6 +1,6 @@
 # Interactive demo workspace
 
-Choose **Try Demo Workspace**. DSW generates source files locally, imports synthetic fixtures through the real Rust parser and creates two completed SQLite scan runs. Reopening the v2 demo reuses those runs, preserving your triage.
+Choose **Try Demo Workspace**. Compoto generates source files locally, imports synthetic fixtures through the real Rust parser and creates two completed SQLite scan runs. Reopening the v2 demo reuses those runs, preserving your triage.
 
 1. Open **SQL data flow** / `javascript.taint.sql-flow` in Findings.
 2. Select **Trace**. Choose a thread flow, click a step, use Previous/Next or arrow keys, and follow the highlighted Monaco range across files. Independent paths do not merge.
